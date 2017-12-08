@@ -84,7 +84,7 @@
 ;; this is because of a goops [known] bug which we hope will be solved
 ;; soon, but in the mean time, accessors, getters and setters are not
 ;; proprerly being (re)computed for subclasses.  to circumvent this
-;; problem, just redine them [all] and call (next-method).
+;; problem, just redefine them [all] and call (next-method).
 
 (define-method ((setter !text) (self <clus-tooltip>) text)
   (next-method))
