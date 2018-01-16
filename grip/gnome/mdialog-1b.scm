@@ -111,9 +111,9 @@
     (connect ok
 	     'clicked
 	     (lambda (button)
-	       ((ok-callback md1b-widget))
-	       (set-modal md1b-dialog #f)
-	       (hide md1b-dialog)))
+               (set-modal md1b-dialog #f)
+	       (hide md1b-dialog)
+	       ((ok-callback md1b-widget))))
     md1b-widget))
 
 
@@ -150,11 +150,18 @@
 
 #!
 
+,use (grip gnome)
+,use (gnome glib)
+
+(define %loop (g-main-loop-new))
+
 (md1b/select-gui #f
 		 "Information"
 		 "Information"
 		 "The weather is crap, don't forget your umbrella!"
-		 (lambda () (display "Ok"))
-		 'dialog-info)
+		 (lambda () (g-main-loop-quit %loop))
+		 'dialog-error)
+
+(g-main-loop-run %loop)
 
 !#
