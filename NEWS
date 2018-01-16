@@ -4,6 +4,12 @@
 
 * News
 
+** Jan 2018
+
+Dependencies
+
+	- guile-gnome >= 2.16.5
+
 ** 29 Feb 2016
 
 Grip version 0.1.1 is released.
