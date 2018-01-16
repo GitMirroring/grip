@@ -16,7 +16,7 @@ Grip
     - fixing read-config;
     - (grip sqlite3) renamed as (grip sqlite).
 
-Gri-SQLite:
+Grip-SQLite:
 -----------
 
     - adding sqlite/table-rename;
