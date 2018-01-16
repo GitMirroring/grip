@@ -109,10 +109,12 @@
 		       (if dir-assoc
 			   (let ((values (assoc-ref d-assoc d-name)))
 			     (if values
-				 (set! d-assoc (assoc-set! d-assoc d-name (cons b-name values)))
+				 (set! d-assoc
+                                       (assoc-set! d-assoc d-name (cons b-name values)))
 				 (begin
 				   (set! dir-nb (1+ dir-nb))
-				   (set! d-assoc (assoc-set! d-assoc d-name (list b-name))))))
+				   (set! d-assoc
+                                         (assoc-set! d-assoc d-name (list b-name))))))
 			   (push! filename files)))))))
 	    #t) ;; do not stop
 	  'physical)
@@ -145,13 +147,15 @@
   ;; the builtin mkdir guile core function calls the operating system one,
   ;; not the GNU Linux shell script, which does not implement the '-p'
   ;; option, which is essential for us.  This version always apply -p.
-  (let ((cmd (string-append "mkdir -p " dirname)))
-    (or (system cmd)
+  (let* ((cmd (string-append "mkdir -p " dirname))
+	 (status (system cmd)))
+    (or (zero? (status:exit-val status))
 	(error "subprocess returned non-zero result code" cmd))))
 
 (define (rm-dir dirname)
-  (let ((cmd (string-append "rm -rf " dirname)))
-    (or (system cmd)
+  (let* ((cmd (string-append "rm -rf " dirname))
+	 (status (system cmd)))
+    (or (zero? (status:exit-val status))
 	(error "subprocess returned non-zero result code" cmd))))
 
 (define (cp-files files from to)
@@ -180,8 +184,9 @@
       files))
 
 (define* (cat-file a b #:key (mode ">>"))
-  (let ((cmd (format #f "cat ~A ~A ~A" a mode b)))
-    (or (system cmd)
+  (let* ((cmd (format #f "cat ~A ~A ~A" a mode b))
+	 (status (system cmd)))
+    (or (zero? (status:exit-val status))
 	(error "subprocess returned non-zero result code" cmd))))
 
 (define (is-more-recent? filename1 filename2)
@@ -198,11 +203,12 @@
 (define (wc filename)
   (let* ((cmd (string-append "wc " filename))
 	 (s (open-input-pipe cmd))
-	 ;; wc results start with a space
-	 (results (string-trim (read-line s))))
+	 (results (read-line s)))
     (unless (zero? (status:exit-val (close-pipe s)))
       (error "subprocess returned non-zero result code" cmd))
-    (match (string-split results #\Space)
+    ;; wc results start with a space and sometimes
+    ;; use more then one space between values
+    (match (delete "" (string-split results #\Space))
       ((lines words bytes name)
        (values (string->number lines)
 	       (string->number words)
@@ -224,6 +230,6 @@
 			    filename
 			    tfile)))
       (cat-file header-filename tfile #:mode ">")
-      (unless (system sed-cmd)
+      (unless (zero? (status:exit-val (system sed-cmd)))
 	(error "subprocess returned non-zero result code" sed-cmd))
       (copy-file tfile filename))))
