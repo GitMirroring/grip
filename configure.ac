@@ -6,7 +6,7 @@ dnl
 
 define(GRIP_CONFIGURE_COPYRIGHT,[[
 
-Copyright (C) 2015 - 2016
+Copyright (C) 2015 - 2018
 David Pirotte <david at altosw dot be>
 
 This file is part of Grip.
@@ -81,8 +81,7 @@ AC_CHECK_PROG(have_makeinfo, makeinfo, yes, no)
 AM_CONDITIONAL(HAVE_MAKEINFO, test "$have_makeinfo" = yes)
 
 GUILE_PKG([2.2 2.0])
-GUILE_PROGS([2.0.11])
-GUILE_PREFIX_DIR
+GUILE_PROGS([2.0.14])
 GUILE_SITE_DIR
 GUILE_GLOBAL_SITE_DIR
 GUILE_SITE_CCACHE_DIR
