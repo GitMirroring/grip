@@ -191,7 +191,7 @@ pkgconfig_DATA +=\
 	meta/grip-sqlite-1.0.pc
 EXTRA_DIST += \
 	meta/grip-sqlite-1.0.pc.in
-CLEANFILES = \
+CLEANFILES += \
 	meta/grip-sqlite-1.0.pc
 endif
 
