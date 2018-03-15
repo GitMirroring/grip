@@ -39,6 +39,7 @@
   #:use-module (gnome gobject)
   #:use-module (gnome gtk)
   #:use-module (grip reexport)
+  #:use-module (grip g-export)
   #:use-module (grip do)
 
   #:duplicates (merge-generics
@@ -49,8 +50,6 @@
 
   #:export (gtk2/status-push
 	    gtk2/status-pop
-	    gtk2/get-text 
-	    gtk2/set-text 
 	    gtk2/span-message 
 	    gtk2/pack-tv-cols
 	    gtk2/clear-combo
@@ -65,6 +64,10 @@
 	    gtk2/check-nav-tb-sensitive-needs
 	    gtk2/create-completion-model
 	    gtk2/combo-find-row))
+
+
+(g-export gtk2/get-text
+          gtk2/set-text)
 
 
 (eval-when (expand load eval)
