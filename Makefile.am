@@ -63,7 +63,7 @@ SOURCES = \
 NOCOMP_SOURCES = \
 	grip/support/glob.scm		\
 	grip/m4/guile-gnome-2.m4	\
-	grip/m4/guile.m4		\
+	grip/m4/guile-ext.m4		\
 	grip/m4/latex.m4
 
 if INSTALL_GRIP_GNOME
