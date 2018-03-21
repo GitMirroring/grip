@@ -86,29 +86,45 @@ GUILE_SITE_DIR
 GUILE_GLOBAL_SITE_DIR
 GUILE_SITE_CCACHE_DIR
 
-GUILE_GNOME_PROGS_AVAILABLE([HAVE_GUILE_GNOME], [2.16.5])
-GUILE_MODULE_AVAILABLE([HAVE_GNOME_2], [(gnome-2)])
-GUILE_GNOME_INST_DIR
-GUILE_GNOME_LIBS_PATH
-GUILE_GNOME_FLAGS
-AC_SUBST(HAVE_GNOME_2)
-dnl guile-gnome is a set of wrappers, we need to check that the user
-dnl has wrapped the gnome libraries grip needs.  strictly speaking,
-dnl the list below is 'too much' because some guile-gnome modules are
-dnl always part of guile-gnome, but hey, no arm and nice to see all
-dnl the checks.
-GUILE_GNOME_MODULE_AVAILABLE(
-  [HAVE_GUILE_GNOME_MODULES],
-  [(gnome glib) \
-(gnome gobject) \
-(gnome gtk) \
-(gnome gtk gdk-event) \
-(gnome gnome) \
-(gnome gnome-ui) \
-(gnome glade)])
+
+###
+### Guile-Gnome
+###
+
+PKG_CHECK_MODULES(
+  [GUILE_GNOME],
+  [guile-gnome-glib-2 >= 2.16.5],
+  [HAVE_GUILE_GNOME=yes],
+  [HAVE_GUILE_GNOME=no])
+
+AS_IF([test "x$HAVE_GUILE_GNOME" = xyes],
+      [GUILE_MODULE_AVAILABLE([HAVE_GUILE_GNOME_2], [(gnome-2)])],
+      [echo no module gnome-2])
+
+case $HAVE_GUILE_GNOME_2 in
+ yes*)
+   GUILE_GNOME_INST_DIR
+   GUILE_GNOME_LIBS_PATH
+   GUILE_GNOME_FLAGS
+   ;;
+esac
+
+# dnl guile-gnome is a set of wrappers, we need to check that the user
+# dnl has wrapped the gnome libraries grip needs.  strictly speaking,
+# dnl the list below is 'too much' because some guile-gnome modules are
+# dnl always part of guile-gnome, but hey, no arm and nice to see all
+# dnl the checks.
+AS_IF([test x$HAVE_GUILE_GNOME_2 = xyes],
+      [GUILE_GNOME_MODULE_AVAILABLE([HAVE_GUILE_GNOME_MODULES],
+        [(gnome glib) \
+         (gnome gobject) \
+         (gnome gtk) \
+         (gnome gtk gdk-event) \
+         (gnome glade)])],
+      [])
 
 AS_IF([test "x$HAVE_GUILE_GNOME" = xyes \
-         -a "x$HAVE_GNOME_2" = xyes \
+         -a "x$HAVE_GUILE_GNOME_2" = xyes \
          -a "x$HAVE_GUILE_GNOME_MODULES" = xyes],
       [install_grip_gnome=yes],
       [install_grip_gnome=no])
@@ -116,6 +132,7 @@ AS_IF([test "x$HAVE_GUILE_GNOME" = xyes \
 AM_CONDITIONAL([INSTALL_GRIP_GNOME],
                [test $install_grip_gnome = yes])
 record_check guile-gnome $install_grip_gnome
+
 
 PKG_CHECK_MODULES(
   [GUILE_CLUTTER],
@@ -132,8 +149,6 @@ AM_CONDITIONAL([INSTALL_GRIP_CLUTTER],
 record_check guile-clutter $install_grip_clutter
 
 
-# PKG_CHECK_MODULES(libpcre, libpcre)
-
 PKG_CHECK_MODULES(
   [SQLite3],
   [sqlite3 >= 3.7],
@@ -148,11 +163,6 @@ AM_CONDITIONAL([INSTALL_GRIP_SQLITE],
                [test $install_grip_sqlite = yes])
 record_check sqlite3 $install_grip_sqlite
 
-
-# AC_CHECK_PROG(PDFLATEX, pdflatex, yes)
-# if test -z "$PDFLATEX"; then
-#   AC_MSG_ERROR([pdflatex required but not found])
-# fi
 
 AC_CONFIG_FILES(
   [pre-inst-env],
