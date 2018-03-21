@@ -30,11 +30,11 @@ debugged, thanks!
 
 ** Latest News
 
-29 Feb 2016
+March 2018
 
-Grip version 0.1.1 is released.
+Grip version 0.1.2 is released.
 
-See the NEWS file and http://www.nongnu.org/grip/news.html for further
+See the NEWS file or http://www.nongnu.org/grip/news.html for further
 details and older news.
 
 See Grip's git summary http://git.savannah.gnu.org/cgit/grip.git and
@@ -51,4 +51,3 @@ Grip also has a [non GNU] Savannah project page:
 Grip is a free software, distributed under the terms of the GNU General
 Public License GPLv3 or higher. You must be aware there is no warranty
 whatsoever for Grip. This is described in full in the license.
-

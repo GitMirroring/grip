@@ -16,7 +16,7 @@ Grip core and statisfy the component specific requirement(s).
 
 	Autoconf >= 2.69
 	Automake >= 1.14
-	Guile-2.0 >= 2.0.11 or Guile-2.2
+	Guile-2.0 >= 2.0.14 or Guile-2.2
 
 *** Grip-SQLite
 
@@ -24,10 +24,9 @@ Grip core and statisfy the component specific requirement(s).
 
 *** Grip-Gnome
 
-	Guile-Gnome >= 2.16.4, the following wrappers:
+	Guile-Gnome >= 2.16.5, the following wrappers:
 
-		Gobject, Glib, Pango, Pangocairo, libgnome, lingnomeui,
-		libglade, Gtk
+		Glib, Gobject, Gtk, libglade
 
 *** Grip-Clutter
 
@@ -35,15 +34,15 @@ Grip core and statisfy the component specific requirement(s).
 
 ** Quickstart
 
-The latest release is grip-0.1.1.tar.gz [other releases are available
+The latest release is grip-0.1.2.tar.gz [other releases are available
 here: http://download.savannah.gnu.org/releases/grip/
 
 Assuming you have satisfied the dependencies, open a terminal and
 proceed with the following steps:
 
 	cd <download-path>
-	tar zxf grip-0.1.1.tar.gz
-	cd grip-0.1.1
+	tar zxf grip-0.1.2.tar.gz
+	cd grip-0.1.2
 	./configure [--prefix=/your/prefix]
 	make
 	make install
