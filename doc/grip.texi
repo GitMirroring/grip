@@ -17,7 +17,7 @@
 @copying
 This manual documents Grip version @value{VERSION}.
 
-Copyright (C) 2011 - 2016
+Copyright (C) 2011 - 2018
 David Pirotte <david at altosw dot be>
 
 Permission is granted to copy, distribute and/or modify this document

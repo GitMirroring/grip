@@ -112,7 +112,7 @@ Autoconf >= 2.69
 @item
 Automake >= 1.14
 @item
-@uref{@value{UGUILE}, Guile-2.0} >= 2.0.11 or Guile-2.2
+@uref{@value{UGUILE}, Guile-2.0} >= 2.0.14 or Guile-2.2
 @end itemize
 
 @strong{Grip-SQLite}
@@ -126,11 +126,11 @@ Automake >= 1.14
 
 @itemize @bullet
 @item
-@uref{@value{UGUILE-GNOME}, Guile-Gnome} >= 2.16.4, the following
+@uref{@value{UGUILE-GNOME}, Guile-Gnome} >= 2.16.5, the following
 wrappers:
 
   @indentedblock
-  Gobject, Glib, Pango, Pangocairo, libgnome, lingnomeui, libglade, Gtk
+  Glib, Gobject, Gtk, libglade
   @end indentedblock
 @end itemize
 
