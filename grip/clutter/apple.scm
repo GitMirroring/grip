@@ -1,7 +1,7 @@
 ;; -*- mode: scheme; coding: utf-8 -*-
 
 ;;;;
-;;;; Copyright (C) 2011 - 2016
+;;;; Copyright (C) 2011 - 2018
 ;;;; David Pirotte <david at altosw dot be>
 
 ;;;; This file is part of Grip.
@@ -269,8 +269,8 @@
 			    (format #f "~S" (slot-ref self name))
 			    "#<unbound>"))))
       (filter-map (lambda (slot)
-		    (and (str/contains? (symbol->string (slot-definition-name slot))
-					"gravity")
+		    (and (string-contains (symbol->string (slot-definition-name slot))
+                                          "gravity")
 			 slot))
 	  (class-direct-slots <clus-apple>)))
   (format #t "  margins are:~%")

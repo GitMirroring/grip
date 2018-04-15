@@ -1,7 +1,7 @@
 ;; -*- mode: scheme; coding: utf-8 -*-
 
 ;;;;
-;;;; Copyright (C) 2011 - 2016
+;;;; Copyright (C) 2011 - 2018
 ;;;; David Pirotte <david at altosw dot be>
 
 ;;;; This file is part of Grip.
@@ -70,11 +70,11 @@
 	(xft-settings-2 (list))
 	(xft-dpi-ratio -1))
     (for-each (lambda (xft-setting)
-		(let* ((tokens (str/get-tokens xft-setting (char-set #\tab)))
+		(let* ((tokens (string-tokens xft-setting #\tab))
 		       (key (car tokens))
 		       (value (cadr tokens)))
 		  (let* ((name (substring key 0 (1- (string-length key))))
-			 (tokens (str/get-tokens name (char-set #\.)))
+			 (tokens (string-tokens name #\.))
 			 (class (car tokens))
 			 (param (cadr tokens))
 			 (value-2 (or (string->number value) value)))

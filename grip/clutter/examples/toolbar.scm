@@ -1,7 +1,7 @@
 ;; -*- mode: scheme; coding: utf-8 -*-
 
 ;;;;
-;;;; Copyright (C) 2011 - 2016
+;;;; Copyright (C) 2011 - 2018
 ;;;; David Pirotte <david at altosw dot be>
 
 ;;;; This file is part of Grip.
@@ -94,7 +94,7 @@
 (define (clue-toolbar-user-help-get-col grid items bg fg)
   (map (lambda (item)
 	 (let ((markup (if (pair? item)
-			   (str/span (car item) "foreground" "Chocolate")
+			   (string-span (car item) "foreground" "Chocolate")
 			   item))
 	       (text (make <clutter-text> #:color fg)))
 	   (if (pair? item)
@@ -126,9 +126,9 @@
     (0 1 3 1 "gravity" "North West" #f #f #f #f #;("foreground" "#ffffbb") #f fill center #t #f)
     (3 1 1 1 #f "[" #f #f "Chocolate" #f #f fill center #t #f)
     (4 1 1 1 #f
-       ,(string-append (str/span "Right" "foreground" "LightSkyBlue")
-		       (str/span ", " "foreground" "Gainsboro")
-		       (str/span "Left" "foreground" "#98fb98"))
+       ,(string-append (string-span "Right" "foreground" "LightSkyBlue")
+		       (string-span ", " "foreground" "Gainsboro")
+		       (string-span "Left" "foreground" "#98fb98"))
        #f #f #f #f #f fill center #t #f)
     (5 1 1 1 #f "]" #f #f "Chocolate" #f #f fill center #t #f)
     (6 1 3 1 "r-mode" "Asymmetric" #f #f #f #f #;("foreground" "#ffffbb") #f fill center #t #f)
@@ -176,14 +176,14 @@
     (9 3 1 1 #f "[" #f #f "Chocolate" #f #f start center #t #f)
 
     (10 2 1 1 #f
-	,(string-append (str/span "\u2191" "foreground" "#98fb98")
-			(str/span ", " "foreground" "Gainsboro")
-			(str/span "\u2193" "foreground" "LightSkyBlue"))
+	,(string-append (string-span "\u2191" "foreground" "#98fb98")
+			(string-span ", " "foreground" "Gainsboro")
+			(string-span "\u2193" "foreground" "LightSkyBlue"))
 	#f #f #f #f #f start center #t #f)
     (10 3 1 1 #f
-	,(string-append (str/span "\u2190" "foreground" "LightSkyBlue")
-			(str/span ", " "foreground" "Gainsboro")
-			(str/span "\u2192" "foreground" "#98fb98"))
+	,(string-append (string-span "\u2190" "foreground" "LightSkyBlue")
+			(string-span ", " "foreground" "Gainsboro")
+			(string-span "\u2192" "foreground" "#98fb98"))
 	#f #f #f #f #f start center #t #f)
 
     (11 2 1 1 #f "]" #f #f "Chocolate" #f #f start center #t #f)
@@ -214,12 +214,12 @@
 		(let* ((next-pole (get-next toolbar 'pole))
 		       (next-pole-string (string-capitalize (symbol->string next-pole))))
 		  (set-gravity-pole toolbar next-pole)
-		  (set-markup pole (str/span next-pole-string "foreground" "LightSkyBlue"))))
+		  (set-markup pole (string-span next-pole-string "foreground" "LightSkyBlue"))))
 	       ((102) ;; #\f
 		(let* ((next-force (get-next toolbar 'force))
 		       (next-force-string (string-capitalize (symbol->string next-force))))
 		  (set-gravity-force toolbar next-force)
-		  (set-markup force (str/span next-force-string "foreground" "#98fb98"))))
+		  (set-markup force (string-span next-force-string "foreground" "#98fb98"))))
 	       ((109) ;; #\m
 		(let* ((next-r-mode (get-next toolbar 'r-mode))
 		       (next-r-mode-string (get-current-resistance-mode-string next-r-mode)))
@@ -231,28 +231,28 @@
 		  (and (fp/<? next-r-north 1.01)
 		       (set-gravity-resistance-north toolbar next-r-north)
 		       (set-markup r-north
-				   (str/span next-r-north-string "foreground" "LightSkyBlue")))))
+				   (string-span next-r-north-string "foreground" "LightSkyBlue")))))
 	       ((65364) ;; down arrow
 		(let* ((next-r-north (fp/round (- (!gravity-resistance-north toolbar) 0.01)))
 		       (next-r-north-string (format #f "~,2F" next-r-north)))
 		  (and (fp/>? next-r-north -0.01)
 		       (set-gravity-resistance-north toolbar next-r-north)
 		       (set-markup r-north
-				   (str/span next-r-north-string "foreground" "LightSkyBlue")))))
+				   (string-span next-r-north-string "foreground" "LightSkyBlue")))))
 	       ((65361) ;; left arrow
 		(let* ((next-r-west (fp/round (- (!gravity-resistance-west toolbar) 0.01)))
 		       (next-r-west-string (format #f "~,2F" next-r-west)))
 		  (and (fp/>? next-r-west -0.01)
 		       (set-gravity-resistance-west toolbar next-r-west)
 		       (set-markup r-west
-				   (str/span next-r-west-string "foreground" "#98fb98")))))
+				   (string-span next-r-west-string "foreground" "#98fb98")))))
 	       ((65363) ;; right arrow
 		(let* ((next-r-west (fp/round (+ (!gravity-resistance-west toolbar) 0.01)))
 		       (next-r-west-string (format #f "~,2F" next-r-west)))
 		  (and (fp/<? next-r-west 1.01)
 		       (set-gravity-resistance-west toolbar next-r-west)
 		       (set-markup r-west
-				   (str/span next-r-west-string "foreground" "#98fb98"))))))
+				   (string-span next-r-west-string "foreground" "#98fb98"))))))
 	     #t))) ;; yes, please stop this even propagation
 
 (define* (clue-toolbar-user-help stage toolbar

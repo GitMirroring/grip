@@ -1,7 +1,7 @@
 ;; -*- mode: scheme; coding: utf-8 -*-
 
 ;;;;
-;;;; Copyright (C) 2011 - 2016
+;;;; Copyright (C) 2011 - 2018
 ;;;; David Pirotte <david at altosw dot be>
 
 ;;;; This file is part of Grip.
@@ -64,7 +64,7 @@
   `(;; line 1
     (0 0 1 1				;; left top width height
      #f					;; actor's name or #f
-     ,(str/span "Left" "foreground" "#98fb98") ;; text
+     ,(string-span "Left" "foreground" "#98fb98") ;; text
      #f					;; font-name or #f
      #f					;; background or #f
      #f					;; foreground or #f
@@ -80,7 +80,7 @@
     (4 0 1 1 #f " to drag" #f #f #f #f #f fill center #t #f)
     ;; line 2
     (0 1 1 1 #f
-       ,(str/span "Release" "foreground" "LightSkyBlue")
+       ,(string-span "Release" "foreground" "LightSkyBlue")
        #f #f #f #f #f start center #t #f)
     (1 1 4 1 #f " to drop" #f #f #f #f #f fill center #f #f)))
 

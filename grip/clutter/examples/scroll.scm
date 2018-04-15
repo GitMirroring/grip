@@ -1,7 +1,7 @@
 ;; -*- mode: scheme; coding: utf-8 -*-
 
 ;;;;
-;;;; Copyright (C) 2011 - 2016
+;;;; Copyright (C) 2011 - 2018
 ;;;; David Pirotte <david at altosw dot be>
 
 ;;;; This file is part of Grip.
@@ -145,9 +145,9 @@
      #f					;; x-expand
      #f)				;; y-expand
     (1 0 1 1 #f
-       ,(string-append (str/span "\u2191" "foreground" "#98fb98")
-		       (str/span ", " "foreground" "Gainsboro")
-		       (str/span "\u2193" "foreground" "LightSkyBlue"))
+       ,(string-append (string-span "\u2191" "foreground" "#98fb98")
+		       (string-span ", " "foreground" "Gainsboro")
+		       (string-span "\u2193" "foreground" "LightSkyBlue"))
        #f #f #f #f #f start center #f #f)
     (2 0 1 1 #f " to change the selection" #f #f #f #f #f start center #f #f)))
 

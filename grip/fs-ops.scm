@@ -1,7 +1,7 @@
 ;; -*- mode: scheme; coding: utf-8 -*-
 
 ;;;;
-;;;; Copyright (C) 2011 - 2016
+;;;; Copyright (C) 2011 - 2018
 ;;;; David Pirotte <david at altosw dot be>
 
 ;;;; This file is part of Grip.
@@ -129,12 +129,16 @@
 					  (and (string-contains file a) file))
 				files)
 			    string<?))
-	     (no-a-files (filter-map (lambda (file) (str/delete file a)) a-files))
+	     (no-a-files (filter-map (lambda (file)
+                                       (string-delete-all file a))
+                             a-files))
 	     (b-files (sort (filter-map (lambda (file)
 					  (and (string-contains file b) file))
 				files)
 			    string<?))
-	     (no-b-files (filter-map (lambda (file) (str/delete file b)) b-files))
+	     (no-b-files (filter-map (lambda (file)
+                                       (string-delete-all file b))
+                             b-files))
 	     (paired-files (list)))
 	(dotimes (i (length no-a-files) paired-files)
 	  (let ((pos (list-pos (list-ref no-a-files i) no-b-files string=?)))

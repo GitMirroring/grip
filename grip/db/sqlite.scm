@@ -1,7 +1,7 @@
 ;; -*- mode: scheme; coding: utf-8 -*-
 
 ;;;;
-;;;; Copyright (C) 2011 - 2016
+;;;; Copyright (C) 2011 - 2018
 ;;;; David Pirotte <david at altosw dot be>
 
 ;;;; This file is part of Grip.
@@ -89,7 +89,7 @@
 
 
 (define (sqlite/sqlite-db-file? filename)
-  (let* ((cmd (format #f "file ~A" (str/prep-str-for-fs filename)))
+  (let* ((cmd (format #f "file ~A" (string-escape-filename filename)))
 	 (port (open-input-pipe cmd))
 	 (str (read-line port)))
     (unless (zero? (status:exit-val (close-pipe port)))

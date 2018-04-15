@@ -1,7 +1,7 @@
 ;; -*- mode: scheme; coding: utf-8 -*-
 
 ;;;;
-;;;; Copyright (C) 2011 - 2016
+;;;; Copyright (C) 2011 - 2018
 ;;;; David Pirotte <david at altosw dot be>
 
 ;;;; This file is part of Grip.
@@ -54,7 +54,7 @@
 	token)))
 
 (define* (csv-string-to-numbers line #:key (sep #\,) (func #f))
-  (map (or func string->number) (str/get-tokens line (char-set sep))))
+  (map (or func string->number) (string-tokens line sep)))
 
 
 #!

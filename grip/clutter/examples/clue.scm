@@ -1,7 +1,7 @@
 ;; -*- mode: scheme; coding: utf-8 -*-
 
 ;;;;
-;;;; Copyright (C) 2014 - 2016
+;;;; Copyright (C) 2014 - 2018
 ;;;; David Pirotte <david at altosw dot be>
 
 ;;;; This file is part of the Grip examples set.
@@ -229,7 +229,7 @@ what I did for you:
 	    (match span
 	      ((property value)
 	       (set-markup child
-			   (str/span text property value)))))
+			   (string-span text property value)))))
        (and l-align (set-line-alignment child l-align))
        (add-child grid child l t w h)
        child))))

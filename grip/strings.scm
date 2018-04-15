@@ -1,7 +1,7 @@
 ;; -*- mode: scheme; coding: utf-8 -*-
 
 ;;;;
-;;;; Copyright (C) 2011 - 2016
+;;;; Copyright (C) 2011 - 2018
 ;;;; David Pirotte <david at altosw dot be>
 
 ;;;; This file is part of Grip.
@@ -23,76 +23,85 @@
 
 ;;; Commentary:
 
-;; This code needs review and/or be rewritten: it is imported almost 'as
-;; is' from 'common', grip's ancestor, started while using guile-1.6, a
-;; past where I could not trust the module system, goops, and myself [:)
-;; as a schemer].  But I want grip-0.1.0 and kise-0.9.5 ready asap to
-;; talk to svannah, gitorious has been murdered.
+;; string-replace-all inspired by the similar procedure in guix
+;;   http://git.savannah.gnu.org/cgit/guix.git/tree/guix/utils.scm
 
 ;;; Code:
 
 
 (define-module (grip strings)
-  #:use-module (ice-9 regex)
+  #:use-module (ice-9 match)
   #:use-module (ice-9 receive)
+  ;;#:use-module (grip utils)
   
-  #:export (str/replace-all
-	    str/prep-str-for-sql
-	    str/prep-str-for-fs
-	    str/get-tokens
-	    str/contains?
-	    str/delete
-	    str/span
-	    str/read))
+  #:export (string-replace-all
+            string-escape-sql
+            string-escape-filename
+	    string-tokens
+	    string-contains-ixs
+	    string-delete-all
+	    string-span
+	    string-read))
 
 
-(define (str/replace-all str search-for replace-by)
-  (regexp-substitute/global #f search-for str 'pre replace-by 'post))
+(define* (string-replace-all str s1 s2 #:key
+                             (start 0)
+                             (end (string-length str)))
+  "Replace all occurrences of S1 in the START--END range of STR by S2."
+  (let ((str-length (string-length str))
+        (s1-length (string-length s1)))
+    (cond ((= s1-length 0)
+           (error "string-replace-all: empty s1"))
+          ((> s1-length str-length)
+           (error "string-replace-all: s1 length > str length"))
+          (else
+           (let loop ((start start)
+                      (tokens (list (substring str 0 start))))
+             (match (string-contains str s1 start end)
+               (#f
+                (string-concatenate-reverse
+                 (cons (substring str start) tokens)))
+               (index
+                (loop (+ index s1-length)
+                      (cons* s2
+                             (substring str start index)
+                             tokens)))))))))
 
-(define (str/prep-str-for-sql str)
+(define (string-escape-sql str)
   ;; ' -> ''
-  (if (string-index str #\')
-      (let ((quote (make-string 1 #\'))
-	    (2quotes (make-string 2 #\')))
-	(str/replace-all str quote 2quotes))
-      str))
+  (string-replace-all str "'" "''"))
 
-(define (str/prep-str-for-fs str)
-  ;; #\space -> #\\#\space
-  (if (string-index str #\space)
-      (str/replace-all str " " "\\ ")
-      str))
+(define %filename-reserved-chars
+  ;; it is _mandatory_ that the first character to be escaped be #\,
+  ;; since it is the escape character itself - otherwise, recursive
+  ;; results would be (re)escaped ...
+  '(#\\ #\space #\< #\> #\| #\( #\) #\& #\; #\# #\? #\*))
 
-(define (str/get-tokens s cs)
-  (string-tokenize s (char-set-complement cs)))
+(define (string-escape-filename str)
+  (let loop ((result str)
+             (esc %filename-reserved-chars))
+    (if (null? esc)
+        result
+        (let* ((s1 (string (car esc)))
+               (s2 (string-append "\\" s1)))
+          (loop (string-replace-all result s1 s2)
+                (cdr esc))))))
 
-(define (str/contains? s1 s2)
+(define (string-tokens str . chars)
+  (string-tokenize str
+                   (char-set-complement (apply char-set chars))))
+
+(define (string-contains-ixs s1 s2)
   (let* ((l-index (string-contains s1 s2))
 	 (s2-length (string-length s2))
 	 (r-index (and l-index (+ l-index s2-length))))
     (values l-index r-index s2-length)))
 
-(define (str/delete s1 s2)
-  (receive (l-index r-index s2-length)
-      (str/contains? s1 s2)
-    (if l-index
-	(if (= l-index 0)
-	    (substring s1 s2-length)
-	    (let ((a (substring s1 0 l-index))
-		  (b (substring s1 (+ l-index s2-length))))
-	      (string-append a b)))
-	s1)))
+(define (string-delete-all s1 s2)
+  (string-replace-all s1 s2 ""))
 
-
-(define (str/span item property value)
+(define (string-span item property value)
   (string-append "<span " property "=\"" value "\">" item "</span>"))
 
-(define (str/read str)
+(define (string-read str)
   (with-input-from-string str read))
-
-
-#!
-
-;; missing good example/mini tests
-
-!#

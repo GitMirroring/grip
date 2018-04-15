@@ -1,7 +1,7 @@
 ;; -*- mode: scheme; coding: utf-8 -*-
 
 ;;;;
-;;;; Copyright (C) 2011 - 2016
+;;;; Copyright (C) 2011 - 2018
 ;;;; David Pirotte <david at altosw dot be>
 
 ;;;; This file is part of Grip.
@@ -88,10 +88,10 @@
 			       top
 			       width
 			       height
-			       (str/span (if x-expand "1" "0") "foreground" "#98fb98")
-			       (str/span (if y-expand "1" "0") "foreground" "LightSkyBlue")
-			       (str/span (symbol->string x-align) "foreground" "LightSkyBlue")
-			       (str/span (symbol->string y-align) "foreground" "#98fb98")))))))
+			       (string-span (if x-expand "1" "0") "foreground" "#98fb98")
+			       (string-span (if y-expand "1" "0") "foreground" "LightSkyBlue")
+			       (string-span (symbol->string x-align) "foreground" "LightSkyBlue")
+			       (string-span (symbol->string y-align) "foreground" "#98fb98")))))))
 
 (define (clue-grid-make-child bg fg)
   (let* ((bg (get-colour bg))
@@ -175,10 +175,10 @@
     ;; line 3
     (0 2 1 1 #f "Expand" #f #f #f #f #f start center #t #f)
     (1 2 1 1 #f
-       ,(string-append (str/span ": " "foreground" "Gainsboro")
-		       (str/span "Shit-Left" "foreground" "#98fb98")
-		       (str/span ", " "foreground" "Gainsboro")
-		       (str/span "Shift-Right" "foreground" "LightSkyBlue"))
+       ,(string-append (string-span ": " "foreground" "Gainsboro")
+		       (string-span "Shit-Left" "foreground" "#98fb98")
+		       (string-span ", " "foreground" "Gainsboro")
+		       (string-span "Shift-Right" "foreground" "LightSkyBlue"))
        #f #f #f #f #f start center #t #f)
     (2 2 1 1 #f "[" #f #f "Chocolate" #f #f fill center #t #t)
     (3 2 1 2 #f "to tween" #f #f #f #f #f center center #t #f)
@@ -186,10 +186,10 @@
     ;; line 4
     (0 3 1 1 #f "Align" #f #f #f #f #f start center #t #f)
     (1 3 1 1 #f
-       ,(string-append (str/span ": " "foreground" "Gainsboro")
-		       (str/span "Left" "foreground" "LightSkyBlue")
-		       (str/span ", " "foreground" "Gainsboro")
-		       (str/span "Right" "foreground" "#98fb98"))
+       ,(string-append (string-span ": " "foreground" "Gainsboro")
+		       (string-span "Left" "foreground" "LightSkyBlue")
+		       (string-span ", " "foreground" "Gainsboro")
+		       (string-span "Right" "foreground" "#98fb98"))
        #f #f #f #f #f start center #t #f)
     (2 3 1 1 #f "[" #f #f "Chocolate" #f #f fill center #t #f)
     (4 3 1 1 #f "]" #f #f "Chocolate" #f #f fill center #t #f)))

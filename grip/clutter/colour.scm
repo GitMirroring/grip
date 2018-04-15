@@ -1,7 +1,7 @@
 ;; -*- mode: scheme; coding: utf-8 -*-
 
 ;;;;
-;;;; Copyright (C) 2011 - 2016
+;;;; Copyright (C) 2011 - 2018
 ;;;; David Pirotte <david at altosw dot be>
 
 ;;;; This file is part of Grip.
@@ -190,8 +190,8 @@
 			       (else
 				#f))))
 	   (and xlist-6
-		(str/read (string-append "#x"
-					 (list->string xlist-6))))))
+		(string-read (string-append "#x"
+                                            (list->string xlist-6))))))
 	(else
 	 #f)))
 
