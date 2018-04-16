@@ -1,6 +1,6 @@
 
 ####
-#### Copyright (C) 2011 - 2016
+#### Copyright (C) 2011 - 2018
 #### David Pirotte <david at altosw dot be>
 
 #### This file is part of Grip.
@@ -21,9 +21,12 @@
 ####
 
 
-AUTOMAKE_OPTIONS = gnu
+# AUTOMAKE_OPTIONS = gnu
 
 info_TEXINFOS = grip.texi
+
+DOC_CSS = \
+	$(wildcard css/*)
 
 grip_TEXINFOS =		\
   version.texi		\
@@ -31,4 +34,15 @@ grip_TEXINFOS =		\
   preface.texi     	\
   introduction.texi	\
   using-grip.texi	\
-  fdl.texi
+  fdl.texi		\
+  $(DOC_CSS)
+
+
+nobase_doc_DATA = \
+	$(DOC_IMAGES)		\
+	$(DOC_CSS)
+
+EXTRA_DIST = \
+	$(DOC_CSS)
+
+AM_MAKEINFOHTMLFLAGS = --css-ref=../css/manual.css
