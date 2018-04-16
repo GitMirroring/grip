@@ -77,9 +77,9 @@
   ;; results would be (re)escaped ...
   '(#\\ #\space #\< #\> #\| #\( #\) #\& #\; #\# #\? #\*))
 
-(define (string-escape-filename str)
+(define* (string-escape-filename str #:optional (r-chars %filename-reserved-chars))
   (let loop ((result str)
-             (esc %filename-reserved-chars))
+             (esc r-chars))
     (if (null? esc)
         result
         (let* ((s1 (string (car esc)))
