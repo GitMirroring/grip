@@ -34,12 +34,15 @@ grip_TEXINFOS =		\
   preface.texi     	\
   introduction.texi	\
   using-grip.texi	\
+  api-strings.texi	\
+  api.texi		\
+  indices.texi		\
   fdl.texi		\
   $(DOC_CSS)
 
 
 nobase_doc_DATA = \
-	$(DOC_IMAGES)		\
+	$(DOC_IMAGES)	\
 	$(DOC_CSS)
 
 EXTRA_DIST = \

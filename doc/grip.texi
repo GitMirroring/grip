@@ -74,6 +74,7 @@ Documentation License.''
 * Preface::
 * Introduction::
 * Using Grip::
+* API Reference::
 
 Appendices
 
@@ -81,9 +82,9 @@ Appendices
 
 Indices
 
-@c * Concept Index::
-* Index::
-
+* Concept Index::
+* Procedure Index::
+* Variable Index::
 @end menu
 
 
@@ -94,6 +95,7 @@ Indices
 @include preface.texi
 @include introduction.texi
 @include using-grip.texi
+@include api.texi
 
 
 @node GNU Free Documentation License
@@ -101,11 +103,7 @@ Indices
 
 @include fdl.texi
 
-
-@node Index
-@unnumbered Index
-
-@printindex cp
+@include indices.texi
 
 @bye
 

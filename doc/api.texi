@@ -1,0 +1,16 @@
+@c -*- mode: texinfo; coding: utf-8 -*-
+@c This is part of the Grip User Manual.
+@c Copyright (C)  2011 - 2016
+@c David Pirotte <david at altosw dot be>
+@c See the file grip.texi for copying conditions.
+
+
+@node API Reference
+@chapter API Reference
+
+@c Grip Reference Manual still is a mock-up: any help is more then
+@c welcome to improve this situation, thanks!
+
+
+@include api-strings.texi
+

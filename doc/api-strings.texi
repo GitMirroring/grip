@@ -1,0 +1,44 @@
+@c -*- mode: texinfo; coding: utf-8 -*-
+@c This is part of the Grip User Manual.
+@c Copyright (C)  2011 - 2016
+@c David Pirotte <david at altosw dot be>
+@c See the file grip.texi for copying conditions.
+
+
+@node Strings
+@section Strings
+
+The Grip procedures and methods to process strings.
+
+@subheading Procedures
+
+@ifhtml
+@indentedblock
+@table @code
+@item @ref{string-replace-all}
+@item @ref{string-delete-all}
+@end table
+@end indentedblock
+@end ifhtml
+
+
+@anchor{string-replace-all}
+@deffn Procedure string-replace-all str s1 s2 @
+                 [#:start 0] [end (string-length str)]
+
+Returns a string.
+
+Replace all occurrences of @var{s1} in the @var{start end} range of @var{str}
+by @var{s2}. It is an error to pass an empty @var{s1} value.
+@end deffn
+
+
+@anchor{string-delete-all}
+@deffn Procedure string-delete-all str s1 @
+                 [#:start 0] [end (string-length str)]
+
+Returns a string.
+
+Delete all occurrences of @var{s1} in the @var{start end} range of
+@var{str}. It is an error to pass an empty @var{s1} value.
+@end deffn
