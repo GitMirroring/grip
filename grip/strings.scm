@@ -65,8 +65,10 @@
                        (substring str start index)
                        tokens))))))))
 
-(define (string-delete-all s1 s2)
-  (string-replace-all s1 s2 ""))
+(define* (string-delete-all str s1  #:key
+                            (start 0)
+                            (end (string-length str)))
+  (string-replace-all str s1 "" #:start start #:end end))
 
 (define (string-escape-sql str)
   ;; ' -> ''
@@ -97,9 +99,6 @@
 	 (s2-length (string-length s2))
 	 (r-index (and l-index (+ l-index s2-length))))
     (values l-index r-index s2-length)))
-
-(define (string-delete-all s1 s2)
-  (string-replace-all s1 s2 ""))
 
 (define (string-span item property value)
   (string-append "<span " property "=\"" value "\">" item "</span>"))

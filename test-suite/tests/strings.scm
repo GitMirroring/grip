@@ -42,7 +42,27 @@
   (assert-true (string=? (string-replace-all "aa.bb.aaa.cc.dd" "aa" "cc")
                          "cc.bb.cca.cc.dd"))
   (assert-true (string=? (string-replace-all "aa.bb.aaaa.cc.dd" "aa" "cc")
-                         "cc.bb.cccc.cc.dd")))
+                         "cc.bb.cccc.cc.dd"))
+  (assert-true (string=? (string-replace-all "aa.bb.aa.cc.dd" "aa" "cc"
+                                             #:start 2)
+                         "aa.bb.cc.cc.dd"))
+  (assert-true (string=? (string-replace-all "aa.bb.aa.cc.dd" "aa" "cc"
+                                             #:start 2 #:end 4)
+                         "aa.bb.aa.cc.dd")))
+
+(define-method (test-string-delete-all (self <grip-tests-strings>))
+  (assert-true (string=? (string-delete-all "aa.bb.cc.dd" "bb")
+                         "aa..cc.dd"))
+  (assert-true (string=? (string-delete-all "aa.bbb.cc.dd" "bb")
+                         "aa.b.cc.dd"))
+  (assert-true (string=? (string-delete-all "aa.bbbb.cc.dd" "bb")
+                         "aa..cc.dd"))
+  (assert-true (string=? (string-delete-all "aa.bbbb.cc.dd" "bb"
+                                            #:start 5)
+                         "aa.bb.cc.dd"))
+  (assert-true (string=? (string-delete-all "aa.bbbb.cc.dd" "bb"
+                                            #:start 6 #:end 8)
+                         "aa.bbbb.cc.dd")))
 
 (define-method (test-string-escape-sql (self <grip-tests-strings>))
   (assert-true (string=? (string-escape-sql "aa'bb''cc'''dd")
@@ -75,14 +95,6 @@
                  (and (= l-index 4)
                       (= r-index 6)
                       (= s1-length 2)))))
-
-(define-method (test-string-delete-all (self <grip-tests-strings>))
-  (assert-true (string=? (string-delete-all "aa.bb.cc.dd" "bb")
-                         "aa..cc.dd"))
-  (assert-true (string=? (string-delete-all "aa.bbb.cc.dd" "bb")
-                         "aa.b.cc.dd"))
-  (assert-true (string=? (string-delete-all "aa.bbbb.cc.dd" "bb")
-                         "aa..cc.dd")))
 
 (define-method (test-string-span (self <grip-tests-strings>))
   (assert-true (string=? (string-span "Right" "foreground" "#98fb98")
