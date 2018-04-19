@@ -1,6 +1,6 @@
 
 ####
-#### Copyright (C) 2015 - 2016
+#### Copyright (C) 2015 - 2018
 #### David Pirotte <david at altosw dot be>
 
 #### This file is part of Grip.
@@ -199,6 +199,7 @@ endif
 # 	$(SOURCES)
 
 SUBDIRS = \
+	test-suite			\
 	doc
 
 # dist-hook: gen-ChangeLog

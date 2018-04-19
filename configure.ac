@@ -203,5 +203,5 @@ AC_CONFIG_FILES([
 	meta/grip-gnome-1.0.pc
 	meta/grip-sqlite-1.0.pc
 	Makefile
-	doc/Makefile])
+        test-suite/Makefile])
 AC_OUTPUT
