@@ -32,14 +32,15 @@
 (define-module (grip strings)
   #:use-module (ice-9 match)
   #:use-module (ice-9 receive)
-  ;;#:use-module (grip utils)
+  ;; #:use-module (grip utils)
   
   #:export (string-replace-all
+	    string-delete-all
             string-escape-sql
+            %filename-reserved-chars
             string-escape-filename
 	    string-tokens
 	    string-contains-ixs
-	    string-delete-all
 	    string-span
 	    string-read))
 
@@ -48,24 +49,24 @@
                              (start 0)
                              (end (string-length str)))
   "Replace all occurrences of S1 in the START--END range of STR by S2."
-  (let ((str-length (string-length str))
-        (s1-length (string-length s1)))
-    (cond ((= s1-length 0)
-           (error "string-replace-all: empty s1"))
-          ((> s1-length str-length)
-           (error "string-replace-all: s1 length > str length"))
-          (else
-           (let loop ((start start)
-                      (tokens (list (substring str 0 start))))
-             (match (string-contains str s1 start end)
-               (#f
-                (string-concatenate-reverse
-                 (cons (substring str start) tokens)))
-               (index
-                (loop (+ index s1-length)
-                      (cons* s2
-                             (substring str start index)
-                             tokens)))))))))
+  (match (string-length s1)
+    (0
+     (error "string-replace-all: empty s1"))
+    (s1-length
+     (let loop ((start start)
+                (tokens (list (substring str 0 start))))
+       (match (string-contains str s1 start end)
+         (#f
+          (string-concatenate-reverse
+           (cons (substring str start) tokens)))
+         (index
+          (loop (+ index s1-length)
+                (cons* s2
+                       (substring str start index)
+                       tokens))))))))
+
+(define (string-delete-all s1 s2)
+  (string-replace-all s1 s2 ""))
 
 (define (string-escape-sql str)
   ;; ' -> ''
