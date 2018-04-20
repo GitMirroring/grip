@@ -36,6 +36,7 @@
   
   #:export (string-replace-all
 	    string-delete-all
+            string-escape
             string-escape-sql
             %filename-reserved-chars
             string-escape-filename
@@ -70,6 +71,16 @@
                             (end (string-length str)))
   (string-replace-all str s1 "" #:start start #:end end))
 
+(define (string-escape str . chars)
+  (let loop ((result str)
+             (esc chars))
+    (if (null? esc)
+        result
+        (let* ((s1 (string (car esc)))
+               (s2 (string-append "\\" s1)))
+          (loop (string-replace-all result s1 s2)
+                (cdr esc))))))
+
 (define (string-escape-sql str)
   ;; ' -> ''
   (string-replace-all str "'" "''"))
@@ -80,15 +91,8 @@
   ;; results would be (re)escaped ...
   '(#\\ #\space #\< #\> #\| #\( #\) #\& #\; #\# #\? #\*))
 
-(define* (string-escape-filename str #:optional (r-chars %filename-reserved-chars))
-  (let loop ((result str)
-             (esc r-chars))
-    (if (null? esc)
-        result
-        (let* ((s1 (string (car esc)))
-               (s2 (string-append "\\" s1)))
-          (loop (string-replace-all result s1 s2)
-                (cdr esc))))))
+(define* (string-escape-filename str #:optional (chars %filename-reserved-chars))
+  (apply string-escape str chars))
 
 (define (string-tokens str . chars)
   (string-tokenize str
