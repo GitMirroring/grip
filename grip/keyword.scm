@@ -23,13 +23,19 @@
 
 ;;; Commentary:
 
+;; strip-keyword-args snarfed from (guix utils):
+;;   http://git.savannah.gnu.org/cgit/guix.git/tree/guix/utils.scm
+;;   where it is called strip-keyword-arguments
+
 ;;; Code:
 
 
 (define-module (grip keyword)
+  #:use-module (ice-9 match)
   #:use-module (grip push)
   
-  #:export (split-keyword-args))
+  #:export (split-keyword-args
+            strip-keyword-args))
 
 
 (define (split-keyword-args-1 args grab a b)
@@ -47,6 +53,21 @@
 
 (define (split-keyword-args args grab-these)
   (split-keyword-args-1 args grab-these (list) (list)))
+
+(define (strip-keyword-args keywords args)
+  "Remove all of the keyword arguments listed in KEYWORDS from ARGS."
+  (let loop ((args   args)
+             (result '()))
+    (match args
+      (()
+       (reverse result))
+      (((? keyword? kw) arg . rest)
+       (loop rest
+             (if (memq kw keywords)
+                 result
+                 (cons* arg kw result))))
+      ((head . tail)
+       (loop tail (cons head result))))))
 
 
 #!
