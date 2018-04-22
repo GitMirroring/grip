@@ -8,7 +8,7 @@
 @node Strings
 @section Strings
 
-The Grip procedures and methods to process strings.
+Grip procedures and variables to process strings.
 
 @subheading Procedures
 
@@ -17,10 +17,31 @@ The Grip procedures and methods to process strings.
 @table @code
 @item @ref{string-replace-all}
 @item @ref{string-delete-all}
+@item @ref{string-escape}
+@item @ref{string-escape-sql}
+@item @ref{string-escape-filename}
+@item @ref{string-tokens}
+@item @ref{string-contains-ixs}
+@item @ref{string-contains-ci-ixs}
+@item @ref{string-span}
+@item @ref{string-read}
 @end table
 @end indentedblock
 @end ifhtml
 
+
+@subheading Variables
+
+@ifhtml
+@indentedblock
+@table @code
+@item @ref{%filename-reserved-chars}
+@end table
+@end indentedblock
+@end ifhtml
+
+
+@subheading Procedures
 
 @anchor{string-replace-all}
 @deffn Procedure string-replace-all str s1 s2 @
@@ -42,3 +63,133 @@ Returns a string.
 Delete all occurrences of @var{s1} in the @var{start end} range of
 @var{str}. It is an error to pass an empty @var{s1} value.
 @end deffn
+
+
+@anchor{string-escape}
+@deffn Procedure string-escape str c1 c2 c3 @dots{}
+
+Returns a string.
+
+Replaces all @var{str} occurrences of @var{c1}, @var{c2}, @var{c3}
+@dots{} by @var{\c1}, @var{\c2}, @var{\c3} @dots{}
+@end deffn
+
+
+@anchor{string-escape-sql}
+@deffn Procedure string-escape-sql str
+
+Returns a string.
+
+Replaces all @var{str} occurrences of @code{'} by @code{''}.
+@end deffn
+
+
+@anchor{string-escape-filename}
+@deffn Procedure string-escape-filename str @
+                 [chars %filename-reserved-chars]
+
+Returns a string.
+
+This procedure is implemented as @code{(apply string-escape str chars)},
+where @var{chars}, which is optional, defaults to the list given by
+@ref{%filename-reserved-chars}.
+
+If you provide your own list of chars and if it contains @code{\}, then
+it must be the first element of the list (since @code{\} is the escape
+char itself).
+@end deffn
+
+
+@anchor{string-tokens}
+@deffn Procedure string-tokens str [#:start 0]  @
+                  [#:end (string-length str)] c1 c2 c3 @dots{}
+
+Returns a a list of strings.
+
+Split the string into a list of substring, where each substrig is a
+maximal non-empty contiguous sequence of characters, defined as:
+
+@lisp
+(char-set-complement (apply char-set chars))
+@end lisp
+
+If @var{start} or @var{end} are provided, they restrict
+@code{string-tokens} to operate on the indicated substring of @var{str}.
+@end deffn
+
+@anchor{string-contains-ixs}
+@deffn Procedure string-contains-ixs s1 s2 [#:start1 0] @
+                 [end1 (string-length s1)] [#:start2 0] @
+                 [end2 (string-length s2)]
+
+Returns three values.
+
+If @var{s1} contains @var{s2}, the returned values are the @var{s1}
+index of the first char of @var{s2}, the @var{s1} index of the first
+char that follows @var{s2}, and the length of @var{s2}.  Otherwise, it
+returns @code{#f #f} and the length of @var{s2}.
+
+The optional keyword start/end indices maybe be provided to restrict the
+operation to the indicated substring.
+@end deffn
+
+@anchor{string-contains-ci-ixs}
+@deffn Procedure string-contains-ci-ixs s1 s2 [#:start1 0] @
+                 [end1 (string-length s1)] [#:start2 0] @
+                 [end2 (string-length s2)] 
+
+Returns three values.
+
+If @var{s1} contains @var{s2}, the returned values are the @var{s1}
+index of the first char of @var{s2}, the @var{s1} index of the first
+char that follows @var{s2}, and the length of @var{s2}.  Otherwise, it
+returns @code{#f #f} and the length of @var{s2}.
+
+The optional keyword start/end indices maybe be provided to restrict the
+operation to the indicated substring.
+
+Character comparison is done case-insensitively.
+@end deffn
+
+
+@anchor{string-span}
+@deffn Procedure string-span str p1 v1 p2 v2 p3 v3 @dots{}
+
+Returns a string.
+
+Makes a @samp{span} string as defined by the
+@uref{@value{UPANGO-MARKUP-FORMAT}, Pango Text Attribute Markup Markup
+Language}. Note that @code{string-span} does not verify the validity of
+provided properties an values.
+
+It is an error to pass an odd quantity of properties and values.
+@end deffn
+
+
+@anchor{string-read}
+@deffn Procedure string-read str
+
+Returns a value.
+
+The returned value is the result of calling @code{read} upon @var{str},
+as in:
+
+@lisp
+(with-input-from-string str read)
+@end lisp
+
+@end deffn
+
+
+@subheading Variables
+
+@anchor{%filename-reserved-chars}
+@defvr Variable %filename-reserved-chars
+
+A list containing the following characters:
+
+@lisp
+ \ space < > | ( ) & ; # ? *
+@end lisp
+
+@end defvr

@@ -85,6 +85,7 @@ Indices
 * Concept Index::
 * Procedure Index::
 * Variable Index::
+* Type Index::
 @end menu
 
 

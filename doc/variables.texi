@@ -25,3 +25,5 @@
 @set UGRIP-LATEST http://download.savannah.gnu.org/releases/grip/grip-@value{VERSION}.tar.gz
 @set UGRIP-WIKIPEDIA https://en.wikipedia.org/wiki/Grip_(job)
 @set UFOLIOT http://www.gnu.org/software/foliot/
+
+@set UPANGO-MARKUP-FORMAT https://developer.gnome.org/pango/stable/PangoMarkupFormat.html
