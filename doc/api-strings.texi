@@ -158,7 +158,7 @@ Character comparison is done case-insensitively.
 Returns a string.
 
 Makes a @samp{span} string as defined by the
-@uref{@value{UPANGO-MARKUP-FORMAT}, Pango Text Attribute Markup Markup
+@uref{@value{UPANGO-MARKUP-FORMAT}, Pango Text Attribute Markup
 Language}. Note that @code{string-span} does not verify the validity of
 provided properties an values.
 
