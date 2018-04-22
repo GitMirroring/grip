@@ -32,8 +32,9 @@
 (define-module (grip strings)
   #:use-module (ice-9 match)
   #:use-module (ice-9 receive)
-  ;; #:use-module (grip utils)
-  
+  #:use-module (grip keyword)
+  #:use-module (grip utils)
+
   #:export (string-replace-all
 	    string-delete-all
             string-escape
@@ -42,6 +43,7 @@
             string-escape-filename
 	    string-tokens
 	    string-contains-ixs
+            string-contains-ci-ixs
 	    string-span
 	    string-read))
 
@@ -94,18 +96,58 @@
 (define* (string-escape-filename str #:optional (chars %filename-reserved-chars))
   (apply string-escape str chars))
 
-(define (string-tokens str . chars)
-  (string-tokenize str
-                   (char-set-complement (apply char-set chars))))
+(define* (string-tokens str #:key
+                        (start 0)
+                        (end (string-length str))
+                        . chars)
+  (let ((chars (strip-keyword-args '(#:start #:end) chars)))
+    (string-tokenize str
+                     (char-set-complement (apply char-set chars))
+                     start end)))
 
-(define (string-contains-ixs s1 s2)
-  (let* ((l-index (string-contains s1 s2))
+(define* (string-contains-ixs s1 s2 #:key
+                              (start1 0)
+                              (end1 (string-length s1))
+                              (start2 0)
+                              (end2 (string-length s2)))
+  (let* ((l-index (string-contains s1 s2 start1 end1 start2 end2))
 	 (s2-length (string-length s2))
 	 (r-index (and l-index (+ l-index s2-length))))
     (values l-index r-index s2-length)))
 
-(define (string-span item property value)
-  (string-append "<span " property "=\"" value "\">" item "</span>"))
+(define* (string-contains-ci-ixs s1 s2 #:key
+                                 (start1 0)
+                                 (end1 (string-length s1))
+                                 (start2 0)
+                                 (end2 (string-length s2)))
+  (let* ((l-index (string-contains-ci s1 s2 start1 end1 start2 end2))
+	 (s2-length (string-length s2))
+	 (r-index (and l-index (+ l-index s2-length))))
+    (values l-index r-index s2-length)))
+
+(define (make-span-attrs-string attrs)
+  (if (odd? (length attrs))
+      (error "string-pan: wrong attrs, expected even, got odd.")
+      (let loop ((plist attrs)
+                 (markup-string ""))
+        (match plist
+          ((prop val . rests)
+           (loop rests
+                 (string-append markup-string
+                                prop
+                                "=\""
+                                (if (string? val)
+                                    val
+                                    (number->string val))
+                                (if (null? rests) "\"" "\" "))))
+          (()
+           (string-append markup-string ">"))))))
+
+(define (string-span str . attrs)
+  (string-append "<span "
+                 (make-span-attrs-string attrs)
+                 str
+                 "</span>"))
 
 (define (string-read str)
   (with-input-from-string str read))
