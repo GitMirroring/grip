@@ -101,8 +101,11 @@
                          "<span foreground=\"#98fb98\">Right</span>")))
 
 (define-method (test-string-span (self <grip-tests-strings>))
+  (assert-exception (string-span "Right" "foreground"))
   (assert-true (string=? (string-span "Right" "foreground" "#98fb98")
-                         "<span foreground=\"#98fb98\">Right</span>")))
+                         "<span foreground=\"#98fb98\">Right</span>"))
+  (assert-true (string=? (string-span "david" "colour" "blue" "size" 12)
+                         "<span colour=\"blue\" size=\"12\">david</span>")))
 
 
 (exit-with-summary (run-all-defined-test-cases))
