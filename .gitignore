@@ -16,7 +16,6 @@ meta/grip-gnome-1.0.pc
 meta/grip-clutter-1.0.pc
 doc/version.texi
 doc/stamp-vti
-doc/grip.t2p
 grip/clutter/misc
 grip/clutter/menu.scm
 grip/clutter/examples/template
@@ -37,12 +36,15 @@ grip/clutter/examples/drop
 *.cp
 *.cps
 *.fn
+*.fns
 *.ky
 *.log
 *.pg
 *.toc
 *.tp
+*.tp2
 *.vr
+*.vrs
 *.html
 *.info
 *.pdf
