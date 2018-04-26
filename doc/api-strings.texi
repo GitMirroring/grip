@@ -8,7 +8,12 @@
 @node Strings
 @section Strings
 
-Grip procedures and variables to process strings.
+Grip procedures and variables to process strings. The module is loaded
+by entering the following:
+
+@lisp
+(use-modules (grip strings))
+@end lisp
 
 @subheading Procedures
 
@@ -160,7 +165,13 @@ Returns a string.
 Makes a @samp{span} string as defined by the
 @uref{@value{UPANGO-MARKUP-FORMAT}, Pango Text Attribute Markup
 Language}. Note that @code{string-span} does not verify the validity of
-provided properties an values.
+provided properties and values. For example:
+
+@lisp
+(string-span "Guile" "foreground" "blue" "size" "x-large")
+@print{}
+$2 = "<span foreground=\"blue\" size=\"x-large\">Guile</span>"
+@end lisp
 
 It is an error to pass an odd quantity of properties and values.
 @end deffn
