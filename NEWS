@@ -2,19 +2,94 @@
 
 #+TITLE: Grip NEWS
 
+#+BEGIN_COMMENT
+
+Copyright (C) 2011 - 2018
+David Pirotte <david at altosw dot be>
+
+This document is part of Grip.
+
+Copying and distribution of this file, with or without modification, are
+permitted in any medium without royalty provided the copyright notice
+and this notice are preserved.  This file is offered as-is, without any
+warranty.
+
+#+END_COMMENT
+
+
+                 Grip - History of user-visible changes
+                 ======================================
+
+      Please send Grip bug reports to one or both of the following
+                               addresses:
+
+                           guile-user@gnu.org
+                         david at altosw dot be
+
+
 * Latest News
+
+** April 2018
+
+Grip version 0.1.3 is released
+
+*** Changes since 0.1.2
+
+Here is a summary of the changes since version 0.1.2. See Grip's
+[[http://git.savannah.gnu.org/cgit/grip.git/][git summary]] and [[http://git.savannah.gnu.org/cgit/grip.git/log][git log]] for a complete description.
+
+**** Interfaces changes
+
+The following procedures have been renamed, and their interface has
+sometimes also changed (see the reference manual, also available
+online):
+
+| New name               | Previous name        |
+|------------------------+----------------------|
+| string-replace-all     | str/replace-all      |
+| string-escape-sql      | str/prep-str-for-sql |
+| string-escape-filename | str/prep-str-for-fs  |
+| string-tokens          | str/get-tokens       |
+| string-contains-ixs    | str/contains?        |
+| string-span            | str/span             |
+| string-read            | str/read             |
+
+**** New interfaces
+
+string-delete-all
+string-escape
+string-contains-ci-ixs
+
+**** New variables
+
+%filename-reserved-chars
+
+**** Documentation
+
+Till now, Grip documentation was just a mock-up. There still is quite a
+lot to do - along with reviewing/rewriting grip's modules) - but the
+good news are I started to work on it:
+
+  - (grip strings) is now fully documented;
+  - the reference manual is now available online.
+
+**** Bugs fixed
+
+There was a bug in str/replace-all, that would produce wrong results if
+the str argument would contain valid regexp characters.  This has been
+fixed in string-replace-all.
+
+
+* Older News
 
 ** March 2018
 
 Grip version 0.1.2 is released
 
-** Changes since 0.1.1
+*** Changes since 0.1.1
 
-Here is a summary of the changes since version 0.1.1. See Grip's git
-summary [1] and git log [2] for a complete description:
-
-	[1] http://git.savannah.gnu.org/cgit/grip.git/
-	[2] http://git.savannah.gnu.org/cgit/grip.git/log
+Here is a summary of the changes since version 0.1.1. See Grip's
+[[http://git.savannah.gnu.org/cgit/grip.git/][git summary]] and [[http://git.savannah.gnu.org/cgit/grip.git/log][git log]] for a complete description.
 
 Dependencies
 ------------
@@ -43,8 +118,6 @@ Bugs fixed
 	- The configure step was raising an exception if it could not
       find guile-gnome, but it should not, it should just not install
       grip-gnome in this case: this is fixed now.
-
-* Older News
 
 ** 29 Feb 2016
 
