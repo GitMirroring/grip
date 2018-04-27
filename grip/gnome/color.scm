@@ -1,7 +1,7 @@
 ;; -*- mode: scheme; coding: utf-8 -*-
 
 ;;;;
-;;;; Copyright (C) 2011 - 2016
+;;;; Copyright (C) 2011 - 2018
 ;;;; David Pirotte <david at altosw dot be>
 
 ;;;; This file is part of Grip.
@@ -26,52 +26,52 @@
 ;;; Code:
 
 
-(define-module (grip gnome colours)
+(define-module (grip gnome color)
   #:use-module (srfi srfi-1)
   #:use-module (ice-9 rdelim)
   #:export (%palette
-	    colour-set
-	    colour-set-bg
-	    colour-set-border
-	    colour-set-fg
-	    colour-set-name
-	    colour-set-ids
-	    colour-set-names))
+	    color-set
+	    color-set-bg
+	    color-set-border
+	    color-set-fg
+	    color-set-name
+	    color-set-ids
+	    color-set-names))
 
 
 (define %palette #f)
 
 (eval-when (expand load eval)
   (let ((whereami (dirname (search-path %load-path
-					"grip/gnome/colours.scm"))))
+					"grip/gnome/color.scm"))))
     (set! %palette
 	 ;; (name . (background border foreground))
 	  (call-with-input-file
-	      (string-append whereami "/colour-sets")
+	      (string-append whereami "/color-set")
 	    read))))
 
 
-(define (colour-set id)
+(define (color-set id)
   (assq-ref %palette id))
 
-(define (colour-set-bg id)
-  (list-ref (colour-set id) 0))
+(define (color-set-bg id)
+  (list-ref (color-set id) 0))
 
-(define (colour-set-border id)
-  (list-ref (colour-set id) 1))
+(define (color-set-border id)
+  (list-ref (color-set id) 1))
 
-(define (colour-set-fg id)
-  (list-ref (colour-set id) 2))
+(define (color-set-fg id)
+  (list-ref (color-set id) 2))
 
-(define (colour-set-name id)
-  (list-ref (colour-set id) 3))
+(define (color-set-name id)
+  (list-ref (color-set id) 3))
 
-(define (colour-set-ids)
+(define (color-set-ids)
   (filter-map (lambda (set) (car set))
       %palette))
 
-(define (colour-set-names)
-  (filter-map (lambda (entry) (colour-set-name (car entry)))
+(define (color-set-names)
+  (filter-map (lambda (entry) (color-set-name (car entry)))
       %palette))
 
 
@@ -82,19 +82,19 @@
 
 #!
 
-(use-modules (grip gnome colours))
-(reload-module (resolve-module '(grip gnome colours)))
+(use-modules (grip gnome color))
+(reload-module (resolve-module '(grip gnome color)))
 
 %palette
 
-(colour-set 1)
-(colour-set-bg 1)
-(colour-set-border 1)
-(colour-set-fg 1)
-(colour-set-name 1)
+(color-set 1)
+(color-set-bg 1)
+(color-set-border 1)
+(color-set-fg 1)
+(color-set-name 1)
 
-(colour-set-ids)
-(colour-set-names)
+(color-set-ids)
+(color-set-names)
 
 
 ;; Gtk widget states

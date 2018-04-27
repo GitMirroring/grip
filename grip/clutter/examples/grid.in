@@ -5,7 +5,7 @@ exec @GUILE@ --no-auto-compile -e main -s "$0" "$@"
 !#
 
 ;;;;
-;;;; Copyright (C) 2011 - 2016
+;;;; Copyright (C) 2011 - 2018
 ;;;; David Pirotte <david at altosw dot be>
 
 ;;;; This file is part of Grip.
@@ -52,7 +52,7 @@ exec @GUILE@ --no-auto-compile -e main -s "$0" "$@"
 	     (grip clutter)
 	     (grip clutter bin)
 	     (grip clutter grid)
-	     (grip clutter colour)
+	     (grip clutter color)
 	     (grip clutter globals)
 	     (grip clutter constraint)
 	     (grip clutter examples clue)
@@ -81,23 +81,23 @@ exec @GUILE@ --no-auto-compile -e main -s "$0" "$@"
     (cond (help? (clue-display-help clue-cmd oport))
 	  (version? (clue-display-version clue-name oport))
 	  (else
-	   (let* ((stage-colour *clus-stage-colour*)
-		  (grid-colour (get-darker-colour stage-colour))
-		  (grid-child-bg (get-lighter-colour *clus-stage-colour*))
-		  (grid-child-fg (get-colour "Gainsboro"))
+	   (let* ((stage-color *clus-stage-color*)
+		  (grid-color (get-darker-color stage-color))
+		  (grid-child-bg (get-lighter-color *clus-stage-color*))
+		  (grid-child-fg (get-color "Gainsboro"))
 		  (stage (make <clus-stage>
 			   #:width *clus-stage-width*
 			   #:height *clus-stage-height*
 			   #:title clue-title
-			   #:colour stage-colour))
+			   #:color stage-color))
 		  (grid (make <clus-grid>
-			  #:colour grid-colour
+			  #:color grid-color
 			  #:orientation 'horizontal
 			  #:row-spacing 2
 			  #:column-spacing 2
 			  #:row-homogeneous #t       ;; should be #f but with the current binding,
 			  #:column-homogeneous #f))  ;; 1.12.2, it leads to bad grid content display
-		  (help (clue-grid-user-help #:bg #f #;grid-colour
+		  (help (clue-grid-user-help #:bg #f #;grid-color
 					     #:cbg #f #;grid-child-bg
 					     #:cfg grid-child-fg))
 		  (clue (make <clue>

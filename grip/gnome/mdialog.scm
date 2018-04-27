@@ -1,7 +1,7 @@
 ;; -*- mode: scheme; coding: utf-8 -*-
 
 ;;;;
-;;;; Copyright (C) 2011 - 2016
+;;;; Copyright (C) 2011 - 2018
 ;;;; David Pirotte <david at altosw dot be>
 
 ;;;; This file is part of Grip.
@@ -26,7 +26,7 @@
 ;;; Code:
 
 
-(define-module (grip gnome mdialogs)
+(define-module (grip gnome mdialog)
   #:use-module (grip reexport)
   #:use-module (grip gnome mdialog-1b)
   #:use-module (grip gnome mdialog-2b))

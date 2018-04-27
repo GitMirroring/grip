@@ -42,8 +42,8 @@
   #:use-module (gnome clutter)
   #:use-module (grip g-export)
   #:use-module (grip utils)
-  #:use-module (grip strings)
-  #:use-module (grip clutter colour)
+  #:use-module (grip string)
+  #:use-module (grip clutter color)
   #:use-module (grip clutter label)
   #:use-module (grip clutter grid)
   #:use-module (grip clutter utils)
@@ -73,7 +73,7 @@
   (let ((s-idx? (!s-idx self)))
     (and s-idx?
 	 (set-color (get-child-at-index self s-idx?)
-		    (get-colour (!fg self))))))
+		    (get-color (!fg self))))))
 
 (define-method (choose (self <clue-menu>) index)
   (and (integer? index)
@@ -81,7 +81,7 @@
        (< index (length (get-children self)))
        (let ((item (get-child-at-index self index)))
 	 (unchoose self)
-	 (set-color item (get-colour (!sfg self)))
+	 (set-color item (get-color (!sfg self)))
 	 (set! (!s-idx self) index))))
 
 (define %clue-scroll-menu-items
@@ -90,15 +90,15 @@
 			(number->string (+ i 1))))
     (iota 11)))
 
-(define (clue-scroll-make-menu-item i-text font colour margin)
-  (let ((item (clus-make-label i-text font (get-colour colour))))
+(define (clue-scroll-make-menu-item i-text font color margin)
+  (let ((item (clus-make-label i-text font (get-color color))))
     (set-margin-left item margin)
     (set-margin-right item margin)
     item))
 
 (define (clue-scroll-make-menu items font bg fg sfg spacing margin)
   (let ((menu (make <clue-menu>
-		#:background-color (get-colour bg)
+		#:background-color (get-color bg)
 		#:fg fg
 		#:sfg sfg))
 	(layout (make <clutter-box-layout>
@@ -165,9 +165,9 @@
 (define* (clue-scroll-user-help stage scroll
 				#:key (bg #f)
 				(cbg #f)
-				(cfg (get-colour "Gainsboro")))
+				(cfg (get-color "Gainsboro")))
   (let* ((grid (make <clus-grid>
-		 ;; #:background-color (get-darker-colour *clue-stage-colour*)
+		 ;; #:background-color (get-darker-color *clue-stage-color*)
 		 #:orientation 'horizontal
 		 #:row-spacing 2
 		 #:column-spacing 4
@@ -177,5 +177,5 @@
 			  (clue-help-grid-add-child grid spec))
 		     %scroll-help-specs)))
     (install-stage-key-press-signals stage scroll)
-    (and bg (set-background-color grid (get-colour bg)))
+    (and bg (set-background-color grid (get-color bg)))
     grid))

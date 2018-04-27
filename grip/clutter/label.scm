@@ -1,7 +1,7 @@
 ;; -*- mode: scheme; coding: utf-8 -*-
 
 ;;;;
-;;;; Copyright (C) 2011 - 2016
+;;;; Copyright (C) 2011 - 2018
 ;;;; David Pirotte <david at altosw dot be>
 
 ;;;; This file is part of Grip.
@@ -37,7 +37,7 @@
   #:use-module (gnome-2)
   #:use-module (gnome gobject)
   #:use-module (gnome clutter)
-  #:use-module (grip clutter colour)
+  #:use-module (grip clutter color)
 
   #:duplicates (merge-generics
 		replace
@@ -54,11 +54,11 @@
 	       #:font-name font
 	       #:text (string char))))
 
-(define* (clus-make-label text font colour #:optional markup?)
+(define* (clus-make-label text font color #:optional markup?)
   (let ((l (make <clutter-text>
 	     #:font-name font
 	     #:text text
-	     #:color (if (string? colour)(get-colour colour) colour))))
+	     #:color (if (string? color)(get-color color) color))))
     (when markup? (set-use-markup l #t))
     (receive (w h)
 	(get-size l)

@@ -43,11 +43,11 @@
   #:use-module (gnome glib)
   #:use-module (gnome gw gdk) ;; gdk-pixbuf
   #:use-module (gnome clutter)
-  #:use-module (grip nbs)
-  #:use-module (grip strings)
+  #:use-module (grip number)
+  #:use-module (grip string)
   #:use-module (grip utils)
   #:use-module (grip clutter)
-  #:use-module (grip clutter colour)
+  #:use-module (grip clutter color)
   #:use-module (grip clutter constraint)
   #:use-module (grip clutter align)
   #:use-module (grip clutter actor)
@@ -258,9 +258,9 @@
 (define* (clue-toolbar-user-help stage toolbar
 				 #:key (bg #f)
 				 (cbg #f)
-				 (cfg (get-colour "Gainsboro")))
+				 (cfg (get-color "Gainsboro")))
   (let* ((grid (make <clus-grid>
-		 ;; #:background-color (get-darker-colour *clue-stage-colour*)
+		 ;; #:background-color (get-darker-color *clue-stage-color*)
 		 #:orientation 'horizontal
 		 #:row-spacing 2
 		 #:column-spacing 4
@@ -278,5 +278,5 @@
     (install-stage-button-press-signals stage toolbar gravity)
     (install-stage-key-press-signals stage toolbar
 				     gravity pole force r-mode r-north r-west)
-    (and bg (set-background-color grid (get-colour bg)))
+    (and bg (set-background-color grid (get-color bg)))
     grid))

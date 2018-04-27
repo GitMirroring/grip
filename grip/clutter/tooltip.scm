@@ -1,7 +1,7 @@
 ;; -*- mode: scheme; coding: utf-8 -*-
 
 ;;;;
-;;;; Copyright (C) 2011 - 2016
+;;;; Copyright (C) 2011 - 2018
 ;;;; David Pirotte <david at altosw dot be>
 
 ;;;; This file is part of Grip.
@@ -43,7 +43,7 @@
   #:use-module (gnome clutter)
   #:use-module (grip g-export)
   #:use-module (grip goops)
-  ;; #:use-module (grip clutter colour)
+  ;; #:use-module (grip clutter color)
   ;; #:use-module (grip clutter globals)
   ;; #:use-module (grip clutter constraint)
   ;; #:use-module (grip clutter gravity)

@@ -5,7 +5,7 @@ exec @GUILE@ --no-auto-compile -e main -s "$0" "$@"
 !#
 
 ;;;;
-;;;; Copyright (C) 2011 - 2016
+;;;; Copyright (C) 2011 - 2018
 ;;;; David Pirotte <david at altosw dot be>
 
 ;;;; This file is part of Grip.
@@ -78,11 +78,11 @@ exec @GUILE@ --no-auto-compile -e main -s "$0" "$@"
 	   (let* ((stage (make <clus-stage> #:width *clus-stage-width*
 			       #:height *clus-stage-height*
 			       #:title clue-title
-			       #:colour *clus-stage-colour*))
+			       #:color *clus-stage-color*))
 		  (toolbar (make <clus-toolbar>
 			     #:name "Toolbar"
 			     ;; #:border 2
-			     #:background-color (get-darker-colour (get-colour "Gainsboro"))
+			     #:background-color (get-darker-color (get-color "Gainsboro"))
 			     #:items (list (clus-fullscreen-toolbar-item stage)
 					   (make <clus-toolbar-item>
 					     #:icon (get-icon-filename "view-refresh.png")

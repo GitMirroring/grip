@@ -1,7 +1,7 @@
 ;; -*- mode: scheme; coding: utf-8 -*-
 
 ;;;;
-;;;; Copyright (C) 2011 - 2016
+;;;; Copyright (C) 2011 - 2018
 ;;;; David Pirotte <david at altosw dot be>
 
 ;;;; This file is part of Grip.
@@ -32,9 +32,9 @@
 ;;; Code:
 
 
-(define-module (grip nbs nb2str)
+(define-module (grip number nb2str)
   #:use-module (ice-9 format)
-  #:use-module (grip nbs fp)
+  #:use-module (grip number fp)
   
   #:export (nb/commify-1
 	    nb/commify

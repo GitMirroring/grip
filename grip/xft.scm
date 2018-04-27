@@ -39,7 +39,7 @@
   #:use-module (grip reexport)
   #:use-module (grip push)
   #:use-module (grip utils)
-  #:use-module (grip strings)
+  #:use-module (grip string)
   #:use-module (grip nbs fp)
 
   #:export (xft/get-settings
@@ -52,7 +52,7 @@
 (eval-when (expand load eval)
   (re-export-public-interface (grip push)
 			      (grip utils)
-			      (grip strings)
+			      (grip string)
 			      (grip nbs fp))
 
   (define (get-xft-settings)

@@ -1,7 +1,7 @@
 ;; -*- mode: scheme; coding: utf-8 -*-
 
 ;;;;
-;;;; Copyright (C) 2011 - 2016
+;;;; Copyright (C) 2011 - 2018
 ;;;; David Pirotte <david at altosw dot be>
 
 ;;;; This file is part of Grip.
@@ -32,13 +32,13 @@
 ;;; Code:
 
 
-(define-module (grip nbs hex)
+(define-module (grip number hex)
   #:use-module (ice-9 format)
   #:use-module (ice-9 receive)
-  #:use-module (grip nbs fp)
+  #:use-module (grip number fp)
 
-  #:export (hex/colour2int
-	    hex/colour2dec))
+  #:export (hex/color2int
+	    hex/color2dec))
 
 
 (define (wifs col-str)
@@ -47,7 +47,7 @@
 (define (cei int)
   (fp/round (exact->inexact (/ int 255)) 2))
 
-(define (hex/colour2int hex)
+(define (hex/color2int hex)
   (let* ((hex-str   (if (string? hex) hex (symbol->string hex)))
 	 (str-red   (substring hex-str 0 2))
 	 (str-green (substring hex-str 2 4))
@@ -56,9 +56,9 @@
 	    (wifs str-green)
 	    (wifs str-blue))))
 
-(define (hex/colour2dec hex)
+(define (hex/color2dec hex)
   (receive (red green blue)
-      (hex/colour2int hex)
+      (hex/color2int hex)
     (values (cei red)
 	    (cei green)
 	    (cei blue))))
@@ -66,10 +66,10 @@
 
 #!
 
-(hex/colour2int '839fa0)
-(hex/colour2dec '839fa0)
+(hex/color2int '839fa0)
+(hex/color2dec '839fa0)
 
-(hex/colour2dec 'ad7fa8)
+(hex/color2dec 'ad7fa8)
 
 !#
 

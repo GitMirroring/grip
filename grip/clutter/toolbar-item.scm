@@ -1,7 +1,7 @@
 ;; -*- mode: scheme; coding: utf-8 -*-
 
 ;;;;
-;;;; Copyright (C) 2011 - 2016
+;;;; Copyright (C) 2011 - 2018
 ;;;; David Pirotte <david at altosw dot be>
 
 ;;;; This file is part of Grip.
@@ -48,7 +48,7 @@
   #:use-module (grip goops)
   #:use-module (grip utils)
   #:use-module (grip clutter actor)
-  #:use-module (grip clutter colour)
+  #:use-module (grip clutter color)
   #:use-module (grip clutter constraint)
   #:use-module (grip clutter globals)
   #:use-module (grip clutter gravity)
@@ -127,11 +127,11 @@
 	 (2icon (and (!2icon self) (make <clus-image> #:filename (!2icon self))))
 	 (2tip (!2tip self))
 	 (2tooltip (and 2tip (make <clus-tooltip> #:text 2tip))))
-    (set-background-color self (get-colour (!on-leave-bg self)))
+    (set-background-color self (get-color (!on-leave-bg self)))
     (set-size self width height)
     (set-content self icon)
     (set-reactive self #t)
-    (set! (!on-click-bg self) (get-darker-colour (!on-leave-bg self)))
+    (set! (!on-click-bg self) (get-darker-color (!on-leave-bg self)))
     (set! (!icon self) icon)
     (set! (!1icon self) icon)
     (set! (!2icon self) 2icon)
@@ -156,14 +156,14 @@
 			(when tooltip (show tooltip)))
 		       (item-on-hold 'nothing)
 		       (else
-			(set-background-color self (get-colour (!on-enter-bg self)))
+			(set-background-color self (get-color (!on-enter-bg self)))
 			(when tooltip (show tooltip)))))
 	       #f)) ;; yes, please propagate the event
     (connect self
 	     'leave-event
 	     (lambda (a e)
 	       (let ((tooltip (!tooltip self)))
-		 (set-background-color self (get-colour (!on-leave-bg self)))
+		 (set-background-color self (get-color (!on-leave-bg self)))
 		 (when tooltip (hide tooltip)))
 	       #f)) ;; yes, please propagate the event
     (connect self
@@ -179,7 +179,7 @@
 		     (tooltip (!tooltip self)))
 		 (when (and item-on-hold
 			    (eq? item-on-hold self))
-		   (set-background-color self (get-colour (!on-leave-bg self)))
+		   (set-background-color self (get-color (!on-leave-bg self)))
 		   (case (get-button event)
 		     ((1) ((!left-cb self) self))
 		     ((2) ((!middle-cb self) self))

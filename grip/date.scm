@@ -1,7 +1,7 @@
 ;; -*- mode: scheme; coding: utf-8 -*-
 
 ;;;;
-;;;; Copyright (C) 2011 - 2016
+;;;; Copyright (C) 2011 - 2018
 ;;;; David Pirotte <david at altosw dot be>
 
 ;;;; This file is part of Grip.
@@ -35,7 +35,7 @@
 ;;; Code:
 
 
-(define-module (grip dates)
+(define-module (grip date)
   #:use-module (ice-9 format)
   #:use-module (ice-9 receive)
   #:use-module (ice-9 regex)
@@ -43,7 +43,7 @@
   #:use-module (ice-9 rdelim)
   #:use-module (grip reexport)
   #:use-module (grip do)
-  #:use-module (grip regexp)
+  #:use-module (grip regex)
 
   #:export (date/get-filters
 	    date/get-filter
@@ -61,7 +61,7 @@
 			      (ice-9 receive)
 			      (ice-9 regex)
 			      (grip do)
-			      (grip regexp)))
+			      (grip regex)))
 
 
 (define date/build-date-regexp-str

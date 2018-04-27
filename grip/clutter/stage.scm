@@ -1,7 +1,7 @@
 ;; -*- mode: scheme; coding: utf-8 -*-
 
 ;;;;
-;;;; Copyright (C) 2011 - 2016
+;;;; Copyright (C) 2011 - 2018
 ;;;; David Pirotte <david at altosw dot be>
 
 ;;;; This file is part of Grip.
@@ -48,7 +48,7 @@
   #:use-module (grip keyword)
   #:use-module (grip utils)
   #:use-module (grip clutter utils)
-  #:use-module (grip clutter colour)
+  #:use-module (grip clutter color)
   #:use-module (grip clutter globals)
 
   #:duplicates (merge-generics
@@ -63,7 +63,7 @@
 	    clus-stage-set-item-on-hold))
 
 
-(g-export !colour)
+(g-export !color)
 
 
 (define clus-stage-get-item-on-hold #f)
@@ -82,8 +82,8 @@
 ;;;
 
 (define-class <clus-stage> (<clutter-stage>)
-  (colour #:accessor !colour
-	  #:init-keyword #:colour
+  (color #:accessor !color
+	  #:init-keyword #:color
 	  #:allocation #:virtual
 	  #:slot-ref (lambda (obj)
 		       (get-background-color obj))
@@ -101,8 +101,8 @@
 	(begin
 	  (next-method self kw)
 	  (let-keywords virtual-kw #t
-			((colour #f))
-			(when colour (set! (!colour self) colour)))))
+			((color #f))
+			(when color (set! (!color self) color)))))
     (connect self
 	     'delete-event
 	     (lambda (. args)

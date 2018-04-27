@@ -5,7 +5,7 @@ exec @GUILE@ --no-auto-compile -e main -s "$0" "$@"
 !#
 
 ;;;;
-;;;; Copyright (C) 2011 - 2016
+;;;; Copyright (C) 2011 - 2018
 ;;;; David Pirotte <david at altosw dot be>
 
 ;;;; This file is part of Grip.
@@ -79,11 +79,11 @@ exec @GUILE@ --no-auto-compile -e main -s "$0" "$@"
 	   (let* ((stage (make <clus-stage> #:width *clus-stage-width*
 			       #:height *clus-stage-height*
 			       #:title clue-title
-			       #:colour *clus-stage-colour*))
+			       #:color *clus-stage-color*))
 		  (scroll (make <clutter-scroll-actor>))
 		  (menu (clue-scroll-make-menu %clue-scroll-menu-items
 					       "Sans Bold 24"
-					       (get-darker-colour *clus-stage-colour*)
+					       (get-darker-color *clus-stage-color*)
 					       "Gainsboro"
 					       "LightSkyBlue"
 					       12
@@ -114,7 +114,7 @@ exec @GUILE@ --no-auto-compile -e main -s "$0" "$@"
 	       (set! *scroll* scroll)
 	       (set! *menu* menu)
 	       (set! *help* help)
-	       (set-background-color scroll (get-lighter-colour *clus-stage-colour*))
+	       (set-background-color scroll (get-lighter-color *clus-stage-color*))
 	       (receive (server-port thread)
 		   (spawn-server-any-port #:start 1968)
 		 (clue-display-debug-help clue-name server-port oport

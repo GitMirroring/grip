@@ -1,7 +1,7 @@
 ;; -*- mode: scheme; coding: utf-8 -*-
 
 ;;;;
-;;;; Copyright (C) 2011 - 2016
+;;;; Copyright (C) 2011 - 2018
 ;;;; David Pirotte <david at altosw dot be>
 
 ;;;; This file is part of Grip.
@@ -43,7 +43,7 @@
   #:use-module (grip g-export)
   #:use-module (grip goops)
   #:use-module (grip keyword)
-  #:use-module (grip clutter colour)
+  #:use-module (grip clutter color)
   #:use-module (grip clutter globals)
   #:use-module (grip clutter constraint)
   #:use-module (grip clutter gravity)
@@ -83,7 +83,7 @@
 	  get-color
 	  set-color
 
-	  ;!colour
+	  ;!color
 	  ;!border
 	  ;!orientation
 	  ;!gravity
@@ -113,7 +113,7 @@
 		     (get-font-name (get-first-child self)))
 	#:slot-set! (lambda (self value)
 		      (set-font-name (get-first-child self) value)))
-  ;; <clus-apple> has colour but because of fg [foreground], added bg as
+  ;; <clus-apple> has color but because of fg [foreground], added bg as
   ;; well, all these are virtual anyway so no big deal.
   (bg #:accessor !bg
       #:init-keyword #:bg
@@ -121,14 +121,14 @@
       #:slot-ref (lambda (self)
 		   (get-background-color self))
       #:slot-set! (lambda (self value)
-		    (set-background-color self (get-colour value))))
+		    (set-background-color self (get-color value))))
   (fg #:accessor !fg
       #:init-keyword #:fg
       #:allocation #:virtual
       #:slot-ref (lambda (self)
 		   (get-color (get-first-child self)))
       #:slot-set! (lambda (self value)
-		    (set-color (get-first-child self) (get-colour value)))))
+		    (set-color (get-first-child self) (get-color value)))))
 
 (define-method (initialize (self <clus-text>) initargs)
   (receive (kw virtual-kw)
@@ -147,8 +147,8 @@
 			   (fg #f))
 			  (when bg (set! (!bg self) bg))
 			  (if fg
-			      (set-color clutter-text (get-colour fg))
-			      (set-color clutter-text (get-colour *clus-label-fg*)))
+			      (set-color clutter-text (get-color fg))
+			      (set-color clutter-text (get-color *clus-label-fg*)))
 			  (if font
 			      (set-font-name clutter-text font)
 			      (set-font-name clutter-text *clus-label-font*))

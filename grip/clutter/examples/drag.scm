@@ -42,8 +42,8 @@
   #:use-module (gnome clutter)
   #:use-module (grip g-export)
   #:use-module (grip utils)
-  #:use-module (grip strings)
-  #:use-module (grip clutter colour)
+  #:use-module (grip string)
+  #:use-module (grip clutter color)
   #:use-module (grip clutter label)
   #:use-module (grip clutter grid)
   #:use-module (grip clutter utils)
@@ -89,9 +89,9 @@
 (define* (clue-drag-user-help stage drag
 				#:key (bg #f)
 				(cbg #f)
-				(cfg (get-colour "Gainsboro")))
+				(cfg (get-color "Gainsboro")))
   (let* ((grid (make <clus-grid>
-		 ;; #:background-color (get-darker-colour *clue-stage-colour*)
+		 ;; #:background-color (get-darker-color *clue-stage-color*)
 		 #:orientation 'horizontal
 		 #:row-spacing 2
 		 #:column-spacing 4
@@ -100,7 +100,7 @@
 	 (children (map (lambda (spec)
 			  (clue-help-grid-add-child grid spec))
 		     %drag-help-specs)))
-    (and bg (set-background-color grid (get-colour bg)))
+    (and bg (set-background-color grid (get-color bg)))
     grid))
 
 (define clue-drag-drag-begin-action #f)

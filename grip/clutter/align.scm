@@ -1,7 +1,7 @@
 ;; -*- mode: scheme; coding: utf-8 -*-
 
 ;;;;
-;;;; Copyright (C) 2011 - 2016
+;;;; Copyright (C) 2011 - 2018
 ;;;; David Pirotte <david at altosw dot be>
 
 ;;;; This file is part of Grip.
@@ -38,7 +38,7 @@
   #:use-module (gnome-2)
   #:use-module (gnome gobject)
   #:use-module (gnome clutter)
-  #:use-module (grip lists)
+  #:use-module (grip list)
 
   #:duplicates (merge-generics
 		replace

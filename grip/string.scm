@@ -29,7 +29,7 @@
 ;;; Code:
 
 
-(define-module (grip strings)
+(define-module (grip string)
   #:use-module (ice-9 match)
   #:use-module (ice-9 receive)
   #:use-module (grip keyword)
@@ -127,7 +127,7 @@
 
 (define (make-span-attrs-string attrs)
   (if (odd? (length attrs))
-      (error "string-pan: wrong attrs, expected even, got odd.")
+      (error "string-pan: wrong number of attributes.")
       (let loop ((plist attrs)
                  (markup-string ""))
         (match plist

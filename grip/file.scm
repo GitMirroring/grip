@@ -31,7 +31,7 @@
 ;;; Code:
 
 
-(define-module (grip fs-ops)
+(define-module (grip file)
   #:use-module (ice-9 popen)
   #:use-module (ice-9 rdelim)
   #:use-module (ice-9 match)
@@ -43,8 +43,8 @@
   #:use-module (grip utils)
   #:use-module (grip push)
   #:use-module (grip do)
-  #:use-module (grip lists)
-  #:use-module (grip strings)
+  #:use-module (grip list)
+  #:use-module (grip string)
   #:use-module (grip support slib)
 
   #:export (split-filename

@@ -46,10 +46,10 @@
   #:use-module (grip goops)
   #:use-module (grip utils)
   #:use-module (grip keyword)
-  #:use-module (grip lists)
-  #:use-module (grip nbs)
-  #:use-module (grip strings)
-  #:use-module (grip clutter colour)
+  #:use-module (grip list)
+  #:use-module (grip number)
+  #:use-module (grip string)
+  #:use-module (grip clutter color)
   #:use-module (grip clutter globals)
   #:use-module (grip clutter constraint)
   #:use-module (grip clutter gravity)
@@ -68,7 +68,7 @@
 (g-export get-orientation
 	  set-orientation
 	  
-	  !colour
+	  !color
 	  !layout
 	  !orientation
 	  !x-align
@@ -112,8 +112,8 @@
 ;;;
 
 (define-class <clus-apple> (<clutter-actor>)
-  (colour #:accessor !colour
-	  #:init-keyword #:colour
+  (color #:accessor !color
+	  #:init-keyword #:color
 	  #:allocation #:virtual
 	  #:slot-ref (lambda (self)
 		       (get-background-color self))
@@ -240,13 +240,13 @@
 	(begin
 	  (next-method self kw)
 	  (let-keywords virtual-kw #t
-			((colour #f)
+			((color #f)
 			 (x-align #f)
 			 (y-align #f)
 			 (x-expand #f)
 			 (y-expand #f))
-			(when colour
-			  (set! (!colour self) colour))
+			(when color
+			  (set! (!color self) color))
 			(when x-align
 			  (set! (!x-align self) x-align))
 			(when y-align

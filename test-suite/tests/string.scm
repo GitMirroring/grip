@@ -26,11 +26,11 @@
 ;;; Code:
 
 
-(define-module (tests strings)
+(define-module (tests string)
   #:use-module (ice-9 receive)
   #:use-module (oop goops)
   #:use-module (unit-test)
-  #:use-module (grip strings))
+  #:use-module (grip string))
 
 
 (define-class <grip-tests-strings> (<test-case>))
@@ -95,10 +95,6 @@
                  (and (= l-index 4)
                       (= r-index 6)
                       (= s1-length 2)))))
-
-(define-method (test-string-span (self <grip-tests-strings>))
-  (assert-true (string=? (string-span "Right" "foreground" "#98fb98")
-                         "<span foreground=\"#98fb98\">Right</span>")))
 
 (define-method (test-string-span (self <grip-tests-strings>))
   (assert-exception (string-span "Right" "foreground"))

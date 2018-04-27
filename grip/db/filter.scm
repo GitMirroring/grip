@@ -1,7 +1,7 @@
 ;; -*- mode: scheme; coding: utf-8 -*-
 
 ;;;;
-;;;; Copyright (C) 2011 - 2016
+;;;; Copyright (C) 2011 - 2018
 ;;;; David Pirotte <david at altosw dot be>
 
 ;;;; This file is part of Grip.
@@ -32,7 +32,7 @@
 ;;; Code:
 
 
-(define-module (grip db filters)
+(define-module (grip db filter)
   #:use-module (ice-9 format)
   #:use-module (ice-9 receive)
   #:use-module (ice-9 regex)
@@ -40,8 +40,8 @@
   ;; #:use-module (ice-9 rdelim)
   #:use-module (grip reexport)
   #:use-module (grip do)
-  #:use-module (grip dates)
-  #:use-module (grip regexp)
+  #:use-module (grip date)
+  #:use-module (grip regex)
 
   #:export (dbf/get-text-filters
 	    dbf/get-date-filter
@@ -56,8 +56,8 @@
 			      (ice-9 receive)
 			      (ice-9 regex)
 			      (grip do)
-			      (grip dates)
-			      (grip regexp))
+			      (grip date)
+			      (grip regex))
   (let* ((empty-re-str "^(=)$")			;; "="
 	 (not-empty-re-str "^(\\*)$")		;; "*"
 	 (equal-re-str "^(=)(.+)")		;; "=bla bla"

@@ -1,7 +1,7 @@
 ;; -*- mode: scheme; coding: utf-8 -*-
 
 ;;;;
-;;;; Copyright (C) 2011 - 2016
+;;;; Copyright (C) 2011 - 2018
 ;;;; David Pirotte <david at altosw dot be>
 
 ;;;; This file is part of Grip.
@@ -40,7 +40,7 @@
   #:use-module (grip g-export)
   #:use-module (grip utils)
   #:use-module (grip clutter utils)
-  #:use-module (grip clutter colour)
+  #:use-module (grip clutter color)
 
   #:duplicates (merge-generics
 		replace
@@ -57,11 +57,11 @@
 	  get-child-named)
 
 
-(define* (clus-make-actor w h #:key (colour #f))
+(define* (clus-make-actor w h #:key (color #f))
   (let ((rectangle (make <clutter-actor> #:width w #:height h)))
-    (when colour
+    (when color
       (set-background-color rectangle
-			    (if (string? colour) (get-colour colour) colour)))
+			    (if (string? color) (get-color color) color)))
     rectangle))
 
 (define-method (set-canvas (self <clutter-actor>) w h draw)

@@ -1,7 +1,7 @@
 ;; -*- mode: scheme; coding: utf-8 -*-
 
 ;;;;
-;;;; Copyright (C) 2011 - 2016
+;;;; Copyright (C) 2011 - 2018
 ;;;; David Pirotte <david at altosw dot be>
 
 ;;;; This file is part of Grip.
@@ -40,7 +40,7 @@
   #:use-module (grip goops)
   #:use-module (grip utils)
   #:use-module (grip clutter utils)
-  #:use-module (grip clutter colour)
+  #:use-module (grip clutter color)
   #:use-module (grip clutter globals)
   #:use-module (grip clutter animation)
   #:use-module (grip clutter align)
@@ -77,7 +77,7 @@
 			      (grip goops)
 			      (grip utils)
 			      (grip clutter utils)
-			      (grip clutter colour)
+			      (grip clutter color)
 			      (grip clutter globals)
 			      (grip clutter animation)
 			      (grip clutter align)

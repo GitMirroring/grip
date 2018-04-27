@@ -1,7 +1,7 @@
 ;; -*- mode: scheme; coding: utf-8 -*-
 
 ;;;;
-;;;; Copyright (C) 2011 - 2016
+;;;; Copyright (C) 2011 - 2018
 ;;;; David Pirotte <david at altosw dot be>
 
 ;;;; This file is part of Grip.
@@ -59,8 +59,8 @@ Right click to change the easing mode")
 (define (clue-bouncer-help-message easing-mode)
   (format #f "~?" %clue-bouncer-help-message (list easing-mode)))
 
-(define (clue-bouncer-help-label font colour easing-mode)
+(define (clue-bouncer-help-label font color easing-mode)
   (receive (label lw lh)
       (clus-make-label (clue-bouncer-help-message easing-mode)
-		       font colour 'use-markup)
+		       font color 'use-markup)
     (values label lw lh)))

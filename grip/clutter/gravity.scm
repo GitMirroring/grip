@@ -1,7 +1,7 @@
 ;; -*- mode: scheme; coding: utf-8 -*-
 
 ;;;;
-;;;; Copyright (C) 2011 - 2016
+;;;; Copyright (C) 2011 - 2018
 ;;;; David Pirotte <david at altosw dot be>
 
 ;;;; This file is part of Grip.
@@ -32,7 +32,7 @@
 
 
 (define-module (grip clutter gravity)
-  #:use-module (grip lists)
+  #:use-module (grip list)
   #:use-module (grip clutter globals)
   
   #:export (%clus-gravities

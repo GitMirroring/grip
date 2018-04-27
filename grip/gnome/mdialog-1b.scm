@@ -1,7 +1,7 @@
 ;; -*- mode: scheme; coding: utf-8 -*-
 
 ;;;;
-;;;; Copyright (C) 2011 - 2016
+;;;; Copyright (C) 2011 - 2018
 ;;;; David Pirotte <david at altosw dot be>
 
 ;;;; This file is part of Grip.
@@ -62,7 +62,7 @@
 			      (grip gnome gtk2))
   (unless (storage-get 'mdgladefile)
     (let ((gripgnomedir (dirname (search-path %load-path "grip/gnome/mdialog-1b.scm"))))
-      (storage-set 'mdgladefile (string-append gripgnomedir "/glade/mdialogs.glade")))))
+      (storage-set 'mdgladefile (string-append gripgnomedir "/glade/mdialog.glade")))))
 
 
 ;;;

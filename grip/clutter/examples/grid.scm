@@ -39,9 +39,9 @@
   #:use-module (gnome gobject)
   #:use-module (gnome glib)
   #:use-module (gnome clutter)
-  #:use-module (grip strings)
+  #:use-module (grip string)
   #:use-module (grip utils)
-  #:use-module (grip clutter colour)
+  #:use-module (grip clutter color)
   #:use-module (grip clutter constraint)
   #:use-module (grip clutter align)
   #:use-module (grip clutter bin)
@@ -94,10 +94,10 @@
 			       (string-span (symbol->string y-align) "foreground" "#98fb98")))))))
 
 (define (clue-grid-make-child bg fg)
-  (let* ((bg (get-colour bg))
-	 (fg (get-colour fg))
+  (let* ((bg (get-color bg))
+	 (fg (get-color fg))
 	 (child (make <clus-bin>
-		  #:colour bg
+		  #:color bg
 		  #:x-align 'fill
 		  #:y-align 'fill
 		  #:x-expand #t
@@ -196,7 +196,7 @@
 
 (define* (clue-grid-user-help #:key (bg #f)
 			      (cbg #f)
-			      (cfg (get-colour "Gainsboro")))
+			      (cfg (get-color "Gainsboro")))
   (let* ((grid (make <clus-grid>
 		 #:orientation 'horizontal
 		 #:row-spacing 2
@@ -206,7 +206,7 @@
 	 (children (map (lambda (spec)
 			  (clue-help-grid-add-child grid spec))
 		     %grid-help-children-spec)))
-    (when bg (set-background-color grid (get-colour bg)))
+    (when bg (set-background-color grid (get-color bg)))
     grid))
 
 
@@ -248,7 +248,7 @@
 
 (define (attach-resize-test)
   (let ((a (make <clutter-actor>
-	     #:background-color (get-colour "Gainsboro")))
+	     #:background-color (get-color "Gainsboro")))
 	(g (make <clutter-grid-layout>))
 	(t (make <clutter-text>
 	     #:text "Attach: left, top.  Span: width, height")))

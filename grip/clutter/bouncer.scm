@@ -1,7 +1,7 @@
 ;; -*- mode: scheme; coding: utf-8 -*-
 
 ;;;;
-;;;; Copyright (C) 2011 - 2016
+;;;; Copyright (C) 2011 - 2018
 ;;;; David Pirotte <david at altosw dot be>
 
 ;;;; This file is part of Grip.
@@ -41,8 +41,8 @@
   #:use-module (cairo)
   #:use-module (gnome clutter)
   #:use-module (grip g-export)
-  #:use-module (grip nbs)
-  #:use-module (grip clutter colour)
+  #:use-module (grip number)
+  #:use-module (grip clutter color)
   #:use-module (grip clutter globals)
   #:use-module (grip clutter animation)
   #:use-module (grip clutter label)
@@ -57,12 +57,12 @@
   #:export (<clus-bouncer>))
 
 
-(g-export !colour
+(g-export !color
 	  !cairo-pattern)
 
 
 (define-class <clus-bouncer> (<clutter-actor>)
-  (colour #:accessor !colour #:init-keyword #:colour #:init-value #f)
+  (color #:accessor !color #:init-keyword #:color #:init-value #f)
   (r #:getter !r #:init-value #f)
   (g #:getter !g #:init-value #f)
   (b #:getter !b #:init-value #f)
@@ -71,8 +71,8 @@
   (radius/2 #:getter !radius/2 #:init-value #f)
   (cairo-pattern #:getter !cairo-pattern #:init-value #f))
 
-(define-method ((setter !colour) (self <clus-bouncer>) rgba)
-  (slot-set! self 'colour rgba)
+(define-method ((setter !color) (self <clus-bouncer>) rgba)
+  (slot-set! self 'color rgba)
   (set-rgba self rgba)
   (invalidate (get-content self)))
 
@@ -112,7 +112,7 @@
   (next-method)
   (receive (w h)
       (get-size self)
-    (set-rgba self (!colour self))
+    (set-rgba self (!color self))
     (set-cairo-pattern self w h)
     (set-canvas self w h draw)
     (set-pivot-point self 0.5 0.5)

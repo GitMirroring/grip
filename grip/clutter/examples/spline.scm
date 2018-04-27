@@ -1,7 +1,7 @@
 ;; -*- mode: scheme; coding: utf-8 -*-
 
 ;;;;
-;;;; Copyright (C) 2011 - 2016
+;;;; Copyright (C) 2011 - 2018
 ;;;; David Pirotte <david at altosw dot be>
 
 ;;;; This file is part of Grip.
@@ -40,8 +40,8 @@
   #:use-module (gnome gobject)
   #:use-module (cairo)
   #:use-module (gnome clutter)
-  #:use-module (grip nbs)
-  #:use-module (grip clutter colour)
+  #:use-module (grip number)
+  #:use-module (grip clutter color)
   #:use-module (grip clutter actor)
 
   #:duplicates (merge-generics
@@ -95,7 +95,7 @@
 
 (define-method (initialize (self <clus-spline>) initargs)
   (next-method)
-  (set-background-color self (get-colour "Black"))
+  (set-background-color self (get-color "Black"))
   (receive (w h)
       (get-size self)
     (set-canvas self w h draw)

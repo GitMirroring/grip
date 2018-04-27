@@ -1,7 +1,7 @@
 ;; -*- mode: scheme; coding: utf-8 -*-
 
 ;;;;
-;;;; Copyright (C) 2011 - 2016
+;;;; Copyright (C) 2011 - 2018
 ;;;; David Pirotte <david at altosw dot be>
 
 ;;;; This file is part of Grip.
@@ -48,7 +48,7 @@
   #:use-module (grip g-export)
   #:use-module (grip goops)
   #:use-module (grip keyword)
-  #:use-module (grip clutter colour)
+  #:use-module (grip clutter color)
   #:use-module (grip clutter globals)
   #:use-module (grip clutter apple)
 
@@ -141,14 +141,14 @@
 	  (begin
 	    (next-method self kw)
 	    (let-keywords virtual-kw #t
-			  ((colour #f)
+			  ((color #f)
 			   (orientation #f)
 			   (row-spacing #f)
 			   (column-spacing #f)
 			   (row-homogeneous #f)
 			   (column-homogeneous #f))
-			  (when colour
-			    (set! (!colour self) colour))
+			  (when color
+			    (set! (!color self) color))
 			  (when orientation
 			    (set-orientation grid-layout orientation))
 			  (when row-spacing
@@ -281,11 +281,11 @@
 ;; I can't get 
 
 (define g (make <clus-grid>))
-(set-background-color g (get-colour "Gainsboro"))
+(set-background-color g (get-color "Gainsboro"))
 (define a1 (make <clutter-actor>))
 (define a2 (make <clutter-actor>))
-(set-background-color a1 (get-colour "Green"))
-(set-background-color a2 (get-colour "Red"))
+(set-background-color a1 (get-color "Green"))
+(set-background-color a2 (get-color "Red"))
 (set-size a1 32 32)
 (set-size a2 32 32)
 (add-child g a1 0 0 1 1)

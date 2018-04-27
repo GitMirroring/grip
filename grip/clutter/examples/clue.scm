@@ -41,8 +41,8 @@
   #:use-module (grip reexport)
   #:use-module (grip g-export)
   #:use-module (grip utils)
-  #:use-module (grip strings)
-  #:use-module (grip clutter colour)
+  #:use-module (grip string)
+  #:use-module (grip clutter color)
   #:use-module (grip clutter globals)
   #:use-module (grip clutter constraint)
   #:use-module (grip clutter label)
@@ -62,14 +62,14 @@
 	    *clue-debug-help-2*
 	    *clue-debug-help-3*
 	    
-	    *clue-stage-colour*
+	    *clue-stage-color*
 
 	    *clue-header-opacity*
 	    *clue-header-label*
 	    *clue-header-font*
 	    *clue-header-fg*
 	    *clue-header-bg*
-	    *clue-header-ulcolour*
+	    *clue-header-ulcolor*
 
 	    *clue-footer-opacity*
 	    *clue-footer-label*
@@ -96,7 +96,7 @@
 	  !font
 	  !bg
 	  !fg
-	  !ulcolour
+	  !ulcolor
 
 	  !name
 	  !stage
@@ -105,7 +105,7 @@
 	  !footer)
 
 (eval-when (expand load eval)
-  (re-export-public-interface (grip clutter colour)
+  (re-export-public-interface (grip clutter color)
 			      (grip clutter globals)))
 
 
@@ -158,14 +158,14 @@ what I did for you:
 (define *clue-debug-help-3*
   "\nHappy hacking!\n")
 
-(define *clue-stage-colour* #;"OldLace" '(60 60 60 255))
+(define *clue-stage-color* #;"OldLace" '(60 60 60 255))
 
 (define *clue-header-opacity* 220)
 (define *clue-header-label* "Untitled")
 (define *clue-header-font* "FreeSans Regular 22")
 (define *clue-header-fg* #;"Gainsboro" #;"BurlyWood" "#ffffbb")
-(define *clue-header-bg* (get-darker-colour *clue-stage-colour* #:ratio 0.4))
-(define *clue-header-ulcolour* "Chocolate" #;"Green3")
+(define *clue-header-bg* (get-darker-color *clue-stage-color* #:ratio 0.4))
+(define *clue-header-ulcolor* "Chocolate" #;"Green3")
 
 (define *clue-footer-opacity* 196)
 #;(define *clue-footer-label*
@@ -213,7 +213,7 @@ what I did for you:
     ((l t w h name text font bg fg span l-align x-align y-align x-expand y-expand)
      (let ((child (make <clutter-text>
 		    ;; below only for grid size debug
-		    ;; #:background-color (get-lighter-colour *clue-stage-colour*)
+		    ;; #:background-color (get-lighter-color *clue-stage-color*)
 		    #:text text
 		    #:x-align x-align
 		    #:y-align y-align
@@ -221,7 +221,7 @@ what I did for you:
 		    #:y-expand y-expand
 		    #:use-markup #t)))
        (set-color child
-		  (if fg (get-colour fg) (get-colour "Gainsboro")))
+		  (if fg (get-color fg) (get-color "Gainsboro")))
        (and name (set-name child name))
        (and font (set-font-name child font))
        (and bg (set-background-color child bg))
@@ -255,21 +255,21 @@ what I did for you:
   (bg #:accessor !bg
       #:init-keyword #:bg
       #:init-value *clue-header-bg*)
-  (ulcolour #:accessor !ulcolour
-	    #:init-keyword #:ulcolour
-	    #:init-value *clue-header-ulcolour*))
+  (ulcolor #:accessor !ulcolor
+	    #:init-keyword #:ulcolor
+	    #:init-value *clue-header-ulcolor*))
 
 (define-method (initialize (self <clue-header>) initargs)
   (next-method)
   (receive (label lw lh)
-      (clus-make-label (!label self) (!font self) (get-colour (!fg self)))
+      (clus-make-label (!label self) (!font self) (get-color (!fg self)))
     (let ((layout (clutter-bin-layout-new 'center 'center)))
       (set-layout-manager self layout)
       (set-height self (* 2 lh))
-      (set-background-color self (get-colour (!bg self)))
+      (set-background-color self (get-color (!bg self)))
       (set-opacity self (!opacity self))
       (add-child self label)
-      (let ((ul (clus-make-actor (+ lw 20) 2 #:colour (!ulcolour self))))
+      (let ((ul (clus-make-actor (+ lw 20) 2 #:color (!ulcolor self))))
 	(add-constraint ul (clus-make-bind-constraint label 'y (+ lh 4)))
 	(add-child self ul)))))
 
@@ -287,11 +287,11 @@ what I did for you:
   (next-method)
   (receive (label lw lh)
       (clus-make-label (!label self) #;(b-footer (!label self))
-		       (!font self) (get-colour (!fg self)) 'use-markup)
+		       (!font self) (get-color (!fg self)) 'use-markup)
     (let ((footer-height (* 1.5 lh))
 	  (layout (clutter-bin-layout-new 'center 'center)))
       (set-layout-manager self layout)
-      (set-background-color self (get-colour (!bg self)))
+      (set-background-color self (get-color (!bg self)))
       (set-opacity self (!opacity self))
       (set-height self footer-height)
       (add-child self label))))

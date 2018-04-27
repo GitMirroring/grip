@@ -38,8 +38,8 @@
   #:use-module (ice-9 popen)
   #:use-module (grip reexport)
   #:use-module (grip db sqlite3)
-  #:use-module (grip strings)
-  #:use-module (grip lists)
+  #:use-module (grip string)
+  #:use-module (grip list)
 
   #:export (sqlite/get
 	    sqlite/set
@@ -84,8 +84,8 @@
 			      (ice-9 rdelim)
 			      (ice-9 popen)
 			      (grip db sqlite3)
-			      (grip strings)
-			      (grip lists)))
+			      (grip string)
+			      (grip list)))
 
 
 (define (sqlite/sqlite-db-file? filename)

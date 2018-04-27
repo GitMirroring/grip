@@ -1,7 +1,7 @@
 ;; -*- mode: scheme; coding: utf-8 -*-
 
 ;;;;
-;;;; Copyright (C) 2011 - 2016
+;;;; Copyright (C) 2011 - 2018
 ;;;; David Pirotte <david at altosw dot be>
 
 ;;;; This file is part of Grip.
@@ -29,7 +29,7 @@
 ;; clus                   clutter support
 
 ;; this needs review.  also users should be able to specify their
-;; colour set [backgtround, rail, seconds minites hours].
+;; color set [backgtround, rail, seconds minites hours].
 
 ;;; Code:
 
@@ -42,8 +42,8 @@
   #:use-module (gnome gobject)
   #:use-module (cairo)
   #:use-module (gnome clutter)
-  #:use-module (grip nbs)
-  #:use-module (grip clutter colour)
+  #:use-module (grip number)
+  #:use-module (grip clutter color)
   #:use-module (grip clutter actor)
 
   #:duplicates (merge-generics
@@ -55,13 +55,13 @@
   #:export (<clus-clock>))
 
 
-(define (clus-clock-item-colour item)
+(define (clus-clock-item-color item)
   (let ((oport (current-output-port)))
     (case item
-      ((background) (get-colour "CornflowerBlue"))
-      ((rail) (get-colour "Black"))
-      ((seconds) (get-colour "Chocolate" #:alpha 196))
-      ((minutes hours) (get-colour "DarkGreen" #:alpha 196))
+      ((background) (get-color "CornflowerBlue"))
+      ((rail) (get-color "Black"))
+      ((seconds) (get-color "Chocolate" #:alpha 196))
+      ((minutes hours) (get-color "DarkGreen" #:alpha 196))
       (else
        (format oport "Warning: no such clock item: ~A\n" item)))))
 
@@ -77,7 +77,7 @@
 
 (define (clock-draw-black-rail cr)
   (receive (r g b a)
-      (get-rgba-values (clus-clock-item-colour 'rail) #:float #t)
+      (get-rgba-values (clus-clock-item-color 'rail) #:float #t)
     (cairo-set-source-rgb cr r g b)
     (cairo-translate cr 0.5 0.5)
     (cairo-arc cr 0 0 0.4 0 %2pi)
@@ -85,7 +85,7 @@
 
 (define (clock-draw-seconds-indicator cr seconds)
   (receive (r g b a)
-      (get-rgba-values (clus-clock-item-colour 'seconds) #:float #t)
+      (get-rgba-values (clus-clock-item-color 'seconds) #:float #t)
     (cairo-set-source-rgba cr r g b a)
     (cairo-move-to cr 0 0)
     (cairo-arc cr (* (sin seconds) 0.4) (* (cos seconds) -0.4) 0.05 0 %2pi)
@@ -93,7 +93,7 @@
 
 (define (clock-draw-minutes-hand cr minutes)
   (receive (r g b a)
-      (get-rgba-values (clus-clock-item-colour 'minutes) #:float #t)
+      (get-rgba-values (clus-clock-item-color 'minutes) #:float #t)
     (cairo-set-source-rgba cr r g b a)
     (cairo-move-to cr 0 0)
     (cairo-line-to cr (* (sin minutes) 0.4) (* (cos minutes) -0.4))
@@ -101,7 +101,7 @@
 
 (define (clock-draw-hours-hand cr hours)
   (receive (r g b a)
-      (get-rgba-values (clus-clock-item-colour 'hours) #:float #t)
+      (get-rgba-values (clus-clock-item-color 'hours) #:float #t)
     (cairo-set-source-rgba cr r g b a)
     (cairo-move-to cr 0 0)
     (cairo-line-to cr (* (sin hours) 0.2) (* (cos hours) -0.2))
@@ -130,7 +130,7 @@
 
 (define-method (initialize (self <clus-clock>) initargs)
   (next-method)
-  (set-background-color self (clus-clock-item-colour 'background))
+  (set-background-color self (clus-clock-item-color 'background))
   (receive (w h)
       (get-size self)
     (set-radius self w h)

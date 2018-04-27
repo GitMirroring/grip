@@ -1,7 +1,7 @@
 ;; -*- mode: scheme; coding: utf-8 -*-
 
 ;;;;
-;;;; Copyright (C) 2011 - 2016
+;;;; Copyright (C) 2011 - 2018
 ;;;; David Pirotte <david at altosw dot be>
 
 ;;;; This file is part of Grip.
@@ -26,17 +26,17 @@
 ;;; Code:
 
 
-(define-module (grip nbs)
+(define-module (grip number)
   #:use-module (grip reexport)  
-  #:use-module (grip nbs fp)
-  #:use-module (grip nbs hex)
-  #:use-module (grip nbs nb2str)
-  #:use-module (grip nbs str2nb)
-  #:use-module (grip nbs pi))
+  #:use-module (grip number fp)
+  #:use-module (grip number hex)
+  #:use-module (grip number nb2str)
+  #:use-module (grip number str2nb)
+  #:use-module (grip number pi))
 
 (eval-when (expand load eval)
-  (re-export-public-interface (grip nbs fp)
-			      (grip nbs hex)
-			      (grip nbs nb2str)
-			      (grip nbs str2nb)
-			      (grip nbs pi)))
+  (re-export-public-interface (grip number fp)
+			      (grip number hex)
+			      (grip number nb2str)
+			      (grip number str2nb)
+			      (grip number pi)))

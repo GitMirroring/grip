@@ -5,7 +5,7 @@ exec @GUILE@ --no-auto-compile -e main -s "$0" "$@"
 !#
 
 ;;;;
-;;;; Copyright (C) 2011 - 2016
+;;;; Copyright (C) 2011 - 2018
 ;;;; David Pirotte <david at altosw dot be>
 
 ;;;; This file is part of Grip.
@@ -77,7 +77,7 @@ exec @GUILE@ --no-auto-compile -e main -s "$0" "$@"
 	   (let* ((stage (make <clus-stage> #:width *clus-stage-width*
 			       #:height *clus-stage-height*
 			       #:title clue-title
-			       #:colour *clus-stage-colour*))
+			       #:color *clus-stage-color*))
 		  (clue (make <clue> #:name clue-name #:stage stage))
 		  (spline (make <clus-spline> #:width 260 #:height 260)))
 	     (set-position spline 300 218)

@@ -20,11 +20,14 @@ warranty.
                  Grip - History of user-visible changes
                  ======================================
 
-      Please send Grip bug reports to one or both of the following
+          Please send Grip bug reports to one of the following
                                addresses:
 
                            guile-user@gnu.org
-                         david at altosw dot be
+                          guile-devel@gnu.org
+
+        Please use 'Grip - bug report: ' to preceed the subject
+            line of Grip bug reports related emails, thanks!
 
 
 * Latest News
@@ -37,6 +40,31 @@ Grip version 0.1.3 is released
 
 Here is a summary of the changes since version 0.1.2. See Grip's
 [[http://git.savannah.gnu.org/cgit/grip.git/][git summary]] and [[http://git.savannah.gnu.org/cgit/grip.git/log][git log]] for a complete description.
+
+**** Module name changes
+
+A few modules were having their name using plural, such as dates,
+strings, ...  I decided to rename these using singular.  A few have been
+renamed, such as fs-ops -> file.  Here is list of these changes:
+
+| New name             | Previous name          |
+|----------------------+------------------------|
+| (grip date)          | (grip dates)           |
+| (grip file)          | (grip fs-ops)          |
+| (grip list)          | (grip lists)           |
+| (grip regex)         | (grip regexp)          |
+| (grip string)        | (grip strings)         |
+| (grip latex)         | (grip tex-utils)       |
+| (grip gnome color)   | (grip gnome colours)   |
+| (grip gnome mdialog) | (grip gnome mdialogs)  |
+| (grip clutter color) | (grip clutter colours) |
+| (grip db filters)    | (grip db filter)       |
+| (grip number)        | (grip nbs)             |
+| (grip number fp)     | (grip nbs fp)          |
+| (grip number hex)    | (grip nbs hex)         |
+| (grip number nb2str) | (grip nbs nb2str)      |
+| (grip number pi)     | (grip nbs pi)          |
+| (grip number str2nb) | (grip nbs str2nb)      |
 
 **** Interfaces changes
 

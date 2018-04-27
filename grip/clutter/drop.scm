@@ -1,7 +1,7 @@
 ;; -*- mode: scheme; coding: utf-8 -*-
 
 ;;;;
-;;;; Copyright (C) 2011 - 2016
+;;;; Copyright (C) 2011 - 2018
 ;;;; David Pirotte <david at altosw dot be>
 
 ;;;; This file is part of Grip.
@@ -45,7 +45,7 @@
   #:use-module (grip goops)
   #:use-module (grip keyword)
   #:use-module (grip utils)
-  #:use-module (grip clutter colour)
+  #:use-module (grip clutter color)
   #:use-module (grip clutter globals)
 
   #:duplicates (merge-generics
@@ -59,7 +59,7 @@
 	    set-drop))
 
 
-(g-export !colour
+(g-export !color
 	  !d-action)
 
 
@@ -79,8 +79,8 @@
 ;;;
 
 (define-class <clus-drop> (<clutter-actor>)
-  (colour #:accessor !colour
-	  #:init-keyword #:colour
+  (color #:accessor !color
+	  #:init-keyword #:color
 	  #:allocation #:virtual
 	  #:slot-ref (lambda (self)
 		       (get-background-color self))
@@ -98,8 +98,8 @@
 	(begin
 	  (next-method self kw)
 	  (let-keywords virtual-kw #t
-			((colour #f))
-			(when colour (set! (!colour self) colour)))))
+			((color #f))
+			(when color (set! (!color self) color)))))
     (let ((drop-action (clutter-drop-action-new)))
       (set-reactive self #t)
       (set-opacity self 96)

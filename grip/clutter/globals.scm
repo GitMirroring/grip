@@ -1,7 +1,7 @@
 ;; -*- mode: scheme; coding: utf-8 -*-
 
 ;;;;
-;;;; Copyright (C) 2011 - 2016
+;;;; Copyright (C) 2011 - 2018
 ;;;; David Pirotte <david at altosw dot be>
 
 ;;;; This file is part of Grip.
@@ -34,14 +34,14 @@
 
 
 (define-module (grip clutter globals)
-  #:use-module (grip clutter colour)
+  #:use-module (grip clutter color)
 
   #:export (*clutter-version*
 	    *clutter-binding*
 
 	    *clus-stage-width*
 	    *clus-stage-height*
-	    *clus-stage-colour*
+	    *clus-stage-color*
 
 	    *clus-label-padding*
 	    *clus-label-font*
@@ -55,7 +55,7 @@
 
 	    *clus-toolbar-item-on-enter-bg*
 	    *clus-toolbar-item-on-leave-bg*
-	    *clus-toolbar-colour*
+	    *clus-toolbar-color*
 	    *clus-toolbar-border*
 	    *clus-toolbar-spacing*
 
@@ -75,7 +75,7 @@
 	    *clus-text-bin-layout-x-align*
 	    *clus-text-bin-layout-y-align*
 
-	    *clus-text-class-rendering-colour*))
+	    *clus-text-class-rendering-color*))
 
 
 ;; this should come from guile-clutter itself, but right now there is
@@ -88,19 +88,19 @@ language.  This is the binding for the clutter library version ~A.")
 
 (define *clus-stage-width* 600)
 (define *clus-stage-height* 400)
-(define *clus-stage-colour* #;"OldLace" '(60 60 60 255))
+(define *clus-stage-color* #;"OldLace" '(60 60 60 255))
 
 (define *clus-label-padding* 0)
 (define *clus-label-font* "Dejavu Sans 9")
 (define *clus-label-fg* "Gainsboro")
-#;(define *clus-label-bg* *clus-stage-colour*)
+#;(define *clus-label-bg* *clus-stage-color*)
 
 (define *clus-tooltip-font* "Dejavu Sans 9")
 (define *clus-tooltip-bg* "Black")
 (define *clus-tooltip-fg* "Gainsboro")
 (define *clus-tooltip-border* 6)
 
-(define *clus-toolbar-colour* "Gainsboro")
+(define *clus-toolbar-color* "Gainsboro")
 (define *clus-toolbar-item-on-enter-bg* "WhiteSmoke")
 (define *clus-toolbar-item-on-leave-bg* "Gainsboro")
 (define *clus-toolbar-border* 2)
@@ -122,4 +122,4 @@ language.  This is the binding for the clutter library version ~A.")
 (define *clus-text-bin-layout-x-align* 'center)
 (define *clus-text-bin-layout-y-align* 'center)
 
-(define *clus-text-class-rendering-colour* '(152 251 152 255))
+(define *clus-text-class-rendering-color* '(152 251 152 255))

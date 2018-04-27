@@ -32,37 +32,12 @@
 ;;; Code:
 
 
-(define-module (grip nbs str2nb)
-  #:use-module (ice-9 format)
-  #:use-module (grip reexport)
-  #:use-module (grip strings)
-  #:use-module (grip nbs fp)
-  
-  #:export (string-to-int-rfp-or-string
-	    csv-string-to-numbers))
+(define-module (grip number pi)
+  #:export (%pi
+	    %2pi
+	    %pi/2))
 
 
-(eval-when (expand load eval)
-  (re-export-public-interface (grip strings)
-			      (grip nbs fp)))
-
-
-(define* (string-to-int-rfp-or-string token #:key (dec 2))
-  (let ((nb (string->number token)))
-    (if nb
-	(if (integer? nb) nb (fp/round nb dec))
-	token)))
-
-(define* (csv-string-to-numbers line #:key (sep #\,) (func #f))
-  (map (or func string->number) (string-tokens line sep)))
-
-
-#!
-
-(csv-string-to-numbers "19,7812,94.903,243.442,512.250,0.374,1,.917")
-(csv-string-to-numbers "Blue	7812	243.442	512.250	0.374	1	.917"
-		       #:sep #\Tab
-		       #:func string-to-int-rfp-or-string)
-
-!#
-
+(define %pi (acos -1))
+(define %2pi (* %pi 2))
+(define %pi/2 (/ %pi 2))

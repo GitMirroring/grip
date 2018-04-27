@@ -5,7 +5,7 @@ exec @GUILE@ --no-auto-compile -e main -s "$0" "$@"
 !#
 
 ;;;;
-;;;; Copyright (C) 2011 - 2016
+;;;; Copyright (C) 2011 - 2018
 ;;;; David Pirotte <david at altosw dot be>
 
 ;;;; This file is part of Grip.
@@ -81,29 +81,29 @@ exec @GUILE@ --no-auto-compile -e main -s "$0" "$@"
 			   #:width *clus-stage-width*
 			   #:height *clus-stage-height*
 			   #:title clue-title
-			   #:colour #;(get-colour "DarkSlateGrey") *clus-stage-colour*))
+			   #:color #;(get-color "DarkSlateGrey") *clus-stage-color*))
 		  (clue (make <clue> #:name clue-name #:stage stage))
 		  (t-size 186)
 		  (target1 (make <clus-drop>
 			     #:name "Target1"
 			     #:width t-size
 			     #:height t-size
-			     #:background-color (get-colour "DarkRed")))
+			     #:background-color (get-color "DarkRed")))
 		  (nontarget (make <clutter-actor>
 			       #:width t-size
 			       #:height t-size
-			       #:background-color (get-colour "Orange")))
+			       #:background-color (get-color "Orange")))
 		  (target2 (make <clus-drop>
 			     #:name "Target2"
 			     #:width t-size
 			     #:height t-size
-			     #:background-color (get-colour "DarkMagenta")))
+			     #:background-color (get-color "DarkMagenta")))
 		  (drag (make <clus-drag>
 			  #:x 50
 			  #:y 80
 			  #:width 128
 			  #:height 128
-			  #:background-color (get-colour "PowderBlue")
+			  #:background-color (get-color "PowderBlue")
 			  #:db-action clue-drop-drag-begin-action
 			  #:de-action clue-drop-drag-end-action))
 		  (help (clue-drop-user-help stage drag)))

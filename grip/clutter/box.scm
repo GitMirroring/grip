@@ -1,7 +1,7 @@
 ;; -*- mode: scheme; coding: utf-8 -*-
 
 ;;;;
-;;;; Copyright (C) 2011 - 2016
+;;;; Copyright (C) 2011 - 2018
 ;;;; David Pirotte <david at altosw dot be>
 
 ;;;; This file is part of Grip.
@@ -43,7 +43,7 @@
   #:use-module (grip g-export)
   #:use-module (grip goops)
   #:use-module (grip keyword)
-  #:use-module (grip clutter colour)
+  #:use-module (grip clutter color)
   #:use-module (grip clutter globals)
   #:use-module (grip clutter apple)
 
@@ -119,15 +119,15 @@
 #!
 
 (define box (make <clus-box>))
-(set-background-color box (get-colour "Gainsboro"))
+(set-background-color box (get-color "Gainsboro"))
 
 (define a1 (make <clutter-actor>))
-(set-background-color a1 (get-colour "Green"))
+(set-background-color a1 (get-color "Green"))
 (set-size a1 32 32)
 (add-child box a1)
 
 (define a2 (make <clutter-actor>))
-(set-background-color a2 (get-colour "Red"))
+(set-background-color a2 (get-color "Red"))
 (set-size a2 32 32)
 (add-child box a2)
 

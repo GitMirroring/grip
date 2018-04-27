@@ -1,7 +1,7 @@
 ;; -*- mode: scheme; coding: utf-8 -*-
 
 ;;;;
-;;;; Copyright (C) 2011 - 2016
+;;;; Copyright (C) 2011 - 2018
 ;;;; David Pirotte <david at altosw dot be>
 
 ;;;; This file is part of Grip.
@@ -32,7 +32,7 @@
 ;;; Code:
 
 
-(define-module (grip lists)
+(define-module (grip list)
   #:use-module (ice-9 receive)
   #:use-module (srfi srfi-1)
 
@@ -135,7 +135,7 @@
 
 ;; this is used to find a specific renderer in a 'to-pack list [of
 ;; (rendereri columni)] the order of which could change upon
-;; time... the renderer could hold the background/foreground colour of
+;; time... the renderer could hold the background/foreground color of
 ;; the row ... Here is a simpler example to test
 
 (first-level-pos-second-level-lookup 5 '((1 2 3) (4 5 6) (7 8 9)) eq?)

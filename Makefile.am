@@ -39,26 +39,26 @@ SOURCES = \
 	grip/do.scm			\
 	grip/push.scm			\
 	grip/swap.scm			\
-	grip/regexp.scm			\
+	grip/regex.scm			\
 	grip/i18n.scm			\
 	grip/utils.scm			\
 	grip/locale.scm			\
-	grip/strings.scm		\
-	grip/lists.scm			\
+	grip/string.scm			\
+	grip/list.scm			\
 	grip/keyword.scm		\
 	grip/server.scm			\
-	grip/dates.scm			\
-	grip/nbs/fp.scm			\
-	grip/nbs/hex.scm		\
-	grip/nbs/nb2str.scm		\
-	grip/nbs/str2nb.scm		\
-	grip/nbs/pi.scm			\
-	grip/nbs.scm			\
+	grip/date.scm			\
+	grip/number/fp.scm		\
+	grip/number/hex.scm		\
+	grip/number/nb2str.scm		\
+	grip/number/str2nb.scm		\
+	grip/number/pi.scm		\
+	grip/number.scm			\
 	grip/xft.scm			\
 	grip/m4/support.scm		\
-	grip/tex-utils.scm		\
+	grip/latex.scm			\
 	grip/support/slib.scm		\
-	grip/fs-ops.scm
+	grip/file.scm
 
 NOCOMP_SOURCES = \
 	grip/support/glob.scm		\
@@ -68,23 +68,23 @@ NOCOMP_SOURCES = \
 
 if INSTALL_GRIP_GNOME
 SOURCES += \
-	grip/gnome/colours.scm		\
+	grip/gnome/color.scm		\
 	grip/gnome/filechooser.scm	\
 	grip/gnome/key-press.scm	\
 	grip/gnome/gtk2.scm		\
 	grip/gnome/mdialog-1b.scm	\
 	grip/gnome/mdialog-2b.scm	\
-	grip/gnome/mdialogs.scm		\
+	grip/gnome/mdialog.scm		\
 	grip/gnome.scm
 NOCOMP_SOURCES += \
-	grip/gnome/colour-sets		\
+	grip/gnome/color-set		\
 	$(shell find $(top_srcdir)/grip/gnome/glade -type f)
 endif
 
 if INSTALL_GRIP_CLUTTER
 SOURCES += \
 	grip/clutter/utils.scm			\
-	grip/clutter/colour.scm			\
+	grip/clutter/color.scm			\
 	grip/clutter/globals.scm		\
 	grip/clutter/animation.scm		\
 	grip/clutter/align.scm			\
@@ -134,7 +134,7 @@ endif
 
 if INSTALL_GRIP_SQLITE
 SOURCES += \
-	grip/db/filters.scm		\
+	grip/db/filter.scm		\
 	grip/db/sqlite3.scm		\
 	grip/db/sqlite.scm		\
 	grip/sqlite.scm

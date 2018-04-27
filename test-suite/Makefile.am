@@ -22,7 +22,7 @@
 
 
 TESTS = \
-	tests/strings.scm
+	tests/string.scm
 
 TEST_EXTENSIONS = .scm
 
