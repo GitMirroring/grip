@@ -87,6 +87,7 @@ online):
 string-delete-all
 string-escape
 string-contains-ci-ixs
+define-method*
 
 **** New variables
 

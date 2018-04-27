@@ -1,7 +1,7 @@
 ;; -*- mode: scheme; coding: utf-8 -*-
 
 ;;;;
-;;;; Copyright (C) 2011 - 2016
+;;;; Copyright (C) 2011 - 2018
 ;;;; David Pirotte <david at altosw dot be>
 
 ;;;; This file is part of Grip.
@@ -23,14 +23,18 @@
 
 ;;; Commentary:
 
-;; The describe method is defined somewhere in gops and in guile-gnome,
-;; and I can't remember now why, but I was not satisfied with their
+;; The describe method is defined somewhere in goops and in guile-gnome,
+;; and I can't remember why, but I was not satisfied with their
 ;; respective definition, so here is Grip's version.
+
+;; define-method* has been written by Mark H Weaver, I just changed
+;; let-values -> receive, which I find more readable.
 
 ;;; Code:
 
 
 (define-module (grip goops)
+  #:use-module (ice-9 receive)
   #:use-module (srfi srfi-1)
   #:use-module (oop goops)
   #:use-module (grip reexport)
@@ -40,7 +44,9 @@
 		replace
 		warn-override-core
 		warn
-		last))
+		last)
+
+  #:export (define-method*))
 
 
 (g-export class-direct-virtual-slots
@@ -51,6 +57,18 @@
 (eval-when (expand load eval)
   (re-export-public-interface (oop goops)))
 
+
+(define-syntax define-method*
+  (lambda (x)
+    (syntax-case x ()
+      ((_ (generic arg-spec ... . tail) body ...)
+       (receive (required-arg-specs other-arg-specs)
+           (break (compose keyword? syntax->datum)
+                  #'(arg-spec ...))
+         #`(define-method (generic #,@required-arg-specs . rest)
+             (apply (lambda* (#,@other-arg-specs . tail)
+                      body ...)
+                    rest)))))))
 
 (define-method (class-direct-virtual-slots (c <class>))
   (filter-map (lambda (slot-definition)
