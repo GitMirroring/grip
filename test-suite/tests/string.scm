@@ -33,10 +33,10 @@
   #:use-module (grip string))
 
 
-(define-class <grip-tests-strings> (<test-case>))
+(define-class <grip-tests-string> (<test-case>))
 
 
-(define-method (test-string-replace-all (self <grip-tests-strings>))
+(define-method (test-string-replace-all (self <grip-tests-string>))
   (assert-true (string=? (string-replace-all "aa.bb.aa.cc.dd" "aa" "cc")
                          "cc.bb.cc.cc.dd"))
   (assert-true (string=? (string-replace-all "aa.bb.aaa.cc.dd" "aa" "cc")
@@ -50,7 +50,7 @@
                                              #:start 2 #:end 4)
                          "aa.bb.aa.cc.dd")))
 
-(define-method (test-string-delete-all (self <grip-tests-strings>))
+(define-method (test-string-delete-all (self <grip-tests-string>))
   (assert-true (string=? (string-delete-all "aa.bb.cc.dd" "bb")
                          "aa..cc.dd"))
   (assert-true (string=? (string-delete-all "aa.bbb.cc.dd" "bb")
@@ -64,11 +64,11 @@
                                             #:start 6 #:end 8)
                          "aa.bbbb.cc.dd")))
 
-(define-method (test-string-escape-sql (self <grip-tests-strings>))
+(define-method (test-string-escape-sql (self <grip-tests-string>))
   (assert-true (string=? (string-escape-sql "aa'bb''cc'''dd")
                          "aa''bb''''cc''''''dd")))
 
-(define-method (test-string-escape-filename (self <grip-tests-strings>))
+(define-method (test-string-escape-filename (self <grip-tests-string>))
   (assert-true (string=? (string-escape-filename "d <>|()&;#?*\\")
                          "d\\ \\<\\>\\|\\(\\)\\&\\;\\#\\?\\*\\\\"))
   (assert-true (string=? (string-escape-filename "\\d <>|()&;#?*\\")
@@ -76,15 +76,15 @@
   (assert-true (string=? (string-escape-filename "d <>|()&;#?*\\.png")
                          "d\\ \\<\\>\\|\\(\\)\\&\\;\\#\\?\\*\\\\.png")))
 
-(define-method (test-string-tokens (self <grip-tests-strings>))
+(define-method (test-string-tokens (self <grip-tests-string>))
   (assert-equal (string-tokens "d-p_o" #\- #\_)
                 '("d" "p" "o")))
 
-(define-method (test-string-tokens (self <grip-tests-strings>))
+(define-method (test-string-tokens (self <grip-tests-string>))
   (assert-equal (string-tokens "d-p_o" #\- #\_)
                 '("d" "p" "o")))
 
-(define-method (test-string-contains-ixs (self <grip-tests-strings>))
+(define-method (test-string-contains-ixs (self <grip-tests-string>))
   (assert-true (receive (l-index r-index s1-length)
                    (string-contains-ixs "debian" "ia")
                  (and (= l-index 3)
@@ -96,7 +96,7 @@
                       (= r-index 6)
                       (= s1-length 2)))))
 
-(define-method (test-string-span (self <grip-tests-strings>))
+(define-method (test-string-span (self <grip-tests-string>))
   (assert-exception (string-span "Right" "foreground"))
   (assert-true (string=? (string-span "Right" "foreground" "#98fb98")
                          "<span foreground=\"#98fb98\">Right</span>"))
