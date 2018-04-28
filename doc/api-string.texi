@@ -12,7 +12,7 @@ Grip procedures and variables to process strings. The module is loaded
 by entering the following:
 
 @lisp
-(use-modules (grip strings))
+(use-modules (grip string))
 @end lisp
 
 @subheading Procedures
