@@ -34,7 +34,9 @@ grip_TEXINFOS =		\
   preface.texi     	\
   introduction.texi	\
   using-grip.texi	\
-  api-strings.texi	\
+  api-string.texi	\
+  api-number-angle.texi	\
+  api-number.texi	\
   api.texi		\
   indices.texi		\
   fdl.texi		\

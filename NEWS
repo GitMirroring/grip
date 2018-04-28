@@ -111,10 +111,14 @@ degree->radian
 
 Till now, Grip documentation was just a mock-up. There still is quite a
 lot to do - along with reviewing/rewriting grip's modules) - but the
-good news are I started to work on it:
+good news are I started to work on it.
 
-  - (grip strings) is now fully documented;
-  - the reference manual is now available online.
+The following modules are now fully documented:
+
+  (grip strings)
+  (grip number angle)
+
+The reference manual is now available online.
 
 **** Bugs fixed
 

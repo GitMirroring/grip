@@ -1,0 +1,69 @@
+@c -*- mode: texinfo; coding: utf-8 -*-
+@c This is part of the Grip User Manual.
+@c Copyright (C)  2011 - 2016
+@c David Pirotte <david at altosw dot be>
+@c See the file grip.texi for copying conditions.
+
+
+@node Angle
+@subsection Angle
+
+Grip procedures and variables to process angles. The module is loaded
+by entering the following:
+
+@lisp
+(use-modules (grip number angle))
+@end lisp
+
+@subheading Procedures
+
+@ifhtml
+@indentedblock
+@table @code
+@item @ref{radian->degree}
+@item @ref{degree->radian}
+@end table
+@end indentedblock
+@end ifhtml
+
+
+@subheading Variables
+
+@ifhtml
+@indentedblock
+@table @code
+@item @ref{%pi}
+@item @ref{%2pi}
+@item @ref{%pi/2}
+@end table
+@end indentedblock
+@end ifhtml
+
+
+@subheading Procedures
+
+
+@anchor{radian->degree}
+@anchor{degree->radian}
+@deffn Procedure radian->degree rad
+@deffnx Procedure degree-radian deg
+
+Returns a number.
+
+Converts the radian or degree quantity given by @var{rad} or @var{deg}
+into degrees or radians respectively.
+@end deffn
+
+
+@subheading Variables
+
+@anchor{%pi}
+@anchor{%2pi}
+@anchor{%pi/2}
+@defvr Variable %pi
+@defvrx Variable %2pi
+@defvrx Variable %pi/2
+
+Respectively defined as @code{(acos -1)}, @code{(* 2 %pi)} and @code{(/
+%pi 2)}.
+@end defvr
