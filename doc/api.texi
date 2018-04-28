@@ -12,5 +12,5 @@
 @c welcome to improve this situation, thanks!
 
 
-@include api-strings.texi
+@include api-string.texi
 
