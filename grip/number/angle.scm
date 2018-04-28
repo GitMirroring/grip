@@ -23,16 +23,10 @@
 
 ;;; Commentary:
 
-;; This code needs review and/or be rewritten: it is imported almost 'as
-;; is' from 'common', grip's ancestor, started while using guile-1.6, a
-;; past where I could not trust the module system, goops, and myself [:)
-;; as a schemer].  But I want grip-0.1.0 and kise-0.9.5 ready asap to
-;; talk to svannah, gitorious has been murdered.
-
 ;;; Code:
 
 
-(define-module (grip number pi)
+(define-module (grip number angle)
   #:export (%pi
 	    %2pi
 	    %pi/2))

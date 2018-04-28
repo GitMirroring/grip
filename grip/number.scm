@@ -32,11 +32,11 @@
   #:use-module (grip number hex)
   #:use-module (grip number nb2str)
   #:use-module (grip number str2nb)
-  #:use-module (grip number pi))
+  #:use-module (grip number angle))
 
 (eval-when (expand load eval)
   (re-export-public-interface (grip number fp)
 			      (grip number hex)
 			      (grip number nb2str)
 			      (grip number str2nb)
-			      (grip number pi)))
+			      (grip number angle)))

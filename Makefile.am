@@ -52,7 +52,7 @@ SOURCES = \
 	grip/number/hex.scm		\
 	grip/number/nb2str.scm		\
 	grip/number/str2nb.scm		\
-	grip/number/pi.scm		\
+	grip/number/angle.scm		\
 	grip/number.scm			\
 	grip/xft.scm			\
 	grip/m4/support.scm		\
