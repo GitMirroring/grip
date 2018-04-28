@@ -40,7 +40,7 @@
   #:use-module (grip push)
   #:use-module (grip utils)
   #:use-module (grip string)
-  #:use-module (grip nbs fp)
+  #:use-module (grip number fp)
 
   #:export (xft/get-settings
 	    xft/get))
@@ -53,7 +53,7 @@
   (re-export-public-interface (grip push)
 			      (grip utils)
 			      (grip string)
-			      (grip nbs fp))
+			      (grip number fp))
 
   (define (get-xft-settings)
     (let* ((results (list))
