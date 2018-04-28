@@ -40,7 +40,6 @@
   #:use-module (ice-9 receive)
   #:use-module (ice-9 regex)
   #:use-module (grip do)
-  #:use-module (grip nbs)
 
   #:export (tex/prep-str-for-tex
 	    tex/prep-str-for-tbx-env
