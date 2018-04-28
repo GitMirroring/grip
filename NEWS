@@ -63,7 +63,7 @@ renamed, such as fs-ops -> file.  Here is list of these changes:
 | (grip number fp)     | (grip nbs fp)          |
 | (grip number hex)    | (grip nbs hex)         |
 | (grip number nb2str) | (grip nbs nb2str)      |
-| (grip number pi)     | (grip nbs pi)          |
+| (grip number angle)  | (grip nbs pi)          |
 | (grip number str2nb) | (grip nbs str2nb)      |
 
 **** Interfaces changes
@@ -71,6 +71,8 @@ renamed, such as fs-ops -> file.  Here is list of these changes:
 The following procedures have been renamed, and their interface has
 sometimes also changed (see the reference manual, also available
 online):
+
+***** (grip string)
 
 | New name               | Previous name        |
 |------------------------+----------------------|
@@ -84,12 +86,24 @@ online):
 
 **** New interfaces
 
+***** (grip string)
+
 string-delete-all
 string-escape
 string-contains-ci-ixs
+
+***** (grip goops)
+
 define-method*
 
+***** (grip number angle)
+
+radian->degree
+degree->radian
+
 **** New variables
+
+***** (grip string)
 
 %filename-reserved-chars
 
