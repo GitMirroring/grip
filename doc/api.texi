@@ -13,4 +13,5 @@
 
 
 @include api-string.texi
+@include api-goops.texi
 @include api-number.texi
