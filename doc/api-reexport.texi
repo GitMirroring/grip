@@ -1,0 +1,43 @@
+@c -*- mode: texinfo; coding: utf-8 -*-
+@c This is part of the Grip User Manual.
+@c Copyright (C)  2011 - 2016
+@c David Pirotte <david at altosw dot be>
+@c See the file grip.texi for copying conditions.
+
+
+@node Reexport
+@section Reexport
+
+Grip functionality that allows to reexport the public interface of
+imported module(s). The module is loaded by entering the following:
+
+@lisp
+(use-modules (grip reexport))
+@end lisp
+
+Note that this fonctionality comes from @uref{@value{UGUILE-GNOME},
+Guile-Gnome}, which never made it public, afaict.  If you
+are interested, in Guile-Gnome, it is defined here @file{
+glib/gnome/gw/support/modules.scm}.
+
+@subheading Macro
+
+@ifhtml
+@indentedblock
+@table @code
+@item @ref{re-export-public-interface}
+@end table
+@end indentedblock
+@end ifhtml
+
+
+@subheading Macro
+
+@anchor{re-export-public-interface}
+@deffn Macro re-export-public-interface mod1 mod2 mod3 @dots{}
+
+Returns nothing.
+
+Re-export the public interface of @var{mod1}, @var{mod2}, @var{mod3}
+@dots{}
+@end deffn

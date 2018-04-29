@@ -115,8 +115,9 @@ good news are I started to work on it.
 
 The following modules are now fully documented:
 
-  (grip strings)
+  (grip string)
   (grip goops)
+  (grip reexport)
   (grip number angle)
 
 The reference manual is now available online.
