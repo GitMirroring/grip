@@ -28,7 +28,7 @@
 
 (define-module (grip gnome)
   #:use-module (oop goops)
-  #:use-module (grip reexport)
+  #:use-module (grip module)
   #:use-module (grip gnome color)
   #:use-module (grip gnome key-press)
   #:use-module (grip gnome gtk2)

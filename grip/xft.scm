@@ -36,7 +36,7 @@
   #:use-module (ice-9 receive)
   #:use-module (ice-9 rdelim)
   #:use-module (ice-9 popen)
-  #:use-module (grip reexport)
+  #:use-module (grip module)
   #:use-module (grip push)
   #:use-module (grip utils)
   #:use-module (grip string)

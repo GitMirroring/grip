@@ -36,7 +36,7 @@
   #:use-module (ice-9 format)
   #:use-module (ice-9 rdelim)
   #:use-module (ice-9 popen)
-  #:use-module (grip reexport)
+  #:use-module (grip module)
   #:use-module (grip db sqlite3)
   #:use-module (grip string)
   #:use-module (grip list)

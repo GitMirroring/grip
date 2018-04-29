@@ -39,7 +39,7 @@
   #:use-module (ice-9 ftw)
   #:use-module (srfi srfi-1)
   #:use-module (rnrs io ports)
-  #:use-module (grip reexport)
+  #:use-module (grip module)
   #:use-module (grip utils)
   #:use-module (grip push)
   #:use-module (grip do)

@@ -35,7 +35,7 @@
 (define-module (grip locale)
   #:use-module (ice-9 rdelim)
   #:use-module (ice-9 popen)
-  #:use-module (grip reexport)
+  #:use-module (grip module)
   #:use-module (grip utils)
 
   #:export (set-locale

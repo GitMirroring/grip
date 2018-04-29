@@ -17,7 +17,7 @@ Grip functionality that extends and/or specializes
 
 This module import and reexport the public interface of the Guile module
 @code{(oop goops)}.  It also imports Guile module @code{(oop goops
-describe)}, which define s six @code{describe} methods that this module
+describe)}, which defines six @code{describe} methods that this module
 also reexport.
 
 @subheading Syntax and Methods

@@ -39,7 +39,7 @@
   #:use-module (srfi srfi-1)
   #:use-module (oop goops)
   #:use-module (oop goops describe)
-  #:use-module (grip reexport)
+  #:use-module (grip module)
   #:use-module (grip g-export)
 
   #:duplicates (merge-generics

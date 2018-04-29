@@ -38,7 +38,7 @@
   #:use-module (gnome-2)
   #:use-module (gnome gobject)
   #:use-module (gnome gtk)
-  #:use-module (grip reexport)
+  #:use-module (grip module)
   #:use-module (grip g-export)
   #:use-module (grip do)
 

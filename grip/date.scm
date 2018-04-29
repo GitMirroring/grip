@@ -41,7 +41,7 @@
   #:use-module (ice-9 regex)
   #:use-module (ice-9 popen)
   #:use-module (ice-9 rdelim)
-  #:use-module (grip reexport)
+  #:use-module (grip module)
   #:use-module (grip do)
   #:use-module (grip regex)
 

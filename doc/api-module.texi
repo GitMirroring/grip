@@ -5,20 +5,16 @@
 @c See the file grip.texi for copying conditions.
 
 
-@node Reexport
-@section Reexport
+@node Module
+@section Module
 
-Grip functionality that allows to reexport the public interface of
-imported module(s). The module is loaded by entering the following:
+Grip functionality that extends Guile's module system. The module is
+loaded by entering the following:
 
 @lisp
-(use-modules (grip reexport))
+(use-modules (grip module))
 @end lisp
 
-Note that this fonctionality comes from @uref{@value{UGUILE-GNOME},
-Guile-Gnome}, which never made it public, afaict.  If you
-are interested, in Guile-Gnome, it is defined here @file{
-glib/gnome/gw/support/modules.scm}.
 
 @subheading Macro
 

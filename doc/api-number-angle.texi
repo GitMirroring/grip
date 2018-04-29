@@ -5,8 +5,8 @@
 @c See the file grip.texi for copying conditions.
 
 
-@node Angle
-@subsection Angle
+@node Angles
+@subsection Angles
 
 Grip procedures and variables to process angles. The module is loaded
 by entering the following:

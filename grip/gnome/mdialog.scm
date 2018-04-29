@@ -27,7 +27,7 @@
 
 
 (define-module (grip gnome mdialog)
-  #:use-module (grip reexport)
+  #:use-module (grip module)
   #:use-module (grip gnome mdialog-1b)
   #:use-module (grip gnome mdialog-2b))
 

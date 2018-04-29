@@ -12,7 +12,7 @@
 @c welcome to improve this situation, thanks!
 
 
+@include api-module.texi
 @include api-string.texi
 @include api-goops.texi
-@include api-reexport.texi
 @include api-number.texi

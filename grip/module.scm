@@ -30,7 +30,7 @@
 ;;; Code:
 
 
-(define-module (grip reexport)
+(define-module (grip module)
   #:export (re-export-public-interface))
 
 

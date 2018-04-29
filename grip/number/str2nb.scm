@@ -34,7 +34,7 @@
 
 (define-module (grip number str2nb)
   #:use-module (ice-9 format)
-  #:use-module (grip reexport)
+  #:use-module (grip module)
   #:use-module (grip string)
   #:use-module (grip number fp)
   

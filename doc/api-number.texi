@@ -21,7 +21,7 @@ needed. Each following subsections describe their respective module
 import command.
 
 @menu
-* Angle::
+* Angles::
 @end menu
 
 @include api-number-angle.texi

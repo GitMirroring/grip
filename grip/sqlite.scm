@@ -27,7 +27,7 @@
 
 
 (define-module (grip sqlite)
-  #:use-module (grip reexport)
+  #:use-module (grip module)
   #:use-module (grip db sqlite3)
   #:use-module (grip db sqlite))
 

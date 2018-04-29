@@ -30,7 +30,7 @@ pkgconfigdir=$(libdir)/pkgconfig
 pkgconfig_DATA=meta/grip-1.0.pc
 
 SOURCES = \
-	grip/reexport.scm		\
+	grip/module.scm			\
 	grip/g-export.scm		\
 	grip/goops.scm			\
 	grip/passwd.scm			\

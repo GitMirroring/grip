@@ -35,7 +35,7 @@
   #:use-module (oop goops)
   #:use-module (gnome-2)
   #:use-module (gnome clutter)
-  #:use-module (grip reexport)
+  #:use-module (grip module)
   #:use-module (grip g-export)
   #:use-module (grip goops)
   #:use-module (grip utils)
