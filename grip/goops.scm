@@ -23,12 +23,13 @@
 
 ;;; Commentary:
 
-;; The describe method is defined somewhere in goops and in guile-gnome,
-;; and I can't remember why, but I was not satisfied with their
-;; respective definition, so here is Grip's version.
-
 ;; define-method* has been written by Mark H Weaver, I just changed
-;; let-values -> receive, which I find more readable.
+;; let-values -> receive, which I find (a lot) more readable. I can't
+;; point to 'an original definition location' though, because Mark
+;; pasted his definition while chating on #guile, a few years ago.  I
+;; don't think Mark ever published this code anywhere, but I could be
+;; wrong, if that is the case, please let me know, I'd be happy to add
+;; the link here.
 
 ;;; Code:
 
@@ -37,6 +38,7 @@
   #:use-module (ice-9 receive)
   #:use-module (srfi srfi-1)
   #:use-module (oop goops)
+  #:use-module (oop goops describe)
   #:use-module (grip reexport)
   #:use-module (grip g-export)
 
@@ -70,31 +72,16 @@
                       body ...)
                     rest)))))))
 
-(define-method (class-direct-virtual-slots (c <class>))
+(define-method (class-direct-virtual-slots (class <class>))
   (filter-map (lambda (slot-definition)
 		(and (eq? (slot-definition-allocation slot-definition)
 			  #:virtual)
 		     slot-definition))
-      (class-direct-slots c)))
+      (class-direct-slots class)))
 
-(define-method (class-virtual-slots (c <class>))
+(define-method (class-virtual-slots (class <class>))
   (filter-map (lambda (slot-definition)
 		(and (eq? (slot-definition-allocation slot-definition)
 			  #:virtual)
 		     slot-definition))
-      (class-slots c)))
-
-(define-method (describe (self <object>))
-  (format #t "~S - instance of ~A~%"
-	  self
-	  (class-name (class-of self)))
-  (format #t "  slots and values are:~%")
-  (for-each (lambda (slot)
-	      (let ((name (slot-definition-name slot)))
-		(format #t "    ~S = ~A~%"
-			name
-			(if (slot-bound? self name) 
-			    (format #f "~S" (slot-ref self name))
-			    "#<unbound>"))))
-	    (class-slots (class-of self)))
-  *unspecified*)
+      (class-slots class)))
