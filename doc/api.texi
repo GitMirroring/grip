@@ -15,4 +15,5 @@
 @include api-module.texi
 @include api-string.texi
 @include api-goops.texi
+@include api-do.texi
 @include api-number.texi

@@ -1,0 +1,62 @@
+@c -*- mode: texinfo; coding: utf-8 -*-
+@c This is part of the Grip User Manual.
+@c Copyright (C)  2011 - 2016
+@c David Pirotte <david at altosw dot be>
+@c See the file grip.texi for copying conditions.
+
+
+@node Do
+@section Do
+
+Grip module that provides a few more @code{do} loop syntax, which you
+may load sing:
+
+@lisp
+(use-modules (grip do))
+@end lisp
+
+
+@subheading Syntax
+
+@ifhtml
+@indentedblock
+@table @code
+@item @ref{dolist}
+@item @ref{dotimes}
+@end table
+@end indentedblock
+@end ifhtml
+
+
+@subheading Syntax
+
+
+@anchor{dolist}
+@deffn Syntax dolist (variable list [result]) body @dots{}
+
+Returns @var{result} if it is passed, otherwise nothing.
+
+Successfully binds @var{variable} to each element of @var{list} and
+executes @var{body} @dots{}
+
+@lisp
+(dolist (item '(a b d c) 4) (display item))
+@print{} abcd
+4
+@end lisp
+@end deffn
+
+
+@anchor{dotimes}
+@deffn Syntax dotimes (variable count [result]) body @dots{}
+
+Returns @var{result} if it is passed, otherwise nothing.
+
+Executes @var{body} @dots{} @var{count} times, with @var{variable}
+successfully binded to each integer in the range @code{[0 (- count 1)]}.
+
+@lisp
+(dotimes (i 4) (display item))
+@print{} 0123
+@end lisp
+@end deffn

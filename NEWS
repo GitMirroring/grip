@@ -119,6 +119,7 @@ The following modules are now fully documented:
   (grip module)
   (grip string)
   (grip goops)
+  (grip do)
   (grip number angle)
 
 The reference manual is now available online.
