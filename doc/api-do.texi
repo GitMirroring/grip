@@ -56,7 +56,7 @@ Executes @var{body} @dots{} @var{count} times, with @var{variable}
 successfully binded to each integer in the range @code{[0 (- count 1)]}.
 
 @lisp
-(dotimes (i 4) (display item))
+(dotimes (i 4) (display i))
 @print{} 0123
 @end lisp
 @end deffn
