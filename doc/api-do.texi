@@ -9,7 +9,7 @@
 @section Do
 
 Grip module that provides a few more @code{do} loop syntax, which you
-may load sing:
+may load using:
 
 @lisp
 (use-modules (grip do))
