@@ -13,7 +13,8 @@
 
 
 @include api-module.texi
-@include api-string.texi
 @include api-goops.texi
 @include api-iter.texi
+@include api-string.texi
+@include api-queue.texi
 @include api-number.texi

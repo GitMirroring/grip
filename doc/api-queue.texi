@@ -1,0 +1,81 @@
+@c -*- mode: texinfo; coding: utf-8 -*-
+@c This is part of the Grip User Manual.
+@c Copyright (C)  2011 - 2018
+@c David Pirotte <david at altosw dot be>
+@c See the file grip.texi for copying conditions.
+
+
+@node Queues
+@section Queues
+
+Grip module that provides FIFO queue - list based - syntaxes, which you
+may load using:
+
+@lisp
+(use-modules (grip queue))
+@end lisp
+
+
+@subheading Syntax
+
+@ifhtml
+@indentedblock
+@table @code
+@item @ref{push}
+@item @ref{push!}
+@item @ref{push*}
+@item @ref{push*!}
+@item @ref{pop}
+@item @ref{pop!}
+@item @ref{pop*}
+@item @ref{pop*!}
+@end table
+@end indentedblock
+@end ifhtml
+
+
+@subheading Syntax
+
+
+@anchor{push}
+@anchor{push!}
+@deffn Syntax push item lst
+@deffnx Syntax push! item lst
+
+Return a list, defined as @code{(cons item lst)}.
+
+@code{push!} mutates @var{lst} so it contains the returned list.
+@end deffn
+
+
+@anchor{push*}
+@anchor{push*!}
+@deffn Syntax push* i1 i2 i3 @dots{} lst
+@deffnx Syntax push*! i1 i2 i3 @dots{} lst
+
+Return a list, defined as @code{(cons* i1 i2 i3 ... lst)}.
+
+@code{push*!} mutates @var{lst} so it contains the returned list.
+@end deffn
+
+
+@anchor{pop}
+@anchor{pop!}
+@deffn Syntax pop lst
+@deffnx Syntax pop! lst
+
+Return a list, defined as @code{(cdr lst)}.
+
+@code{pop!} mutates @var{lst} so it contains the returned list.
+@end deffn
+
+
+@anchor{pop*}
+@anchor{pop*!}
+@deffn Syntax pop* lst n-item
+@deffnx Syntax pop*! lst n-item
+
+Return a list, defined as @code{(drop lst n-item)}.
+
+@code{pop*!} mutates @var{lst} so it contains the returned list.
+@end deffn

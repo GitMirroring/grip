@@ -35,9 +35,10 @@ grip_TEXINFOS =		\
   introduction.texi	\
   using-grip.texi	\
   api-module.texi	\
-  api-string.texi	\
   api-goops.texi	\
   api-iter.texi		\
+  api-string.texi	\
+  api-queue.texi	\
   api-number-angle.texi	\
   api-number.texi	\
   api.texi		\
