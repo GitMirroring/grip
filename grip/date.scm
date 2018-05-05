@@ -42,7 +42,7 @@
   #:use-module (ice-9 popen)
   #:use-module (ice-9 rdelim)
   #:use-module (grip module)
-  #:use-module (grip do)
+  #:use-module (grip iter)
   #:use-module (grip regex)
 
   #:export (date/get-filters
@@ -60,7 +60,7 @@
   (re-export-public-interface (ice-9 format)
 			      (ice-9 receive)
 			      (ice-9 regex)
-			      (grip do)
+			      (grip iter)
 			      (grip regex)))
 
 

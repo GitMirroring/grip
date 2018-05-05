@@ -40,7 +40,7 @@
   #:use-module (gnome gtk)
   #:use-module (grip module)
   #:use-module (grip g-export)
-  #:use-module (grip do)
+  #:use-module (grip iter)
 
   #:duplicates (merge-generics
 		replace
@@ -75,7 +75,7 @@
 			      (oop goops)
 			      (gnome gobject)
 			      (gnome gtk)
-			      (grip do)))
+			      (grip iter)))
 
 
 ;;;

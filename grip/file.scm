@@ -42,7 +42,7 @@
   #:use-module (grip module)
   #:use-module (grip utils)
   #:use-module (grip queue)
-  #:use-module (grip do)
+  #:use-module (grip iter)
   #:use-module (grip list)
   #:use-module (grip string)
   #:use-module (grip support slib)

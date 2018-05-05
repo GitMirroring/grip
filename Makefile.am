@@ -36,7 +36,7 @@ SOURCES = \
 	grip/passwd.scm			\
 	grip/config.scm			\
 	grip/path.scm			\
-	grip/do.scm			\
+	grip/iter.scm			\
 	grip/queue.scm			\
 	grip/swap.scm			\
 	grip/regex.scm			\

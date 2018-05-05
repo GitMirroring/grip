@@ -5,14 +5,14 @@
 @c See the file grip.texi for copying conditions.
 
 
-@node Do
-@section Do
+@node Iterations
+@section Iterations
 
-Grip module that provides a few more @code{do} loop syntax, which you
-may load using:
+Grip module that provides a few more iteration mechanisms, which you may
+load using:
 
 @lisp
-(use-modules (grip do))
+(use-modules (grip iter))
 @end lisp
 
 

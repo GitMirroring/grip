@@ -39,7 +39,7 @@
   ;; #:use-module (ice-9 popen)
   ;; #:use-module (ice-9 rdelim)
   #:use-module (grip module)
-  #:use-module (grip do)
+  #:use-module (grip iter)
 
   #:export (regexp/show-match
 	    regexp/get-regexp-str
@@ -52,7 +52,7 @@
   (re-export-public-interface (ice-9 format)
 			      (ice-9 receive)
 			      (ice-9 regex)
-			      (grip do)))
+			      (grip iter)))
 
 
 (define (regexp/show-match m)

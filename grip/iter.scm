@@ -26,9 +26,9 @@
 ;;; Code:
 
 
-(define-module (grip do)
-  #:export (dotimes
-	    dolist))
+(define-module (grip iter)
+  #:export (dolist
+            dotimes))
 
 
 (define-syntax dolist
