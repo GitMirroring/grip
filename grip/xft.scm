@@ -37,7 +37,7 @@
   #:use-module (ice-9 rdelim)
   #:use-module (ice-9 popen)
   #:use-module (grip module)
-  #:use-module (grip push)
+  #:use-module (grip queue)
   #:use-module (grip utils)
   #:use-module (grip string)
   #:use-module (grip number fp)
@@ -50,7 +50,7 @@
 (define xft/get #f)
 
 (eval-when (expand load eval)
-  (re-export-public-interface (grip push)
+  (re-export-public-interface (grip queue)
 			      (grip utils)
 			      (grip string)
 			      (grip number fp))

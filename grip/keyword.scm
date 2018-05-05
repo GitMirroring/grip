@@ -32,7 +32,7 @@
 
 (define-module (grip keyword)
   #:use-module (ice-9 match)
-  #:use-module (grip push)
+  #:use-module (grip queue)
   
   #:export (split-keyword-args
             strip-keyword-args))

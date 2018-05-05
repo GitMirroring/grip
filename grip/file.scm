@@ -41,7 +41,7 @@
   #:use-module (rnrs io ports)
   #:use-module (grip module)
   #:use-module (grip utils)
-  #:use-module (grip push)
+  #:use-module (grip queue)
   #:use-module (grip do)
   #:use-module (grip list)
   #:use-module (grip string)

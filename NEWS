@@ -56,6 +56,7 @@ renamed, such as fs-ops -> file.  Here is list of these changes:
 | (grip regex)         | (grip regexp)          |
 | (grip string)        | (grip strings)         |
 | (grip latex)         | (grip tex-utils)       |
+| (grip queue)         | (grip push)            |
 | (grip gnome color)   | (grip gnome colours)   |
 | (grip gnome mdialog) | (grip gnome mdialogs)  |
 | (grip clutter color) | (grip clutter colours) |

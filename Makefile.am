@@ -37,7 +37,7 @@ SOURCES = \
 	grip/config.scm			\
 	grip/path.scm			\
 	grip/do.scm			\
-	grip/push.scm			\
+	grip/queue.scm			\
 	grip/swap.scm			\
 	grip/regex.scm			\
 	grip/i18n.scm			\

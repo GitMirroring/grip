@@ -26,7 +26,7 @@
 ;;; Code:
 
 
-(define-module (grip push)
+(define-module (grip queue)
   #:use-module (srfi srfi-1)
 
   #:export (push
@@ -96,38 +96,3 @@
 	 (begin
 	   (set! list '())
 	   list)))))
-
-
-
-#!
-
-(define l1 '(b a))
-(push 'c l1)
-l1
-(push! 'c l1)
-l1
-
-(define l2 '(c d))
-(push* 'a 'b l2)
-l2
-(push*! 'a 'b l2)
-l2
-
-(define l1 '(b a))
-(pop l1)
-l1
-(pop! l1)
-l1
-
-(define l2 '(c d))
-(pop* l2 2)
-l2
-(pop* l2 3)
-l2
-
-(pop*! l2 2)
-l2
-(pop*! l2 3)
-l2
-
-!#
