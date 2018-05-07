@@ -34,7 +34,7 @@
 
 (define-module (grip number nb2str)
   #:use-module (ice-9 format)
-  #:use-module (grip number fp)
+  #:use-module (grip number float)
   
   #:export (nb/commify-1
 	    nb/commify
@@ -46,7 +46,7 @@
 
 (define (nb/commify-1 num dec . padding)
   (let* ((neg (negative? num))
-	 (str (fp/round num dec))
+	 (str (float-round num dec))
 	 (dot (string-index str #\.))
 	 (int (string->number (substring str 0 dot)))
 	 (dec (substring str (1+ dot))))
@@ -98,7 +98,7 @@
 	((0) 
 	 (inexact->exact (round num)))
 	(else
-	 (fp/round num (car dec))))))
+	 (float-round num (car dec))))))
 
 
 #!

@@ -36,7 +36,7 @@
   #:use-module (ice-9 format)
   #:use-module (grip module)
   #:use-module (grip string)
-  #:use-module (grip number fp)
+  #:use-module (grip number float)
   
   #:export (string-to-int-rfp-or-string
 	    csv-string-to-numbers))
@@ -44,13 +44,13 @@
 
 (eval-when (expand load eval)
   (re-export-public-interface (grip string)
-			      (grip number fp)))
+			      (grip number float)))
 
 
 (define* (string-to-int-rfp-or-string token #:key (dec 2))
   (let ((nb (string->number token)))
     (if nb
-	(if (integer? nb) nb (fp/round nb dec))
+	(if (integer? nb) nb (float-round nb dec))
 	token)))
 
 (define* (csv-string-to-numbers line #:key (sep #\,) (func #f))

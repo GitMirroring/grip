@@ -462,9 +462,9 @@ must ba a value between " *clus-gravity-resistance-min* "and" *clus-gravity-resi
 				 *clus-gravity-resistance-normalization-quotient*)))
 		(case which
 		  ((north)
-		   (fp/round (* n-factor ph) 3))
+		   (float-round (* n-factor ph) 3))
 		  ((west)
-		   (fp/round (* n-factor pw) 3)))))
+		   (float-round (* n-factor pw) 3)))))
 	    (clus-warning-invalid-resistance-factor factor))
 	(clus-warning-no-parent self))))
 
@@ -487,7 +487,7 @@ must ba a value between " *clus-gravity-resistance-min* "and" *clus-gravity-resi
 	#;(dimfi "  " (list-insert
 		     '(new prev-north prev-west min max set-to)
 		     ;; clutter sometimes returns far too many decimals
-		     (map fp/round
+		     (map float-round
 		       (list new prev-north prev-west min-margin max-margin margin))))
 	(case which
 	  ((north)

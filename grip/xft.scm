@@ -40,7 +40,7 @@
   #:use-module (grip queue)
   #:use-module (grip utils)
   #:use-module (grip string)
-  #:use-module (grip number fp)
+  #:use-module (grip number float)
 
   #:export (xft/get-settings
 	    xft/get))
@@ -53,7 +53,7 @@
   (re-export-public-interface (grip queue)
 			      (grip utils)
 			      (grip string)
-			      (grip number fp))
+			      (grip number float))
 
   (define (get-xft-settings)
     (let* ((results (list))
@@ -84,7 +84,7 @@
     (if (storage-get 'Xft.dpi)
 	(storage-set 'Xft.dpi.ratio (/ (storage-get 'Xft.dpi) 96))
 	(storage-set 'Xft.dpi.ratio 1.0))
-    (storage-set 'apply-dpi-ratio? (not (fp/=? (storage-get 'Xft.dpi.ratio) 1.0 1.0E-2)))
+    (storage-set 'apply-dpi-ratio? (not (float=? (storage-get 'Xft.dpi.ratio) 1.0 1.0E-2)))
     (push! (cons 'dpi.ratio (storage-get 'Xft.dpi.ratio)) xft-settings-2)
     (set! xft-settings-2 (reverse! xft-settings-2))
     (set! xft/get-settings (lambda () xft-settings-2))))

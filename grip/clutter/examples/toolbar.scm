@@ -226,30 +226,30 @@
 		  (set-gravity-resistance-mode toolbar next-r-mode)
 		  (set-markup r-mode next-r-mode-string)))
 	       ((65362) ;; up arrow
-		(let* ((next-r-north (fp/round (+ (!gravity-resistance-north toolbar) 0.01)))
+		(let* ((next-r-north (float-round (+ (!gravity-resistance-north toolbar) 0.01)))
 		       (next-r-north-string (format #f "~,2F" next-r-north)))
-		  (and (fp/<? next-r-north 1.01)
+		  (and (float<? next-r-north 1.01)
 		       (set-gravity-resistance-north toolbar next-r-north)
 		       (set-markup r-north
 				   (string-span next-r-north-string "foreground" "LightSkyBlue")))))
 	       ((65364) ;; down arrow
-		(let* ((next-r-north (fp/round (- (!gravity-resistance-north toolbar) 0.01)))
+		(let* ((next-r-north (float-round (- (!gravity-resistance-north toolbar) 0.01)))
 		       (next-r-north-string (format #f "~,2F" next-r-north)))
-		  (and (fp/>? next-r-north -0.01)
+		  (and (float>? next-r-north -0.01)
 		       (set-gravity-resistance-north toolbar next-r-north)
 		       (set-markup r-north
 				   (string-span next-r-north-string "foreground" "LightSkyBlue")))))
 	       ((65361) ;; left arrow
-		(let* ((next-r-west (fp/round (- (!gravity-resistance-west toolbar) 0.01)))
+		(let* ((next-r-west (float-round (- (!gravity-resistance-west toolbar) 0.01)))
 		       (next-r-west-string (format #f "~,2F" next-r-west)))
-		  (and (fp/>? next-r-west -0.01)
+		  (and (float>? next-r-west -0.01)
 		       (set-gravity-resistance-west toolbar next-r-west)
 		       (set-markup r-west
 				   (string-span next-r-west-string "foreground" "#98fb98")))))
 	       ((65363) ;; right arrow
-		(let* ((next-r-west (fp/round (+ (!gravity-resistance-west toolbar) 0.01)))
+		(let* ((next-r-west (float-round (+ (!gravity-resistance-west toolbar) 0.01)))
 		       (next-r-west-string (format #f "~,2F" next-r-west)))
-		  (and (fp/<? next-r-west 1.01)
+		  (and (float<? next-r-west 1.01)
 		       (set-gravity-resistance-west toolbar next-r-west)
 		       (set-markup r-west
 				   (string-span next-r-west-string "foreground" "#98fb98"))))))

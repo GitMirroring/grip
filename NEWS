@@ -62,12 +62,12 @@ renamed, such as fs-ops -> file.  Here is list of these changes:
 | (grip gnome mdialog) | (grip gnome mdialogs)  |
 | (grip clutter color) | (grip clutter colours) |
 | (grip db filter)     | (grip db filters)      |
-| (grip number)        | (grip nbs)             |
-| (grip number fp)     | (grip nbs fp)          |
+| (grip number float)  | (grip nbs fp)          |
 | (grip number hex)    | (grip nbs hex)         |
 | (grip number nb2str) | (grip nbs nb2str)      |
 | (grip number angle)  | (grip nbs pi)          |
 | (grip number str2nb) | (grip nbs str2nb)      |
+| (grip number)        | (grip nbs)             |
 
 **** Interfaces changes
 
@@ -87,6 +87,16 @@ online):
 | string-span            | str/span             |
 | string-read            | str/read             |
 
+***** (grip number float)
+
+| New name    | Previous name |
+|-------------+---------------|
+| float-zero? | fp/zero?      |
+| float=?     | fp/=?         |
+| float<?     | fp/<?         |
+| float>?     | fp/>?         |
+| float-round | fp/round      |
+
 **** New interfaces
 
 ***** (grip string)
@@ -103,6 +113,12 @@ define-method*
 
 radian->degree
 degree->radian
+
+***** (grip number float)
+
+float<=?
+float>=?
+float-member
 
 **** New variables
 

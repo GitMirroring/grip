@@ -35,7 +35,7 @@
 (define-module (grip number hex)
   #:use-module (ice-9 format)
   #:use-module (ice-9 receive)
-  #:use-module (grip number fp)
+  #:use-module (grip number float)
 
   #:export (hex/color2int
 	    hex/color2dec))
@@ -45,7 +45,7 @@
   (with-input-from-string (format #f "#x~A" col-str) read))
 
 (define (cei int)
-  (fp/round (exact->inexact (/ int 255)) 2))
+  (float-round (exact->inexact (/ int 255)) 2))
 
 (define (hex/color2int hex)
   (let* ((hex-str   (if (string? hex) hex (symbol->string hex)))

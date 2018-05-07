@@ -32,7 +32,7 @@
 ;;; Code:
 
 
-(define-module (grip number fp)
+(define-module (grip number float)
   #:use-module (ice-9 format)
 
   #:export (%fp/pi
