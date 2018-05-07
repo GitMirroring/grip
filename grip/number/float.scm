@@ -64,10 +64,11 @@
 	 (> (abs diff) prec))))
 
 (define* (float<=? f1 f2 #:optional (prec %float-precision))
-  (let ((diff (- f1 f2)))
-    (or (and (negative? diff)
-	     (> (abs diff) prec))
-	(<= (abs diff) prec))))
+  (let* ((diff (- f1 f2))
+         (abs-diff (abs diff)))
+    (or (<= abs-diff prec)
+        (and (negative? diff)
+	     (> abs-diff prec)))))
 
 (define* (float>? f1 f2 #:optional (prec %float-precision))
   (let ((diff (- f1 f2)))
@@ -75,10 +76,11 @@
 	 (> (abs diff) prec))))
 
 (define* (float>=? f1 f2 #:optional (prec %float-precision))
-  (let ((diff (- f1 f2)))
-    (or (and (positive? diff)
-	     (> (abs diff) prec))
-	(<= (abs diff) prec))))
+  (let* ((diff (- f1 f2))
+         (abs-diff (abs diff)))
+    (or (<= abs-diff prec)
+        (and (positive? diff)
+	     (> abs-diff prec)))))
 
 (define (float-round float . dec)
   (let ((m (match dec
