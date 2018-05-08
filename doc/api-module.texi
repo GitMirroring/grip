@@ -5,8 +5,8 @@
 @c See the file grip.texi for copying conditions.
 
 
-@node Module
-@section Module
+@node Modules
+@section Modules
 
 Grip functionality that extends Guile's module system. The module is
 loaded by entering the following:
