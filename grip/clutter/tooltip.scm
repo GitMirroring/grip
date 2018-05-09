@@ -41,7 +41,7 @@
   #:use-module (gnome glib)
   #:use-module (gnome gw gdk) ;; gdk-pixbuf
   #:use-module (gnome clutter)
-  #:use-module (grip g-export)
+  #:use-module (grip module)
   #:use-module (grip goops)
   ;; #:use-module (grip clutter color)
   ;; #:use-module (grip clutter globals)

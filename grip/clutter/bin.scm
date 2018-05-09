@@ -40,7 +40,7 @@
   #:use-module (gnome-2)
   #:use-module (gnome clutter)
   #:use-module (grip utils)
-  #:use-module (grip g-export)
+  #:use-module (grip module)
   #:use-module (grip goops)
   #:use-module (grip keyword)
   #:use-module (grip clutter color)

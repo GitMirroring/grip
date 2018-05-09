@@ -31,7 +31,6 @@ pkgconfig_DATA=meta/grip-1.0.pc
 
 SOURCES = \
 	grip/module.scm			\
-	grip/g-export.scm		\
 	grip/goops.scm			\
 	grip/passwd.scm			\
 	grip/config.scm			\

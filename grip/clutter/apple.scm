@@ -42,7 +42,7 @@
   #:use-module (gnome-2)
   #:use-module (gnome gobject)
   #:use-module (gnome clutter)
-  #:use-module (grip g-export)
+  #:use-module (grip module)
   #:use-module (grip goops)
   #:use-module (grip utils)
   #:use-module (grip keyword)

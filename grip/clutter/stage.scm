@@ -43,7 +43,7 @@
   #:use-module (gnome gobject)
   #:use-module (gnome glib)
   #:use-module (gnome clutter)
-  #:use-module (grip g-export)
+  #:use-module (grip module)
   #:use-module (grip goops)
   #:use-module (grip keyword)
   #:use-module (grip utils)

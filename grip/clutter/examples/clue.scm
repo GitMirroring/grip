@@ -39,7 +39,6 @@
   #:use-module (gnome gobject)
   #:use-module (gnome clutter)
   #:use-module (grip module)
-  #:use-module (grip g-export)
   #:use-module (grip utils)
   #:use-module (grip string)
   #:use-module (grip clutter color)

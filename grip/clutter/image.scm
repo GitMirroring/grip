@@ -37,7 +37,7 @@
   #:use-module (gnome-2)
   #:use-module (gnome gw gdk)  ;; gdk-pixbuf
   #:use-module (gnome clutter)
-  #:use-module (grip g-export)
+  #:use-module (grip module)
 
   #:duplicates (merge-generics
 		replace
