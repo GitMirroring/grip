@@ -16,18 +16,21 @@ loaded by entering the following:
 @end lisp
 
 
-@subheading Macro
+@subheading Procedures, Macros and Syntax
 
 @ifhtml
 @indentedblock
 @table @code
 @item @ref{re-export-public-interface}
+@item @ref{module-g-export!}
+@item @ref{g-export}
 @end table
 @end indentedblock
 @end ifhtml
 
 
-@subheading Macro
+@subheading Procedures, Macros and Syntax
+
 
 @anchor{re-export-public-interface}
 @deffn Macro re-export-public-interface mod1 mod2 mod3 @dots{}
@@ -36,4 +39,50 @@ Returns nothing.
 
 Re-export the public interface of @var{mod1}, @var{mod2}, @var{mod3}
 @dots{}
+@end deffn
+
+
+@anchor{module-g-export!}
+@deffn Procedure module-g-export! module names
+
+Returns nothing.
+
+Add all names (which must be a list of symbols or pairs of symbols) to
+the list of exported or re-exported bindings of the current module. name
+is a pair, its car gives the name of the variable as seen by the current
+module and its cdr specifies a name for the binding in the current
+module’s public interface. Bindings that are re-exported are those
+imported by the current module from some other module.
+
+@strong{Note:} @code{module-g-export!} stands for @samp{module goops
+export!}  and should only be used for @code{getters}, @code{setters},
+@code{accessors} and @code{methods}. It is provided so that users may
+@samp{automatically} either add method(s) to imported generic functions
+and re-export the generic function name, or create and export a new name
+for the generic function hosting the current module method(s), when the
+name is not exported by any imported module.
+@end deffn
+
+
+@anchor{g-export}
+@deffn Syntax g-export variable @dots{}
+
+Returns nothing.
+
+Add all variables (which must be symbols or pairs of symbols) to the
+list of exported or re-exported bindings of the current module. If
+variable is a pair, its car gives the name of the variable as seen by
+the current module and its cdr specifies a name for the binding in the
+current module’s public interface. Bindings that are re-exported are
+those imported by the current module from some other module.
+
+@code{g-export} works both at compile-time and run-time.
+
+@strong{Note:} @code{g-export} stands for @samp{goops export} and should
+only be used for @code{getters}, @code{setters}, @code{accessors} and
+@code{methods}.  It is provided so that users may @samp{automatically}
+either add method(s) to imported generic functions and re-export the
+generic function name, or create and export a new name for the generic
+function hosting the current module method(s), when the name is not
+exported by any imported module.
 @end deffn
