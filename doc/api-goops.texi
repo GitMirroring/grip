@@ -1,6 +1,6 @@
 @c -*- mode: texinfo; coding: utf-8 -*-
 @c This is part of the Grip User Manual.
-@c Copyright (C)  2011 - 2016
+@c Copyright (C)  2011 - 2018
 @c David Pirotte <david at altosw dot be>
 @c See the file grip.texi for copying conditions.
 
@@ -15,10 +15,10 @@ Grip functionality that extends and/or specializes
 (use-modules (grip goops))
 @end lisp
 
-This module import and reexport the public interface of the Guile module
+This module import and re-export the public interface of the Guile module
 @code{(oop goops)}.  It also imports Guile module @code{(oop goops
 describe)}, which defines six @code{describe} methods that this module
-also reexport.
+also re-export.
 
 @subheading Syntax and Methods
 
