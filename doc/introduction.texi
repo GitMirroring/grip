@@ -1,6 +1,6 @@
 @c -*- mode: texinfo; coding: utf-8 -*-
 @c This is part of the Grip User Manual.
-@c Copyright (C)  2011 - 2016
+@c Copyright (C)  2011 - 2018
 @c David Pirotte <david at altosw dot be>
 @c See the file grip.texi for copying conditions.
 
@@ -69,8 +69,8 @@ technicians use to carry their tools...
 @node Savannah
 @section Savannah
 
-@uref{@value{UGRIP}, Grip} also has a [non GNU]
-@uref{@value{UGRIP-SAVANNAH}, Savannah} project page.
+@uref{@value{UGRIP}, Grip} also has a @uref{@value{UGRIP-SAVANNAH},
+Savannah} (non GNU) project page.
 
 
 @c @node What else
@@ -152,50 +152,78 @@ proceed with the following steps:
 cd <download-path>
 tar zxf grip-@value{VERSION}.tar.gz
 cd grip-@value{VERSION}
-./configure [--prefix=/your/prefix]
+./configure [--prefix=/your/prefix] [--with-guile-site=yes]
 make
 make install
 @end example
 
-To use grip <fixme>.
+Grip comes with a tests suite, which you may run (recommended) using:
+
+@example
+make check
+@end example
+
+Happy Grip!
+
 
 @strong{Notes:}
 
 @enumerate
 @item
-In the above @code{configure} step, @code{--prefix=/your/prefix} is
-optional.  The default value is @code{/usr/local}.
-@ifhtml
-@*@*
-@end ifhtml
+The default and @code{--prefix} installation locations for source
+modules and compiled files (in the absence of
+@code{--with-guile-site=yes}, otherwise see below) are:
 
-@item
-To install Grip you must have @code{write permissions} for the following
-directories:
+@indentedblock
+      $(datadir)/grip @*
+      $(libdir)/grip/guile/$(GUILE_EFFECTIVE_VERSION)/site-ccache
+@end indentedblock
+
+In the above, $(datadir) is substituted to the default
+@file{/usr/local/share} or @file{/your/prefix/share} and $(libdir) is
+substituted to @file{/usr/local/lib} or @file{/your/prefix/lib},
+when/if @code{--prefix} was passed.
+
+$(GUILE_EFFECTIVE_VERSION) is substituted to the stable version number
+with which Grip is being compile, for example, 2.2
+
+Unless you passed @code{--with-guile-site=yes}, you must augment Guile's
+%load-path and %load-compiled-path, respectively, with the two
+(substituted) paths described above, so that Guile finds Grip's
+installed source modules and compiled files.
+
+To do this, you either (a) create/update your personnal ~/.guile file,
+(b) update Guile's global site init.scm file or (c) define/update both
+GUILE_LOAD_PATH and GUILE_LOAD_COMPILED_PATH (Make sure you read Guile's
+manual @samp{Environment Variables} and @samp{Load Paths} subsections if
+you are not familiar).
+
+Here is an example for (c), assuming these variables were not already
+defined and no @code{--prefix} has been given, using the Bash shell:
 
 @example
-$prefix and its subdirs
-Guile's global site directory
-Guile's site ccache directory
+export GUILE_LOAD_PATH="/usr/local/share/grip"
+export GUILE_LOAD_COMPILED_PATH="/usr/local/lib/grip/guile/2.2/site-ccache"
 @end example
+@c @ifhtml
+@c @*@*
+@c @end ifhtml
 
-You may check the above two latest directories location using:
+@item
+If you pass @code{--with-guile-site=yes}, Grip's source modules and
+compiled files will be installed using Guile's global site and
+site-ccache directories, respectively. You may check these two locations
+using:
 
 @example
 guile -c "(display (%global-site-dir)) (newline)"
 guile -c "(display (%site-ccache-dir)) (newline)"
 @end example
 
-Grip's modules and Grip-Clutter examples will be installed in Guile's
-global site directory. Grip's compiled modules will be installed in
-Guile's site ccache directory.
-
 @item
-In case you need to augment Guile's @uref{@value{UGUILE-LOADPATH}, load
-paths} [for your own application(s) for example], you can: (a)
-create/update your personnal ~/.guile file, (b) update Guile's global
-site located init.scm file or (c) define/update your GUILE_LOAD_PATH
-shell environment variable.
+To install Grip, you must have write permissions to the default or
+$prefix dir and its subdirs, as well as to both Guile's global site and
+site-ccache directories if @code{--with-guile-site=yes} was passed.
 @ifhtml
 @*@*
 @end ifhtml
@@ -206,8 +234,6 @@ the documentation locally using @code{make install-html} [or @code{make
 install-pdf} ...].
 
 @end enumerate
-
-Happy Grip!
 
 
 @node Reporting Bugs

@@ -41,6 +41,43 @@ Grip version 0.1.3 is released
 Here is a summary of the changes since version 0.1.2. See Grip's
 [[http://git.savannah.gnu.org/cgit/grip.git/][git summary]] and [[http://git.savannah.gnu.org/cgit/grip.git/log][git log]] for a complete description.
 
+**** Installation location changes
+
+The default and --prefix installation locations for source modules and
+compiled files has been changed, and, in the absence of the new
+configure option described below, are now:
+
+  $(datadir)/grip
+  $(libdir)/grip/guile/$(GUILE_EFFECTIVE_VERSION)/site-ccache
+
+In the above, $(datadir) is substituted to the default /usr/local/share
+or /your/prefix/share and $(libdir) is substituted to /usr/local/lib or
+/your/prefix/lib, when/if --prefix was passed.
+
+$(GUILE_EFFECTIVE_VERSION) is substituted to the stable version number
+with which Grip is being compile, for example, 2.2
+
+This change makes Grip compatible with the GNU Coding Standards, but it
+also implies that, unless you use the new configure option describe
+below, you will have to augment both Guile's variables %load-path and
+%load-compiled-path, respectively, with the two (substituted) paths
+described above, so that Guile finds Grip's installed source modules and
+compiled files (see Grip's installation 'Notes' for more on this).
+
+**** New configure option
+
+The configure option --with-guile-site has been added, used to
+explicitly ask Grip's source modules and compiled files to be installed
+using Guile's global site and site-ccache directories respectively (see
+Grip's installation 'Notes' for more on this).
+
+It will only be honored if (and only if) it is passed as:
+
+  --with-guile-site=yes
+
+  [ in this case, there is obviously no need to augment Guile's
+  [ variables %load-path and %load-compiled-path
+
 **** Module name changes
 
 A few modules were having their name using plural, such as dates,

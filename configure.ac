@@ -86,6 +86,23 @@ GUILE_SITE_DIR
 GUILE_GLOBAL_SITE_DIR
 GUILE_SITE_CCACHE_DIR
 
+AC_ARG_WITH(
+  [guile-site],
+  [AS_HELP_STRING(
+     [--with-guile-site],
+     [install source modules and compiled files using Guile's site and site-ccache dirs])],
+  [case "x$withval" in
+     xyes)
+     guile_site="yes";;
+     *)
+     guile_site="";;
+   esac],
+  [guile_site=""])
+
+AM_CONDITIONAL(
+  [USE_GUILE_SITE],
+  [test $guile_site = yes])
+
 
 ###
 ### Guile-Gnome

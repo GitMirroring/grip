@@ -1,6 +1,6 @@
 
 ####
-#### Copyright (C) 2015 - 2016
+#### Copyright (C) 2015 - 2018
 #### David Pirotte <david at altosw dot be>
 
 #### This file is part of Grip.
@@ -21,9 +21,14 @@
 ####
 
 
-gev=$(GUILE_EFFECTIVE_VERSION)
-gglobalsitedir=$(GUILE_GLOBAL_SITE)
-gsiteccache=$(GUILE_SITE_CCACHE)
+if USE_GUILE_SITE
+  sitedir=$(GUILE_GLOBAL_SITE)
+  siteccachedir = $(GUILE_SITE_CCACHE)
+else
+  sitedir=$(datadir)/grip
+  siteccachedir = $(libdir)/grip/guile/$(GUILE_EFFECTIVE_VERSION)/site-ccache
+endif
+
 
 GOBJECTS = $(SOURCES:%.scm=%.go)
 
@@ -47,4 +52,4 @@ SUFFIXES = .scm .go
 	guild compile $(GUILE_WARNINGS) -o "$@" "$<"
 
 printenv:
-	printf '$(gev)\n$(gglobalsitedir)\n$(gsiteccache)\n'
+	printf '$(sitedir)\n$(siteccachedir)\n'
