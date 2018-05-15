@@ -9,11 +9,13 @@
 @chapter Introduction
 
 @menu
-* About Grip::                
+* About Grip::
+* Objective::
 * The name::
 * Savannah::
 @c * What else::
 * Obtaining and Installing Grip::
+* Contact::
 * Reporting Bugs::
 @end menu
 
@@ -28,28 +30,55 @@
 @emph{Grip} itself, @emph{Grip-SQLite}, @emph{Grip-Gnome} and
 @emph{Grip-Clutter}.
 
-@emph{Grip}, @emph{Grip-SQLite} and @emph{Grip-Gnome} are mostly used by
-@uref{@value{UFOLIOT}, GNU Foliot}, a small and easy to use time keeping
-application entirely written in @uref{@value{UGUILE}, Guile} Scheme.
-
 @quotation
-@strong{Note:} @emph{Grip}, @emph{Grip-SQLite} and @emph{Grip-Gnome}
-need to be and will be rewritten, I started already, you'll spot that by
-yourself in the code if you visit it: indeed, they come from old times,
-when I could not trust the Guile's module system, Goops ... and myself
-[as a schemer :)].
+@strong{Notes:}
+
+@emph{Grip (core)}, @emph{Grip-SQLite} and @emph{Grip-Gnome} are being
+rewritten and documented, you will spot that by yourself in the code if
+you visit it, and read the documentation.
+
+Until this process is complete, the modules you can safely use and rely
+on are the @emph{Grip (core)} modules that are documented, as well as
+all @emph{Grip-Clutter} modules and examples.
 @end quotation
 
-@emph{Grip-Clutter} is recent and reasonably well designed and coded,
-despite some @uref{@value{UGUILE-GOOPS}, Goops} problems, which we're
-working on with Guile's maintainers, but it still needs more and some
-app(s) to proove this. So no fixed API yet either. It has some good
-Clutter examples, more to come soon.
+You are welcome to try and use @uref{@value{UGRIP}, Grip}, and, keeping
+the above in mind, help us to get it better - reviewing its interface
+design, the source code, its tests and documentation.
 
-So, all this said, you are welcome to try and use @emph{Grip}, keeping
-the above in mind, come and help to get it better designed, coded and
-debugged, thanks!
+New features are also welcome! Though in order to acheive stability, to
+the best we can, we should, with all due respect and kindness, be
+'nit-picky' with each other, and only include those that reach a
+consensus, first with respect to their inclusion per se, then in terms
+of interface design, implementation, tests and documentation.
 
+
+@node Objective
+@section Objective
+
+@uref{@value{UGRIP}, Grip} started as a personnal toolbox, aggregating
+modules I wrote to support other projects and clearly hosting 'reusable'
+functionalities. Now that I started to revisit Grip's core modules [May
+2018], restructuring and rewritting them, with a proper interface
+design, implementation, documentation and test-suite, now is a good time
+to share this work and invite other guilers to either use Grip, or even
+beter contribute to it.
+
+The idea is similar to the one expressed in @uref{@value{UGUILE-LIB},
+Guile-Lib}, that is, a place for people to collaborate to the
+development of a common library, though less intimidating maybe and,
+unlike Guile-Lib, Grip will tolerate, under strict conditions, some C
+code: this is notably to support and boost @uref{@value{UGUILE-LIB},
+Guile-CV} floating point operations, at least till @uref{@value{UGUILE},
+Guile} has an AOT compiler, able to offer similar performance results
+for fixed size floating points and integer operations.
+
+I should mention that I started Grip far before I became one of the
+Guile-Lib co-maintainer, and that the intention is not to compete with
+it, but rather, to offer sort of a code staging for it, where people can
+experiment new functionalities with a bit more flexibility. With time,
+the well designed, stable, documented and tested pure scheme interfaces
+could be moved to Guile-Lib.
 
 @node The name
 @section The name
@@ -236,8 +265,42 @@ install-pdf} ...].
 @end enumerate
 
 
+@node Contact
+@section Contact
+
+@subheading Mailing lists
+
+Grip uses Guile's mailing lists:
+
+@indentedblock
+@email{guile-user@@gnu.org} is for general user help and discussion;
+
+@email{guile-devel@@gnu.org} is used to discuss most aspects of Grip,
+including development and enhancement requests.
+@end indentedblock
+
+Please use 'Grip: ' to preceed the subject line of Grip related emails,
+thanks!
+
+@subheading IRC
+
+Most of the time you can find me on irc, channel @code{#guile},
+@code{#guix} and @code{#scheme} on @code{irc.freenode.net},
+@code{#clutter} and @code{#introspection} on @code{irc.gnome.org}, under
+the nickname @code{daviid}.
+
+
 @node Reporting Bugs
 @section Reporting Bugs
 
-Please send your questions, bug reports and/or requests for improvements
-to @email{david at altosw dot be}.
+Grip does not have its own bug reports mailing list yet. Please send
+your bug reports to one of the @uref{@value{UGUILE}, Guile's} mailing
+listts:
+
+@indentedblock
+@email{guile-user@@gnu.org} @*
+@email{guile-devel@@gnu.org}
+@end indentedblock
+
+Please use 'Grip - bug report: ' to preceed the subject line of Grip bug
+reports related emails, thanks!
