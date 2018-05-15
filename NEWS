@@ -174,8 +174,8 @@ The following modules are now fully documented:
   (grip module)
   (grip goops)
   (grip iter)
-  (grip string)
   (grip queue)
+  (grip string)
   (grip number angle)
 
 The reference manual is now available online.
