@@ -75,18 +75,16 @@
 	     ((n-dec) (expt 10 n-dec)))))
     (/ (round (* m float)) m)))
 
-(define* (float-member f vals)
-  (let ((n-val (length vals))
-	(result #f))
-    (case n-val
-      ((0) #f)
-      (else
-       (do ((i 0
-	       (+ i 1)))
-	   ((or (= i n-val)
-		result) result)
-	 (when (float=? f (list-ref vals i))
-	   (set! result i)))))))
+(define (float-member f vals)
+  (let loop ((i 0)
+             (vals vals))
+    (match vals
+      (() #f)
+      ((f-val . rests)
+       (if (float=? f-val f)
+           i
+           (loop (+ i 1)
+                 rests))))))
 
 
 ;;;
