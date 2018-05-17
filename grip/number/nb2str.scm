@@ -34,7 +34,7 @@
 
 (define-module (grip number nb2str)
   #:use-module (ice-9 format)
-  #:use-module (grip number float)
+  #:use-module (grip float)
   
   #:export (nb/commify-1
 	    nb/commify

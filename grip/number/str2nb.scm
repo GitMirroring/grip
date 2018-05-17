@@ -36,7 +36,7 @@
   #:use-module (ice-9 format)
   #:use-module (grip module)
   #:use-module (grip string)
-  #:use-module (grip number float)
+  #:use-module (grip float)
   
   #:export (string-to-int-rfp-or-string
 	    csv-string-to-numbers))
@@ -44,7 +44,7 @@
 
 (eval-when (expand load eval)
   (re-export-public-interface (grip string)
-			      (grip number float)))
+			      (grip float)))
 
 
 (define* (string-to-int-rfp-or-string token #:key (dec 2))

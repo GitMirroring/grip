@@ -40,7 +40,7 @@
   #:use-module (grip queue)
   #:use-module (grip utils)
   #:use-module (grip string)
-  #:use-module (grip number float)
+  #:use-module (grip float)
 
   #:export (xft/get-settings
 	    xft/get))
@@ -53,7 +53,7 @@
   (re-export-public-interface (grip queue)
 			      (grip utils)
 			      (grip string)
-			      (grip number float))
+			      (grip float))
 
   (define (get-xft-settings)
     (let* ((results (list))

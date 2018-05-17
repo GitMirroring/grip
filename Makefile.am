@@ -48,7 +48,7 @@ SOURCES = \
 	grip/server.scm			\
 	grip/date.scm			\
 	grip/angle.scm			\
-	grip/number/float.scm		\
+	grip/float.scm			\
 	grip/number/hex.scm		\
 	grip/number/nb2str.scm		\
 	grip/number/str2nb.scm		\

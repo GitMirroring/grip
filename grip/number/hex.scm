@@ -35,7 +35,7 @@
 (define-module (grip number hex)
   #:use-module (ice-9 format)
   #:use-module (ice-9 receive)
-  #:use-module (grip number float)
+  #:use-module (grip float)
 
   #:export (hex/color2int
 	    hex/color2dec))

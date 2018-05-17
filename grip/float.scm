@@ -26,7 +26,7 @@
 ;;; Code:
 
 
-(define-module (grip number float)
+(define-module (grip float)
   #:use-module ((rnrs arithmetic flonums) :version (6))
   #:use-module (ice-9 match)
   ;; #:use-module (grip utils)

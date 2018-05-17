@@ -28,13 +28,11 @@
 
 (define-module (grip number)
   #:use-module (grip module)  
-  #:use-module (grip number float)
   #:use-module (grip number hex)
   #:use-module (grip number nb2str)
   #:use-module (grip number str2nb))
 
 (eval-when (expand load eval)
-  (re-export-public-interface (grip number float)
-			      (grip number hex)
+  (re-export-public-interface (grip number hex)
 			      (grip number nb2str)
 			      (grip number str2nb)))
