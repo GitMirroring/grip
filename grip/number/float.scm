@@ -27,7 +27,9 @@
 
 
 (define-module (grip number float)
+  #:use-module ((rnrs arithmetic flonums) :version (6))
   #:use-module (ice-9 match)
+  ;; #:use-module (grip utils)
   ;; #:use-module (cv support libgrip)
 
   #:export (float-zero?
@@ -42,45 +44,30 @@
 
 
 ;;;
-;;; Default precision
+;;; Variables
 ;;;
-
-(define %float-precision 1.0e-4)
 
 
 ;;;
 ;;; Procedures
 ;;;
 
-(define* (float-zero? f1 #:optional (prec %float-precision))
-  (<= (abs f1) prec))
+(define float-zero? flzero?)
 
-(define* (float=? f1 f2 #:optional (prec %float-precision))
-  (<= (abs (- f1 f2)) prec))
+(define (float=? . floats)
+  (apply fl=? floats))
 
-(define* (float<? f1 f2 #:optional (prec %float-precision))
-  (let ((diff (- f1 f2)))
-    (and (negative? diff)
-	 (> (abs diff) prec))))
+(define (float<? . floats)
+  (apply fl<? floats))
 
-(define* (float<=? f1 f2 #:optional (prec %float-precision))
-  (let* ((diff (- f1 f2))
-         (abs-diff (abs diff)))
-    (or (<= abs-diff prec)
-        (and (negative? diff)
-	     (> abs-diff prec)))))
+(define (float<=? . floats)
+  (apply fl<=? floats))
 
-(define* (float>? f1 f2 #:optional (prec %float-precision))
-  (let ((diff (- f1 f2)))
-    (and (positive? diff)
-	 (> (abs diff) prec))))
+(define (float>? . floats)
+  (apply fl>? floats))
 
-(define* (float>=? f1 f2 #:optional (prec %float-precision))
-  (let* ((diff (- f1 f2))
-         (abs-diff (abs diff)))
-    (or (<= abs-diff prec)
-        (and (positive? diff)
-	     (> abs-diff prec)))))
+(define (float>=? . floats)
+  (apply fl>=? floats))
 
 (define (float-round float . dec)
   (let ((m (match dec
@@ -88,7 +75,7 @@
 	     ((k) (expt 10 k)))))
     (/ (round (* m float)) m)))
 
-(define* (float-member f vals #:optional (prec %float-precision))
+(define* (float-member f vals)
   (let ((n-val (length vals))
 	(result #f))
     (case n-val
@@ -98,12 +85,12 @@
 	       (+ i 1)))
 	   ((or (= i n-val)
 		result) result)
-	 (when (float=? f (list-ref vals i) prec)
+	 (when (float=? f (list-ref vals i))
 	   (set! result i)))))))
 
 
 ;;;
-;;; From ligrip
+;;; From libgrip
 ;;;
 
 #;(define float->int float-to-int-c)
