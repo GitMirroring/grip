@@ -72,7 +72,7 @@
 (define (float-round float . dec)
   (let ((m (match dec
 	     (() 100)
-	     ((k) (expt 10 k)))))
+	     ((n-dec) (expt 10 n-dec)))))
     (/ (round (* m float)) m)))
 
 (define* (float-member f vals)
