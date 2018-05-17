@@ -47,11 +47,11 @@ SOURCES = \
 	grip/keyword.scm		\
 	grip/server.scm			\
 	grip/date.scm			\
+	grip/angle.scm			\
 	grip/number/float.scm		\
 	grip/number/hex.scm		\
 	grip/number/nb2str.scm		\
 	grip/number/str2nb.scm		\
-	grip/number/angle.scm		\
 	grip/number.scm			\
 	grip/xft.scm			\
 	grip/m4/support.scm		\

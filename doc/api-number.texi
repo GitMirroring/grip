@@ -22,6 +22,8 @@ import command.
 
 @menu
 * Angles::
+* Floats::
 @end menu
 
 @include api-number-angle.texi
+@include api-number-float.texi

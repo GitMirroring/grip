@@ -17,4 +17,4 @@
 @include api-iter.texi
 @include api-queue.texi
 @include api-string.texi
-@include api-number.texi
+@include api-angle.texi

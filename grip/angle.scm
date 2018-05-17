@@ -26,7 +26,7 @@
 ;;; Code:
 
 
-(define-module (grip number angle)
+(define-module (grip angle)
   #:export (%pi
 	    %2pi
 	    %pi/2

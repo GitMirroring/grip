@@ -6,13 +6,13 @@
 
 
 @node Angles
-@subsection Angles
+@section Angles
 
 Grip procedures and variables to process angles. The module is loaded
 by entering the following:
 
 @lisp
-(use-modules (grip number angle))
+(use-modules (grip angle))
 @end lisp
 
 @subheading Procedures
