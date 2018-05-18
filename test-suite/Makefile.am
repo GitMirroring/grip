@@ -22,9 +22,10 @@
 
 
 TESTS = \
-	tests/number.scm	\
 	tests/queue.scm		\
-	tests/string.scm
+	tests/string.scm	\
+	tests/angle.scm		\
+	tests/float.scm
 
 TEST_EXTENSIONS = .scm
 

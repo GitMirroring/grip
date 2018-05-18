@@ -26,37 +26,25 @@
 ;;; Code:
 
 
-(define-module (tests number)
+(define-module (tests angle)
   #:use-module (ice-9 receive)
   #:use-module (oop goops)
   #:use-module (unit-test)
-  #:use-module (grip number))
+  #:use-module (grip angle))
 
 
-(define-class <grip-tests-number> (<test-case>))
+(define-class <grip-tests-angle> (<test-case>))
 
 
-(define-method (test-radian->degree (self <grip-tests-number>))
+(define-method (test-radian->degree (self <grip-tests-angle>))
   (assert-numeric-= 180.0
                     (radian->degree %pi)
                     0))
 
-(define-method (test-degree->radian (self <grip-tests-number>))
+(define-method (test-degree->radian (self <grip-tests-angle>))
   (assert-numeric-= %pi
                     (degree->radian 180.0)
                     1.0e-15))
-
-(define-method (test-float-round (self <grip-tests-number>))
-  (assert-true (float=? (float-round 1.12345) 1.12))
-  (assert-true (float=? (float-round 1.12345 2) 1.12))
-  (assert-true (float=? (float-round 1.12345 3) 1.123)))
-
-(define-method (test-float-member (self <grip-tests-number>))
-  (let ((vals '(1.12 1.0e-4)))
-    (assert-true (= (float-member 1.12 vals) 0))
-    (assert-true (= (float-member 1.0e-4 vals) 1))
-    (assert-false (float-member 1.13 vals))
-    (assert-false (float-member 1.0e-3 vals))))
 
 
 (exit-with-summary (run-all-defined-test-cases))
