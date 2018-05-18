@@ -42,7 +42,7 @@
   #:use-module (gnome gobject)
   #:use-module (cairo)
   #:use-module (gnome clutter)
-  #:use-module (grip number)
+  #:use-module (grip angle)
   #:use-module (grip clutter color)
   #:use-module (grip clutter actor)
 
