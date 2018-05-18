@@ -12,6 +12,8 @@
 @set UGUILE-GOOPS http://www.gnu.org/software/guile/manual/guile.html#GOOPS
 @set UGUILE-GOOPS-METHODS https://www.gnu.org/software/guile/manual/html_node/Methods-and-Generic-Functions.html#Methods-and-Generic-Functions
 
+@set UGUILE-RNRS-FLONUMS https://www.gnu.org/software/guile/manual/guile.html#rnrs-arithmetic-flonums
+
 @set UGUILE-LIB http://www.nongnu.org/guile-lib
 
 @set UGUILE-CV http://www.gnu.org/software/guile-cv

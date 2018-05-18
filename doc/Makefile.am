@@ -40,6 +40,7 @@ grip_TEXINFOS =		\
   api-queue.texi	\
   api-string.texi	\
   api-angle.texi	\
+  api-float.texi	\
   api.texi		\
   indices.texi		\
   fdl.texi		\

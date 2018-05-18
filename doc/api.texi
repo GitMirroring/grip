@@ -18,3 +18,4 @@
 @include api-queue.texi
 @include api-string.texi
 @include api-angle.texi
+@include api-float.texi

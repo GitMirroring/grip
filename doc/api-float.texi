@@ -1,0 +1,86 @@
+@c -*- mode: texinfo; coding: utf-8 -*-
+@c This is part of the Grip User Manual.
+@c Copyright (C)  2011 - 2018
+@c David Pirotte <david at altosw dot be>
+@c See the file grip.texi for copying conditions.
+
+
+@node Floats
+@section Floats
+
+Grip procedures and variables to process floats. The module is loaded
+by entering the following:
+
+@lisp
+(use-modules (grip float))
+@end lisp
+
+Note that some of the procedures provided by this module (float-zero?,
+float=?  @dots{}) are based on their corresponding @samp{quasi} homonyms
+provided by @uref{@value{UGUILE-RNRS-FLONUMS}, ((rnrs arithmetic
+flonums) :version (6))} (just a question of @samp{naming} convention
+preferences @dots{} Grip should bind and document all others in the
+future).
+
+@c @uref{@value{UGUILE-CV}, Guile-CV}
+
+
+@subheading Procedures
+
+@ifhtml
+@indentedblock
+@table @code
+@item @ref{float-zero?}
+@item @ref{float=?}
+@item @ref{float<?}
+@item @ref{float<=?}
+@item @ref{float>?}
+@item @ref{float>=?}
+@item @ref{float-round}
+@item @ref{float-member}
+@end table
+@end indentedblock
+@end ifhtml
+
+
+@subheading Procedures
+
+
+@anchor{float-zero?}
+@deffn Procedure float-zero? f
+
+Returns @code{#t} if @var{f} is zero.  Otherwise, it returns @code{#f}.
+@end deffn
+
+
+@anchor{float=?}
+@anchor{float<?}
+@anchor{float<=?}
+@anchor{float>?}
+@anchor{float>=?}
+@deffn Procedure float=? f1 f2 f3 @dots{}
+@deffnx Procedure float<? f1 f2 f3 @dots{}
+@deffnx Procedure float<=? f1 f2 f3 @dots{}
+@deffnx Procedure float>? f1 f2 f3 @dots{}
+@deffnx Procedure float>=? f1 f2 f3 @dots{}
+
+These procedures return @code{#t} if @var{f1 f2 f3} @dots{} are
+(respectively) equal, monotonically increasing, monotonically
+nondecreasing, monotonically decreasing, or monotonically nonincreasing.
+Otherwise, it returns @code{#f}.
+@end deffn
+
+
+@anchor{float-round}
+@deffn Procedure float-round f [n-dec 2]
+
+Returns the @var{n-dec} rounded float for @var{f}.
+@end deffn
+
+
+@anchor{float-member}
+@deffn Procedure float-member f vals
+
+Returns the indice of the position of @var{f} in @var{vals} if it is
+found (using @ref{float=?}).  Otherwise it returns @code{#f}.
+@end deffn
