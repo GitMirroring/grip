@@ -38,6 +38,7 @@ grip_TEXINFOS =		\
   api-goops.texi	\
   api-iter.texi		\
   api-queue.texi	\
+  api-store.texi	\
   api-string.texi	\
   api-angle.texi	\
   api-float.texi	\

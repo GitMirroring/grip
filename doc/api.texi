@@ -16,6 +16,7 @@
 @include api-goops.texi
 @include api-iter.texi
 @include api-queue.texi
+@include api-store.texi
 @include api-string.texi
 @include api-angle.texi
 @include api-float.texi

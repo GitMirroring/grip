@@ -106,6 +106,10 @@ renamed, such as fs-ops -> file.  Here is list of these changes:
 | (grip clutter color) | (grip clutter colours) |
 | (grip db filter)     | (grip db filters)      |
 
+**** New modules
+
+(grip store)
+
 **** Interfaces changes
 
 The following procedures have been renamed, and their interface has
@@ -124,7 +128,7 @@ online):
 | string-span            | str/span             |
 | string-read            | str/read             |
 
-***** (grip number float)
+***** (grip float)
 
 | New name    | Previous name |
 |-------------+---------------|
@@ -146,16 +150,29 @@ string-contains-ci-ixs
 
 define-method*
 
-***** (grip number angle)
+***** (grip angle)
 
 radian->degree
 degree->radian
 
-***** (grip number float)
+***** (grip float)
 
 float<=?
 float>=?
 float-member
+
+***** (grip store)
+
+<store>
+get
+ref
+set-!
+remove!
+inventory
+init!
+load!
+save
+store-inventory?
 
 **** New variables
 
@@ -175,6 +192,7 @@ The following modules are now fully documented:
   (grip goops)
   (grip iter)
   (grip queue)
+  (grip store)
   (grip string)
   (grip angle)
   (grip float)

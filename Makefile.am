@@ -31,18 +31,19 @@ pkgconfig_DATA=meta/grip-1.0.pc
 
 SOURCES = \
 	grip/module.scm			\
+	grip/utils.scm			\
 	grip/goops.scm			\
+	grip/iter.scm			\
+	grip/queue.scm			\
+	grip/store.scm			\
+	grip/string.scm			\
 	grip/passwd.scm			\
 	grip/config.scm			\
 	grip/path.scm			\
-	grip/iter.scm			\
-	grip/queue.scm			\
 	grip/swap.scm			\
 	grip/regex.scm			\
 	grip/i18n.scm			\
-	grip/utils.scm			\
 	grip/locale.scm			\
-	grip/string.scm			\
 	grip/list.scm			\
 	grip/keyword.scm		\
 	grip/server.scm			\

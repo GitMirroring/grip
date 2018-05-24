@@ -1,0 +1,232 @@
+@c -*- mode: texinfo; coding: utf-8 -*-
+@c This is part of the Grip User Manual.
+@c Copyright (C)  2011 - 2018
+@c David Pirotte <david at altosw dot be>
+@c See the file grip.texi for copying conditions.
+
+
+@node Store
+@section Store
+
+Grip module that provides the @code{<store>} class and its methods,
+which you may import using:
+
+@lisp
+(use-modules (grip store))
+@end lisp
+
+Conceptually, a store - as in storage - is a simple key-value database,
+based on @uref{@value{UGUILE-GOOPS}, Goops} and
+@uref{@value{UGUILE-ASSOC-LIST}, Association Lists}, meant to be used to
+handle small number of entries only@footnote{Strictly speaking, there is
+no limit on the number of entries a store can handle (appart from
+available memory size) , but association lists won't give you decent
+performance, unless the number of items is kept small: below one hundred
+entries, it will probably be fine, otherwise you should consider using a
+real database system instead.}.
+
+Store entry keys are symbols, and equality tests use @code{eq?} (it uses
+@code{assq} and @code{assq-} prefixed association lists procedures). In
+a store, there can only be a single entry for a given key (stores do not
+use the @code{acons} procedure)@footnote{Though technically speaking it
+is possible, as in @code{(slot-set! <my-store> 'store (acons 'white 'cat
+(slot-ref <my-store> 'store)))} it is not recommended, for two reasons:
+(a) because you may inadvertently introduce a (KEY . VALUE) pair where
+KEY would not be a symbol, and (b) because there is much better
+solution: if that is what you want, then subclass @code{<store>}, for
+example @code{<store-me>} (store - multiple entries) and provide an
+additional method, for example @code{set-me!}, which, by defintion
+(@uref{@value{UGUILE-GOOPS}, Goops} generic functions, dispatch
+mechanism and applicable methods selection), would only work if its key
+argument is a symbol @dots{} et voilà!}.
+
+Like in scheme, methods that mutate a @code{<store>} inventory are
+postfixed using @code{!}. In scheme, @code{set!} is a syntax, and
+therefore it is not possible to create a generic function for its name
+and add a method with its code @dots{} as a consequence, we had to
+choose another name, and went for @code{set-!}
+
+Here is a small (incomplete) example:
+
+@lisp
+(define a-store
+        (init! (make <store>)
+               '((foo . bar) (baz . 2))))
+
+(save a-store "/tmp/a-store")
+@print{}
+$3 = #t
+
+(load! (make <store>)
+       "/tmp/a-store" #:no-checks #t)
+@print{}
+$4 = #<<store> 560a1d7aaba0>
+
+(inventory a-store)
+@print{}
+$5 = ((foo . bar) (baz . 2))
+
+@dots{}
+@end lisp
+
+
+@subheading Class, Methods and Procedures
+
+
+@ifhtml
+@indentedblock
+@table @code
+@item @ref{<store>}
+@item @ref{get}
+@item @ref{ref}
+@item @ref{set-!}
+@item @ref{remove!}
+@item @ref{inventory}
+@item @ref{init!}
+@item @ref{load!}
+@item @ref{save}
+@item @ref{store-inventory?}
+@end table
+@end indentedblock
+@end ifhtml
+
+
+@subheading Class, methods and Procedures
+
+
+@anchor{<store>}
+@deftp Class <store>
+
+Slot definition:
+
+@indentedblock
+@table @code
+@item store
+#:accessor !store	@*
+#:init-keyword #:store	@*
+#:init-thunk list
+@end table
+@end indentedblock
+
+Notes:
+
+@itemize @bullet
+
+@item
+although the store slot defines a @code{!store} accessor (not exported
+and used internally), it is not recommended to use it: instead, use the
+@code{<store>} API methods @ref{inventory}, @ref{init!} and @ref{load!};
+@ifhtml
+@*@*
+@end ifhtml
+
+@item
+if you create a @code{<store>} instance using the @code{#:store}
+#:init-keyword, it is your responsibility to check that its value is a
+well-formed store inventory (see @ref{store-inventory?}).
+@end itemize
+@end deftp
+
+
+@anchor{get}
+@deffn Method get (self <store>) (key <symbol>)
+
+Returns the @var{self} (key . value) pair for the given @var{key}, if it
+exists.  Otherwise, it returns @code{#f}.
+@end deffn
+
+
+@anchor{ref}
+@deffn Method ref (self <store>) (key <symbol>)
+
+Returns the @var{self} value for the given @var{key}, if it exists.
+Otherwise, it returns @code{#f}.
+
+When the returned value is @code{#f}, it can be either because @var{key}
+was not found, or that its value is @code{#f}: if you need to
+differentiate these cases, use @ref{get}.
+@end deffn
+
+
+@anchor{set-!}
+@deffn Method set-! (self <store>) (key <symbol>) val
+
+Returns the @var{self} store inventory.
+
+Either reassociate @var{key} with @var{val} if the @var{key} existed
+already, or otherwise, add a new @code{(key . val)} to the @var{self}
+store inventory.
+@end deffn
+
+
+@anchor{remove!}
+@deffn Method remove! (self <store>) (key <symbol>)
+
+Returns the @var{self} store inventory.
+
+Removes the @var{self} (key . value) pair for the given @var{key}, if it
+exists.
+@end deffn
+
+
+@anchor{inventory}
+@deffn Method inventory (self <store>)
+
+Returns the @var{self} store inventory (the content of the @var{self}
+store slot).
+@end deffn
+
+
+@anchor{init!}
+@deffn Method init! (self <store>) vals [#:no-checks #f]
+
+Returns @var{self}.
+
+Sets the @var{self} store inventory to @var{vals}. Unless
+@var{#:no-checks} is @code{#t}, this method calls @ref{store-inventory?}
+and raises an exception if @var{vals} is not a well formed store
+inventory.
+@end deffn
+
+
+@anchor{load!}
+@deffn Method load! (self <store>) filename [#:no-checks #f]
+
+Returns @var{self}.
+
+Sets the @var{self} store inventory to the content of
+@var{filename}. Unless @var{#:no-checks} is @code{#t}, this method calls
+@ref{store-inventory?} and raises an exception if the content of
+@var{filename} is not a well formed store inventory.
+@end deffn
+
+
+@anchor{save}
+@deffn Method save (self <store>) filename
+
+The return value is unspecified.
+
+Saves the store inventory for @var{self} in @var{filename}.
+@end deffn
+
+
+@anchor{store-inventory?}
+@deffn Procedure store-inventory? vals
+
+Return two values:
+
+@indentedblock
+@table @code
+@item #t 'well-formed
+Everything is fine.
+@item #f 'wrong-key-type
+One of the keys was find not to be a symbol.
+@item #f 'duplicate-key
+One of the key has a duplicate entry.
+@end table
+@end indentedblock
+
+A well formed store inventory is either an empty list or a list of (KEY
+. VALUE) pairs, where KEY is a symbol for all pairs and all keys are
+unique.
+@end deffn
