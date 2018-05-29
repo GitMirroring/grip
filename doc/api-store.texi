@@ -5,8 +5,8 @@
 @c See the file grip.texi for copying conditions.
 
 
-@node Store
-@section Store
+@node Stores
+@section Stores
 
 Grip module that provides the @code{<store>} class and its methods,
 which you may import using:
@@ -102,28 +102,30 @@ Slot definition:
 @indentedblock
 @table @code
 @item store
-#:accessor !store	@*
 #:init-keyword #:store	@*
 #:init-thunk list
 @end table
 @end indentedblock
 
-Notes:
+Note:
 
 @itemize @bullet
 
 @item
-although the store slot defines a @code{!store} accessor (not exported
-and used internally), it is not recommended to use it: instead, use the
-@code{<store>} API methods @ref{inventory}, @ref{init!} and @ref{load!};
+when you create a @code{<store>} instance using the @code{#:store}
+#:init-keyword, its value is checked to verify that it is a well-formed
+store inventory (see @ref{store-inventory?}). If you wan't to by-pass
+these checks, use @ref{init!} with @code{#:no-checks} instead - to be
+used with caution and at your own risk.
 @ifhtml
 @*@*
 @end ifhtml
 
 @item
-if you create a @code{<store>} instance using the @code{#:store}
-#:init-keyword, it is your responsibility to check that its value is a
-well-formed store inventory (see @ref{store-inventory?}).
+although the store slot also defines a @code{!store} accessor (not
+exported and used internally), it is not recommended to use it: instead,
+use the @code{<store>} API methods @ref{inventory}, @ref{init!} and
+@ref{load!};
 @end itemize
 @end deftp
 
@@ -183,9 +185,9 @@ store slot).
 Returns @var{self}.
 
 Sets the @var{self} store inventory to @var{vals}. Unless
-@var{#:no-checks} is @code{#t}, this method calls @ref{store-inventory?}
-and raises an exception if @var{vals} is not a well formed store
-inventory.
+@var{#:no-checks} is @code{#t} - to be used with caution and at your own
+risk - this method calls @ref{store-inventory?}  and raises an exception
+if @var{vals} is not a well-formed store inventory.
 @end deffn
 
 
@@ -195,9 +197,10 @@ inventory.
 Returns @var{self}.
 
 Sets the @var{self} store inventory to the content of
-@var{filename}. Unless @var{#:no-checks} is @code{#t}, this method calls
-@ref{store-inventory?} and raises an exception if the content of
-@var{filename} is not a well formed store inventory.
+@var{filename}. Unless @var{#:no-checks} is @code{#t} - to be used with
+caution and at your own risk - this method calls @ref{store-inventory?}
+and raises an exception if the content of @var{filename} is not a
+well-formed store inventory.
 @end deffn
 
 
@@ -213,20 +216,22 @@ Saves the store inventory for @var{self} in @var{filename}.
 @anchor{store-inventory?}
 @deffn Procedure store-inventory? vals
 
-Return two values:
+Return three values:
 
 @indentedblock
 @table @code
-@item #t 'well-formed
+@item #t 'well-formed #t
 Everything is fine.
-@item #f 'wrong-key-type
+@item #f 'not-a-pair PAIR
+One of the entry is ot a well-formed pair.
+@item #f 'wrong-key-type PAIR
 One of the keys was find not to be a symbol.
-@item #f 'duplicate-key
+@item #f 'duplicate-key PAIR
 One of the key has a duplicate entry.
 @end table
 @end indentedblock
 
-A well formed store inventory is either an empty list or a list of (KEY
-. VALUE) pairs, where KEY is a symbol for all pairs and all keys are
+A well-formed store inventory is either an empty list or a list of (KEY
+. VALUE) PAIRs, where KEY is a symbol for all PAIRs and all KEYs are
 unique.
 @end deffn

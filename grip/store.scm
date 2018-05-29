@@ -30,9 +30,12 @@
   #:use-module (ice-9 match)
   #:use-module (ice-9 receive)
   #:use-module (ice-9 format)
+  #:use-module (ice-9 optargs)
   #:use-module (oop goops)
   #:use-module (grip module)
   #:use-module (grip goops)
+  #:use-module (grip keyword)
+  #:use-module (grip utils)
 
   #:duplicates (merge-generics
 		replace
@@ -59,6 +62,22 @@
          #:init-keyword #:store
          #:init-thunk list))
 
+(define-method (initialize (self <store>) initargs)
+  (receive (kw grab-these)
+      (split-keyword-args initargs
+			  (map slot-definition-init-keyword
+			    (class-direct-slots <store>)))
+    (if (null? grab-these)
+	(next-method self initargs)
+        (let-keywords grab-these #t
+                      ((store #f))
+          (if (not store)
+              (next-method self initargs)
+              (receive (pass? comment pair)
+                  (store-inventory? store)
+                (if pass?
+                    (next-method self initargs)
+                    (error "initialize failed: " comment))))))))
 
 (define-method (get (self <store>) (key <symbol>))
   (assq key (!store self)))
@@ -80,9 +99,9 @@
   (!store self))
 
 (define-method* (init! (self <store>) vals #:key (no-checks #f))
-  (receive (pass? comment)
+  (receive (pass? comment pair)
       (if no-checks
-          (values #t 'well-formed)
+          (values #t 'well-formed #t)
           (store-inventory? vals))
     (if pass?
         (begin
@@ -92,9 +111,9 @@
 
 (define-method* (load! (self <store>) filename #:key (no-checks #f))
   (let ((vals (call-with-input-file filename read)))
-    (receive (pass? comment)
+    (receive (pass? comment pair)
         (if no-checks
-            (values #t 'well-formed)
+            (values #t 'well-formed #t)
             (store-inventory? vals))
       (if pass?
           (begin
@@ -112,12 +131,15 @@
              (keys '()))
     (match store
       (()
-       (values #t 'well-formed))
+       (values #t 'well-formed #t))
       ((pair . rests)
-       (match pair
-         ((key . value)
-          (if (symbol? key)
-              (if (memq key keys)
-                  (values #f 'duplicate-key)
-                  (loop rests (cons key keys)))
-              (values #f 'wrong-key-type))))))))
+       (if (and (pair? pair)
+                (not (list? pair)))
+           (match pair
+             ((key . value)
+              (if (symbol? key)
+                  (if (memq key keys)
+                      (values #f 'duplicate-key pair)
+                      (loop rests (cons key keys)))
+                  (values #f 'wrong-key-type pair))))
+           (values #f 'not-a-pair pair))))))

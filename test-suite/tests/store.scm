@@ -40,7 +40,15 @@
   (assert (make <store>))
   (assert-true (eq? (ref (make <store>
                            #:store '((foo . bar))) 'foo)
-                    'bar)))
+                    'bar))
+  (assert-exception (make <store>
+                      #:store '((foo . bar) baz)))
+  (assert-exception (make <store>
+                      #:store '((foo . bar) (baz 2))))
+  (assert-exception (make <store>
+                      #:store '((foo . bar) (foo . baz))))
+  (assert-exception (make <store>
+                      #:store '((2 . bar)))))
 
 (define-method (test-get (self <grip-tests-store>))
   (let ((store (make <store>
@@ -76,7 +84,8 @@
   (let ((store (make <store>)))
     (assert-true (eq? (init! store '((foo . bar))) store))
     (assert-true (null? (inventory (init! store '()))))
-    (assert-exception (init! store '((1 . bar))))))
+    (assert-exception (init! store '((1 . bar))))
+    (assert (init! store '((1 . bar)) #:no-checks #t))))
 
 (define-method (test-save (self <grip-tests-store>))
   (let ((store (make <store>
@@ -89,15 +98,23 @@
     (assert-true (equal? (inventory store) '((foo . bar))))))
 
 (define-method (test-store-invntory? (self <grip-tests-store>))
-  (receive (pass? comment)
+  (receive (pass? comment pair)
       (store-inventory? '((foo . bar)))
     (assert-true (and pass?
                       (eq? comment 'well-formed))))
-  (receive (pass? comment)
+  (receive (pass? comment pair)
+      (store-inventory? '((foo . bar) baz))
+    (assert-true (and (not pass?)
+                      (eq? comment 'not-a-pair))))
+  (receive (pass? comment pair)
+      (store-inventory? '((foo . bar) (baz 2)))
+    (assert-true (and (not pass?)
+                      (eq? comment 'not-a-pair))))
+  (receive (pass? comment pair)
       (store-inventory? '((foo . bar) (foo . baz)))
     (assert-true (and (not pass?)
                       (eq? comment 'duplicate-key))))
-  (receive (pass? comment)
+  (receive (pass? comment pair)
       (store-inventory? '((2 . bar)))
     (assert-true (and (not pass?)
                       (eq? comment 'wrong-key-type)))))
