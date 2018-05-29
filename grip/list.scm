@@ -23,113 +23,80 @@
 
 ;;; Commentary:
 
-;; This code needs review and/or be rewritten: it is imported almost 'as
-;; is' from 'common', grip's ancestor, started while using guile-1.6, a
-;; past where I could not trust the module system, goops, and myself [:)
-;; as a schemer].  But I want grip-0.1.0 and kise-0.9.5 ready asap to
-;; talk to svannah, gitorious has been murdered.
-
 ;;; Code:
 
 
 (define-module (grip list)
+  #:use-module (ice-9 match)
   #:use-module (ice-9 receive)
   #:use-module (srfi srfi-1)
 
   #:export (list-pos
-	    list-add
-	    list-replace
-	    first-level-pos-second-level-lookup
-	    list-pair
 	    list-insert
-	    interleave
-	    flatten))
+	    list-replace-all
+            interleave
+	    flatten
+            ;; not part of Grip's API
+	    first-level-pos-second-level-lookup))
 
 
-#!
-;; srfi-1 has last
-(define (list-last ll)
-  (if (null? ll) 
-      #f
-      (list-ref ll (1- (length ll)))))
-!#
+;;;
+;;; Part of Grip's API and Documented
+;;;
 
-(define (list-pos item llist pred)
+(define* (list-pos item lst #:optional (pred eq?))
   (list-index (lambda (x) (pred x item))
-	      llist))
+	      lst))
 
-(define (list-add item llist pos)
-  (receive (split-a split-b)
-      (split-at llist pos)
-    (append split-a
-	    (list item)
-	    split-b)))
+(define (list-insert item lst pos)
+  (let ((its-length (length lst)))
+    (cond ((<= pos 0)
+           (cons item lst))
+          ((< pos its-length)
+           (receive (split-a split-b)
+               (split-at lst pos)
+             (append split-a (list item) split-b)))
+          (else
+           (append lst (list item))))))
 
-(define (list-replace item new llist pred . index)
-  (let ((pos (if (null? index)
-		 (list-pos item llist pred)
-		 (car index))))
-    (if pos
-	(receive (split-a split-b)
-	    (split-at llist pos)
-	  (append split-a
-		  (list new)
-		  (cdr split-b)))
-	llist)))
+(define* (list-replace-all old new lst #:optional (pred eq?))
+  (fold-right (lambda (item prev)
+                (if (pred item old)
+                    (cons new prev)
+                    (cons item prev)))
+              '()
+              lst))
 
-(define (first-level-pos-second-level-lookup item llist pred)
-  (let ((its-length (length llist)))
+(define (interleave . lls)
+  (concatenate (apply map list lls)))
+
+(define (flatten lst)
+  (reverse! (let loop ((lst lst)
+                       (result '()))
+              (match lst
+                (() result)
+                ((x . rests)
+                 (if (pair? x)
+                     (loop rests (append (loop x '()) result))
+                     (loop rests (cons x result))))))))
+
+
+;;;
+;;; Not part of Grip's API and undocumented
+;;;
+
+(define (first-level-pos-second-level-lookup item lst pred)
+  (let ((its-length (length lst)))
     (catch 'exit
 	   (lambda ()
 	     (do ((i 0 
 		     (+ 1 i)))
 		 ((>= i its-length) 
 		  #f)
-	       (if (list-pos item (list-ref llist i) pred)
+	       (if (list-pos item (list-ref lst i) pred)
 		   (throw 'exit i))))
 	   (lambda (key index)
 	     index))))
-
-(define (list-pair l1 l2)
-  (and (pair? l1)
-       (pair? l2)
-       (= (length l1) (length l2))
-       (do ((result (list (cons (car l1) (car l2)))
-		    (cons (cons (car ll1) (car ll2))
-			  result))
-	    (ll1 (cdr l1) (cdr ll1))
-	    (ll2 (cdr l2) (cdr ll2)))
-	   ((null? ll1) (reverse! result)))))
-
-(define (list-insert l1 l2)
-  (and (pair? l1)
-       (pair? l2)
-       (= (length l2) (length l1))
-       (do ((result (list (car l2) (car l1))
-		    (cons (car ll2)
-			  (cons (car ll1) result)))
-	    (ll1 (cdr l1) (cdr ll1))
-	    (ll2 (cdr l2) (cdr ll2)))
-	   ((null? ll1) (reverse! result)))))
-
-(define (interleave . lls)
-  (concatenate (apply map list lls)))
-
-(define (flatten-1 lst result)
-  (if (null? lst)
-      result
-      (let ((x (car lst)))
-	(if (pair? x)
-	    (flatten-1 (cdr lst)
-		       (append (flatten-1 x '())
-			       result))
-	    (flatten-1 (cdr lst)
-		       (cons x result))))))
-
-(define (flatten lst)
-  (reverse! (flatten-1 lst '())))
-
-;; (flatten '(1 2 (3) (4 (5 (6 (7 8) 9) (10 11))) 12))
 
 #!
 
@@ -139,23 +106,5 @@
 ;; the row ... Here is a simpler example to test
 
 (first-level-pos-second-level-lookup 5 '((1 2 3) (4 5 6) (7 8 9)) eq?)
-
-
-;;;
-;;; Old code
-;;;
-
-(define (list-pos item llist pred)
-  (let ((its-length (length llist)))
-    (catch 'exit
-	   (lambda ()
-	     (do ((i 0 
-		     (+ 1 i)))
-		 ((>= i its-length) 
-		  #f)
-	       (if (pred (list-ref llist i) item)
-		   (throw 'exit i))))
-	   (lambda (key index)
-	     index))))
 
 !#

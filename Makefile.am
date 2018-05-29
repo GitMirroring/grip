@@ -33,10 +33,11 @@ SOURCES = \
 	grip/module.scm			\
 	grip/utils.scm			\
 	grip/goops.scm			\
-	grip/iter.scm			\
+	grip/list.scm			\
+	grip/string.scm			\
 	grip/queue.scm			\
 	grip/store.scm			\
-	grip/string.scm			\
+	grip/iter.scm			\
 	grip/passwd.scm			\
 	grip/config.scm			\
 	grip/path.scm			\
@@ -44,7 +45,6 @@ SOURCES = \
 	grip/regex.scm			\
 	grip/i18n.scm			\
 	grip/locale.scm			\
-	grip/list.scm			\
 	grip/keyword.scm		\
 	grip/server.scm			\
 	grip/date.scm			\

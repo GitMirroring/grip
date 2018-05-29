@@ -116,6 +116,13 @@ The following procedures have been renamed, and their interface has
 sometimes also changed (see the reference manual, also available
 online):
 
+***** (grip list)
+
+| New name         | Previous name |
+|------------------+---------------|
+| list-replace-all | list-replace  |
+
+
 ***** (grip string)
 
 | New name               | Previous name        |
@@ -140,26 +147,15 @@ online):
 
 **** New interfaces
 
+***** (grip goops)
+
+define-method*
+
 ***** (grip string)
 
 string-delete-all
 string-escape
 string-contains-ci-ixs
-
-***** (grip goops)
-
-define-method*
-
-***** (grip angle)
-
-radian->degree
-degree->radian
-
-***** (grip float)
-
-float<=?
-float>=?
-float-member
 
 ***** (grip store)
 
@@ -173,6 +169,17 @@ init!
 load!
 save
 store-inventory?
+
+***** (grip angle)
+
+radian->degree
+degree->radian
+
+***** (grip float)
+
+float<=?
+float>=?
+float-member
 
 **** New variables
 
@@ -190,10 +197,11 @@ The following modules are now fully documented:
 
   (grip module)
   (grip goops)
-  (grip iter)
+  (grip list)
+  (grip string)
   (grip queue)
   (grip store)
-  (grip string)
+  (grip iter)
   (grip angle)
   (grip float)
 

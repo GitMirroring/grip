@@ -22,9 +22,10 @@
 
 
 TESTS = \
+	tests/list.scm		\
+	tests/string.scm	\
 	tests/queue.scm		\
 	tests/store.scm		\
-	tests/string.scm	\
 	tests/angle.scm		\
 	tests/float.scm
 

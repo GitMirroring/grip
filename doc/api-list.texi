@@ -1,0 +1,92 @@
+@c -*- mode: texinfo; coding: utf-8 -*-
+@c This is part of the Grip User Manual.
+@c Copyright (C)  2011 - 2016
+@c David Pirotte <david at altosw dot be>
+@c See the file grip.texi for copying conditions.
+
+
+@node Lists
+@section Lists
+
+Grip procedures to process lists. The module is loaded by entering the
+following:
+
+@lisp
+(use-modules (grip list))
+@end lisp
+
+@subheading Procedures
+
+@ifhtml
+@indentedblock
+@table @code
+@item @ref{list-pos}
+@item @ref{list-insert}
+@item @ref{list-replace-all}
+@item @ref{interleave}
+@item @ref{flatten}
+@end table
+@end indentedblock
+@end ifhtml
+
+
+@subheading Procedures
+
+
+@anchor{list-pos}
+@deffn Procedure list-pos item lst [pred eq?]
+
+Returns the index of the first element in @var{lst} which statisfies
+@code{(pred element item)}.  Otherwise, it returns @code{#f}.
+@end deffn
+
+
+@anchor{list-insert}
+@deffn Procedure list-insert item lst pos
+
+Returns a list.
+
+Inserts @var{item} at the beginning of @var{lst} if @var{pos} is
+inferior or equal to @code{zero}, at the given position if @var{pos} is
+inferior to the length of @var{lst}, and at the end of @var{lst} if
+@var{pos} is equal or superior to the length of @var{lst}.
+@end deffn
+
+
+@anchor{list-replace-all}
+@deffn Procedure list-replace-all old new lst [pred eq?]
+
+Returns a list.
+
+All elements in @var{lst} that satisfies @code{(pred element old)} are
+replaced by @var{new}.
+@end deffn
+
+
+@anchor{interleave}
+@deffn Procedure interleave l1 l2 l3 @dots{}
+
+Returns a list.
+
+The result is the concatenation of the tuples composed of one element of
+@var{l1 l2 l3} @dots{} taken at the same index. The first index is
+@code{zero}, the last idex is @code{(- n 1)}, where @code{n} is the
+length of the shortest list.
+@end deffn
+
+
+@anchor{flatten}
+@deffn Procedure flatten lst
+
+Returns a @samp{non-nested} list obtained by removing all @samp{nested
+structure} from @var{lst}, while retaining all of its elements, hence
+flattening @var{lst}.
+
+For example:
+
+@lisp
+(flatten '(1 2 (3) (4 (5 (6 (7 8) 9) (10 11))) 12))
+@print{}
+$4 = (1 2 3 4 5 6 7 8 9 10 11 12)
+@end lisp
+@end deffn
