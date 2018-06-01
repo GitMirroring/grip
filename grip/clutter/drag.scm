@@ -43,7 +43,7 @@
   #:use-module (gnome clutter)
   #:use-module (grip module)
   #:use-module (grip goops)
-  #:use-module (grip keyword)
+  #:use-module (grip optargs)
   #:use-module (grip utils)
   #:use-module (grip clutter color)
   #:use-module (grip clutter globals)
@@ -71,12 +71,12 @@
 
 (define-class <clus-drag> (<clutter-actor>)
   (color #:accessor !color
-	  #:init-keyword #:color
-	  #:allocation #:virtual
-	  #:slot-ref (lambda (self)
-		       (get-background-color self))
-	  #:slot-set! (lambda (self value)
-			(set-background-color self value)))
+         #:init-keyword #:color
+         #:allocation #:virtual
+         #:slot-ref (lambda (self)
+                      (get-background-color self))
+         #:slot-set! (lambda (self value)
+                       (set-background-color self value)))
   (opacity-on-enter #:accessor !opacity-on-enter
 		    #:init-keyword #:opacity-on-enter
 		    #:init-value 255)
@@ -89,14 +89,14 @@
   (de-action #:accessor !de-action #:init-keyword #:de-action #:init-value identities))
 
 (define-method (initialize (self <clus-drag>) initargs)
-  (receive (kw virtual-kw)
-      (split-keyword-args initargs
-			  (map slot-definition-init-keyword
-			    (class-direct-virtual-slots <clus-drag>)))
+  (receive (virtual-kw rest)
+      (split-keyword-args (map slot-definition-init-keyword
+			    (class-direct-virtual-slots <clus-drag>))
+                          initargs)
     (if (null? virtual-kw)
-	(next-method)
+	(next-method self rest)
 	(begin
-	  (next-method self kw)
+	  (next-method self rest)
 	  (let-keywords virtual-kw #t
 			((color #f))
 			(when color (set! (!color self) color)))))

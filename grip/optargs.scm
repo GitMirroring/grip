@@ -30,48 +30,33 @@
 ;;; Code:
 
 
-(define-module (grip keyword)
+(define-module (grip optargs)
   #:use-module (ice-9 match)
-  #:use-module (grip queue)
+  #:use-module (ice-9 receive)
   
   #:export (split-keyword-args
             strip-keyword-args))
 
 
-(define (split-keyword-args-1 args grab a b)
-  (if (null? args)
-      (values a b)
-      (if (memq (car args) grab)
-	  (split-keyword-args-1 (cddr args)
-				grab
-				a
-				(push* (car args) (cadr args) b))
-	  (split-keyword-args-1 (cddr args)
-				grab
-				(push* (car args) (cadr args) a)
-				b))))
-
-(define (split-keyword-args args grab-these)
-  (split-keyword-args-1 args grab-these (list) (list)))
-
-(define (strip-keyword-args keywords args)
-  "Remove all of the keyword arguments listed in KEYWORDS from ARGS."
-  (let loop ((args   args)
-             (result '()))
+(define (split-keyword-args keywords args)
+  (let loop ((args args)
+             (split-kw '())
+             (split-rest '()))
     (match args
       (()
-       (reverse result))
+       (values (reverse! split-kw) (reverse! split-rest)))
       (((? keyword? kw) arg . rest)
        (loop rest
              (if (memq kw keywords)
-                 result
-                 (cons* arg kw result))))
+                 (cons* arg kw split-kw)
+                 split-kw)
+             (if (memq kw keywords)
+                 split-rest
+                 (cons* arg kw split-rest))))
       ((head . tail)
-       (loop tail (cons head result))))))
+       (loop tail split-kw (cons head split-rest))))))
 
-
-#!
-
-;; missing good example/mini tests
-
-!#
+(define (strip-keyword-args keywords args)
+  (receive (split-kw split-rest)
+      (split-keyword-args keywords args)
+    split-rest))

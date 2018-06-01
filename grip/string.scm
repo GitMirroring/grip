@@ -32,7 +32,7 @@
 (define-module (grip string)
   #:use-module (ice-9 match)
   #:use-module (ice-9 receive)
-  #:use-module (grip keyword)
+  #:use-module (grip optargs)
   #:use-module (grip utils)
 
   #:export (string-replace-all

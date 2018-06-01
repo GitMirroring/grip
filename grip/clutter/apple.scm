@@ -45,7 +45,7 @@
   #:use-module (grip module)
   #:use-module (grip goops)
   #:use-module (grip utils)
-  #:use-module (grip keyword)
+  #:use-module (grip optargs)
   #:use-module (grip list)
   #:use-module (grip number)
   #:use-module (grip string)
@@ -231,14 +231,14 @@
 
 (define-method (initialize (self <clus-apple>) initargs)
   #;(dimfi "initialize <clus-apple>" initargs)
-  (receive (kw virtual-kw)
-      (split-keyword-args initargs
-			  (map slot-definition-init-keyword
-			    (class-direct-virtual-slots <clus-apple>)))
+  (receive (virtual-kw rest)
+      (split-keyword-args (map slot-definition-init-keyword
+			    (class-direct-virtual-slots <clus-apple>))
+                          initargs)
     (if (null? virtual-kw)
-	(next-method)
+	(next-method self rest)
 	(begin
-	  (next-method self kw)
+	  (next-method self rest)
 	  (let-keywords virtual-kw #t
 			((color #f)
 			 (x-align #f)

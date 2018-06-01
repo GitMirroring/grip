@@ -1,0 +1,56 @@
+@c -*- mode: texinfo; coding: utf-8 -*-
+@c This is part of the Grip User Manual.
+@c Copyright (C)  2011 - 2016
+@c David Pirotte <david at altosw dot be>
+@c See the file grip.texi for copying conditions.
+
+
+@node Optional Arguments
+@section Optional Arguments
+
+Grip procedures to process optional and keyword arguments. The module is
+loaded by entering the following:
+
+@lisp
+(use-modules (grip optargs))
+@end lisp
+
+@subheading Procedures
+
+@ifhtml
+@indentedblock
+@table @code
+@item @ref{strip-keyword-args}
+@item @ref{split-keyword-args}
+@c @item @ref{}
+@end table
+@end indentedblock
+@end ifhtml
+
+
+@subheading Procedures
+
+
+@anchor{split-keyword-args}
+@deffn Procedure split-keyword-args keywords args
+
+Returns two values:
+
+@indentedblock
+a list containing the keyword arguments listed in @var{keywords};
+
+a list containing all other arguments.
+@end indentedblock
+
+@end deffn
+
+
+@anchor{strip-keyword-args}
+@deffn Procedure strip-keyword-args keywords args
+
+Returns a list.
+
+Remove the keyword arguments listed in @var{keywords} from @var{args}
+(internally, it calls @ref{split-keyword-args} and returns the second
+received values).
+@end deffn

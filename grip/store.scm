@@ -34,7 +34,7 @@
   #:use-module (oop goops)
   #:use-module (grip module)
   #:use-module (grip goops)
-  #:use-module (grip keyword)
+  #:use-module (grip optargs)
   #:use-module (grip utils)
 
   #:duplicates (merge-generics
@@ -63,13 +63,13 @@
          #:init-thunk list))
 
 (define-method (initialize (self <store>) initargs)
-  (receive (kw grab-these)
-      (split-keyword-args initargs
-			  (map slot-definition-init-keyword
-			    (class-direct-slots <store>)))
-    (if (null? grab-these)
+  (receive (kw rest)
+      (split-keyword-args (map slot-definition-init-keyword
+			    (class-direct-slots <store>))
+                          initargs)
+    (if (null? kw)
 	(next-method self initargs)
-        (let-keywords grab-these #t
+        (let-keywords kw #t
                       ((store #f))
           (if (not store)
               (next-method self initargs)

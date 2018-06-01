@@ -87,6 +87,7 @@ renamed, such as fs-ops -> file.  Here is list of these changes:
 | New name             | Previous name          |
 |----------------------+------------------------|
 | (grip module)        | (grip reexport)        |
+| (grip optargs)       | (grip keywords)        |
 | (grip date)          | (grip dates)           |
 | (grip file)          | (grip fs-ops)          |
 | (grip list)          | (grip lists)           |
@@ -115,6 +116,14 @@ renamed, such as fs-ops -> file.  Here is list of these changes:
 The following procedures have been renamed, and their interface has
 sometimes also changed (see the reference manual, also available
 online):
+
+***** (grip optargs)
+
+split-keyword-args
+
+  the two returned values have been inverted: the first returned value
+  is now the list of keyword arguments listed in KEYWORDS, followed by
+  the list of all other arguments.
 
 ***** (grip list)
 
@@ -150,6 +159,10 @@ online):
 ***** (grip goops)
 
 define-method*
+
+***** (grip optargs)
+
+strip-keyword-args
 
 ***** (grip string)
 
@@ -197,6 +210,7 @@ The following modules are now fully documented:
 
   (grip module)
   (grip goops)
+  (grip optargs)
   (grip list)
   (grip string)
   (grip queue)

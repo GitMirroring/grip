@@ -15,10 +15,10 @@ Grip functionality that extends and/or specializes
 (use-modules (grip goops))
 @end lisp
 
-This module import and re-export the public interface of the Guile module
-@code{(oop goops)}.  It also imports Guile module @code{(oop goops
-describe)}, which defines six @code{describe} methods that this module
-also re-export.
+This module import and re-export the public interface of the Guile
+module @code{(oop goops)}.  It also imports the Guile module @code{(oop
+goops describe)}, which defines six @code{describe} methods that this
+module also re-export.
 
 @subheading Syntax and Methods
 

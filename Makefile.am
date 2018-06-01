@@ -33,6 +33,7 @@ SOURCES = \
 	grip/module.scm			\
 	grip/utils.scm			\
 	grip/goops.scm			\
+	grip/optargs.scm		\
 	grip/list.scm			\
 	grip/string.scm			\
 	grip/queue.scm			\
@@ -45,7 +46,6 @@ SOURCES = \
 	grip/regex.scm			\
 	grip/i18n.scm			\
 	grip/locale.scm			\
-	grip/keyword.scm		\
 	grip/server.scm			\
 	grip/date.scm			\
 	grip/angle.scm			\

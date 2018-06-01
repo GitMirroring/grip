@@ -22,6 +22,7 @@
 
 
 TESTS = \
+	tests/optargs.scm	\
 	tests/list.scm		\
 	tests/string.scm	\
 	tests/queue.scm		\

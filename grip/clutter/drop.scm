@@ -43,7 +43,7 @@
   #:use-module (gnome clutter)
   #:use-module (grip module)
   #:use-module (grip goops)
-  #:use-module (grip keyword)
+  #:use-module (grip optargs)
   #:use-module (grip utils)
   #:use-module (grip clutter color)
   #:use-module (grip clutter globals)
@@ -89,14 +89,14 @@
   (d-action #:accessor !d-action #:init-keyword #:d-action #:init-value identity))
 
 (define-method (initialize (self <clus-drop>) initargs)
-  (receive (kw virtual-kw)
-      (split-keyword-args initargs
-			  (map slot-definition-init-keyword
-			    (class-direct-virtual-slots <clus-drop>)))
+  (receive (virtual-kw rest)
+      (split-keyword-args (map slot-definition-init-keyword
+			    (class-direct-virtual-slots <clus-drop>))
+                          initargs)
     (if (null? virtual-kw)
-	(next-method)
+	(next-method self rest)
 	(begin
-	  (next-method self kw)
+	  (next-method self rest)
 	  (let-keywords virtual-kw #t
 			((color #f))
 			(when color (set! (!color self) color)))))

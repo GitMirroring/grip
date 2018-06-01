@@ -42,7 +42,7 @@
   #:use-module (grip utils)
   #:use-module (grip module)
   #:use-module (grip goops)
-  #:use-module (grip keyword)
+  #:use-module (grip optargs)
   #:use-module (grip clutter color)
   #:use-module (grip clutter globals)
   #:use-module (grip clutter apple)
@@ -83,17 +83,17 @@
 
 (define-method (initialize (self <clus-box>) initargs)
   #;(dimfi "initialize <clus-box>" initargs)
-  (receive (kw virtual-kw)
-      (split-keyword-args initargs
-			  (map slot-definition-init-keyword
-			    (class-direct-virtual-slots <clus-box>)))
+  (receive (virtual-kw rest)
+      (split-keyword-args (map slot-definition-init-keyword
+			    (class-direct-virtual-slots <clus-box>))
+                          initargs)
     (let ((box-layout (make <clutter-box-layout>)))
       (if (null? virtual-kw)
 	  (begin
-	    (next-method)
+	    (next-method self rest)
 	    (set-layout-manager self box-layout))
 	  (begin
-	    (next-method self kw)
+	    (next-method self rest)
 	    (set-layout-manager self box-layout)
 	    (let-keywords virtual-kw #t
 			  ((spacing #f)

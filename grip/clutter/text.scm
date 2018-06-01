@@ -42,7 +42,7 @@
   #:use-module (gnome clutter)
   #:use-module (grip module)
   #:use-module (grip goops)
-  #:use-module (grip keyword)
+  #:use-module (grip optargs)
   #:use-module (grip clutter color)
   #:use-module (grip clutter globals)
   #:use-module (grip clutter constraint)
@@ -131,15 +131,15 @@
 		    (set-color (get-first-child self) (get-color value)))))
 
 (define-method (initialize (self <clus-text>) initargs)
-  (receive (kw virtual-kw)
-      (split-keyword-args initargs
-			  (map slot-definition-init-keyword
-			    (class-direct-virtual-slots <clus-text>)))
+  (receive (virtual-kw rest)
+      (split-keyword-args (map slot-definition-init-keyword
+			    (class-direct-virtual-slots <clus-text>))
+                          initargs)
     (let ((clutter-text (make <clutter-text>)))
       (if (null? virtual-kw)
-	  (next-method)
+	  (next-method self rest)
 	  (begin
-	    (next-method self kw)
+	    (next-method self rest)
 	    (let-keywords virtual-kw #t
 			  ((text #f)
 			   (font #f)

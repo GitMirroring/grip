@@ -42,7 +42,7 @@
   #:use-module (grip utils)
   #:use-module (grip module)
   #:use-module (grip goops)
-  #:use-module (grip keyword)
+  #:use-module (grip optargs)
   #:use-module (grip clutter color)
   #:use-module (grip clutter globals)
   #:use-module (grip clutter apple)
