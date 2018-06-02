@@ -36,7 +36,6 @@
   #:use-module (ice-9 rdelim)
   #:use-module (ice-9 popen)
   #:use-module (grip module)
-  #:use-module (grip utils)
 
   #:export (set-locale
 	    sys/get-locales
@@ -133,7 +132,6 @@
 	 (idioms (get-idioms locales))
 	 (utf8-idioms (get-utf8-idioms utf8-locales))
 	 (utf8-idioms-radicals (get-utf8-idioms-radicals utf8-idioms)))
-    (storage-set 'lang lang)
     (set! sys/get-locales (lambda () locales))
     (set! sys/get-utf8-locales (lambda () utf8-locales))
     (set! sys/get-idioms (lambda () idioms))
@@ -146,7 +144,6 @@
 
 #!
 
-(storage-get 'lang)
 (sys/get-locales)
 (sys/get-utf8-locales)
 (sys/get-idioms)
