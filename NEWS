@@ -121,9 +121,10 @@ online):
 
 split-keyword-args
 
-  the two returned values have been inverted: the first returned value
-  is now the list of keyword arguments listed in KEYWORDS, followed by
-  the list of all other arguments.
+  both the two arguments and the two returned values have been inverted:
+  the first returned value is now the list of keyword arguments listed
+  in KEYWORDS (which is now the first argument of the procedure),
+  followed by the list of all other arguments.
 
 ***** (grip list)
 

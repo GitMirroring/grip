@@ -23,9 +23,11 @@
 
 ;;; Commentary:
 
-;; strip-keyword-args snarfed from (guix utils):
-;;   http://git.savannah.gnu.org/cgit/guix.git/tree/guix/utils.scm
-;;   where it is called strip-keyword-arguments
+;; split-keyword-args has been rewritten, greatly inspired by the code
+;; of the Guix procedure strip-keyword-arguments, which you may look at
+;; here:
+
+;; http://git.savannah.gnu.org/cgit/guix.git/tree/guix/utils.scm
 
 ;;; Code:
 
