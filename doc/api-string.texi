@@ -50,7 +50,7 @@ by entering the following:
 
 @anchor{string-replace-all}
 @deffn Procedure string-replace-all str s1 s2 @
-                 [#:start 0] [end (string-length str)]
+                 [#:start 0] [#:end (string-length str)]
 
 Returns a string.
 
@@ -61,7 +61,7 @@ by @var{s2}. It is an error to pass an empty @var{s1} value.
 
 @anchor{string-delete-all}
 @deffn Procedure string-delete-all str s1 @
-                 [#:start 0] [end (string-length str)]
+                 [#:start 0] [#:end (string-length str)]
 
 Returns a string.
 
@@ -140,8 +140,8 @@ operation to the indicated substring.
 
 @anchor{string-contains-ci-ixs}
 @deffn Procedure string-contains-ci-ixs s1 s2 [#:start1 0] @
-                 [end1 (string-length s1)] [#:start2 0] @
-                 [end2 (string-length s2)] 
+                 [#:end1 (string-length s1)] [#:start2 0] @
+                 [#:end2 (string-length s2)]
 
 Returns three values.
 
