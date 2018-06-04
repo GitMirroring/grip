@@ -1,0 +1,61 @@
+@c -*- mode: texinfo; coding: utf-8 -*-
+@c This is part of the Grip User Manual.
+@c Copyright (C) 2011 - 2018
+@c David Pirotte <david at altosw dot be>
+@c See the file grip.texi for copying conditions.
+
+
+@node Xft
+@section Xft
+
+Grip procedures to access Xresources @samp{XFt} related
+informations. The module is loaded by entering the following:
+
+@lisp
+(use-modules (grip xft))
+@end lisp
+
+This module import and re-export the public interface of the Grip module
+@code{(grip store)} (@xref{Stores}).
+
+@subheading Procedures
+
+@ifhtml
+@indentedblock
+@table @code
+@item @ref{xft-store}
+@c @item @ref{}
+@end table
+@end indentedblock
+@end ifhtml
+
+
+@subheading Procedures
+
+
+@anchor{xft-store}
+@deffn Procedure xft-store [#:default-dpi 96] [#:reload #f]
+
+Returns a store.
+
+The returned store is made of all Xresources entries having @samp{Xft}
+as their prefix, and two additional @samp{hand made} entries:
+
+@indentedblock
+@table @code
+@item 'scale-factor
+the ratio between Xft.dpi and default-dpi, rounded to two decimals.
+
+@item #f 'apply-scale-factor?
+set to #f if 'scale-factor is 1.0, #t otherwise.
+@end table
+@end indentedblock
+
+These last two @samp{hand made} xft store entries are (can be) used to
+appropriately adjust the width and the height of graphics widget, such
+as GtkText entries, which is, for example, what GNU Foliot does.
+
+@ref{xft-store} calls the @code{xrdb} system command. It will raise an
+error if it can't find it or the if the followinf call returns a
+non-zero code: @code{"xrdb -query | grep Xft"}.
+@end deffn
