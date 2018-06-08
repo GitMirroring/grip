@@ -46,16 +46,17 @@ as their prefix, and two additional @samp{hand made} entries:
 @item 'scale-factor
 the ratio between Xft.dpi and default-dpi, rounded to two decimals.
 
-@item #f 'apply-scale-factor?
+@item 'apply-scale-factor?
 set to #f if 'scale-factor is 1.0, #t otherwise.
 @end table
 @end indentedblock
 
 These last two @samp{hand made} xft store entries are (can be) used to
 appropriately adjust the width and the height of graphics widget, such
-as GtkText entries, which is, for example, what GNU Foliot does.
+as GtkText entries, which is, for example, what
+@uref{@value{UFOLIOT}, GNU Foliot} does.
 
 @ref{xft-store} calls the @code{xrdb} system command. It will raise an
-error if it can't find it or the if the followinf call returns a
+error if it can't find it or the if the following system call returns a
 non-zero code: @code{"xrdb -query | grep Xft"}.
 @end deffn
