@@ -23,3 +23,4 @@
 @include api-angle.texi
 @include api-float.texi
 @include api-xft.texi
+@include api-utils.texi

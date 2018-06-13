@@ -1,0 +1,40 @@
+@c -*- mode: texinfo; coding: utf-8 -*-
+@c This is part of the Grip User Manual.
+@c Copyright (C)  2011 - 2016
+@c David Pirotte <david at altosw dot be>
+@c See the file grip.texi for copying conditions.
+
+
+@node Utilities
+@section Utilities
+
+Grip utilities. The module is loaded by entering the following:
+
+@lisp
+(use-modules (grip utils))
+@end lisp
+
+@subheading Procedures
+
+@ifhtml
+@indentedblock
+@table @code
+@item @ref{displayln}
+@end table
+@end indentedblock
+@end ifhtml
+
+
+@subheading Procedures
+
+
+@anchor{displayln}
+@deffn Procedure displayln obj [port #f]
+
+Returns nothing.
+
+Calls @code{display} and @code{newline} upon @var{obj} and @var{port}
+if given (see @uref{@value{UGUILE-SCHEME-WRITE}, Writing Scheme Values}
+in Guile's manual for a complete description of @code{display} and the
+set of options that affect its behavior).
+@end deffn

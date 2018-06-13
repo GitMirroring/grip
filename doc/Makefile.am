@@ -45,6 +45,7 @@ grip_TEXINFOS =		\
   api-angle.texi	\
   api-float.texi	\
   api-xft.texi		\
+  api-utils.texi	\
   api.texi		\
   indices.texi		\
   fdl.texi		\

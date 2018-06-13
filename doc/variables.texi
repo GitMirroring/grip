@@ -13,6 +13,7 @@
 @set UGUILE-GOOPS-METHODS https://www.gnu.org/software/guile/manual/html_node/Methods-and-Generic-Functions.html#Methods-and-Generic-Functions
 @set UGUILE-RNRS-FLONUMS https://www.gnu.org/software/guile/manual/guile.html#rnrs-arithmetic-flonums
 @set UGUILE-ASSOC-LIST https://www.gnu.org/software/guile/manual/guile.html#Association-Lists
+@set UGUILE-SCHEME-WRITE https://www.gnu.org/software/guile/manual/html_node/Scheme-Write.html#Scheme-Write
 
 @set UGUILE-LIB http://www.nongnu.org/guile-lib
 
