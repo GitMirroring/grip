@@ -40,13 +40,13 @@
 	    identities))
 
 
-(define* (displayln msg #:optional (port #f))
+(define* (displayln obj #:optional (port #f))
   (if port
       (begin
-	(display msg port)
+	(display obj port)
 	(newline port))
       (begin
-	(display msg)
+	(display obj)
 	(newline))))
 
 (define (dimfi . items)
