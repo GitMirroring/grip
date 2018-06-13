@@ -41,6 +41,7 @@
   #:use-module (gnome gtk)
   #:use-module (grip module)
   #:use-module (grip utils)
+  #:use-module (grip gnome store)
   #:use-module (grip gnome gtk2)
 
   #:duplicates (merge-generics
@@ -59,10 +60,8 @@
 			      (gnome glade)
 			      (gnome gobject)
 			      (grip utils)
-			      (grip gnome gtk2))
-  (unless (storage-get 'mdgladefile)
-    (let ((gripgnomedir (dirname (search-path %load-path "grip/gnome/mdialog-1b.scm"))))
-      (storage-set 'mdgladefile (string-append gripgnomedir "/glade/mdialog.glade")))))
+                              (grip gnome store)
+			      (grip gnome gtk2)))
 
 
 ;;;
@@ -85,7 +84,7 @@
   (ok-callback #:accessor ok-callback #:init-keyword #:ok-callback #:init-value #'identity))
 
 (define (md1b/make-dialog)
-  (let* ((xml (glade-xml-new (storage-get 'mdgladefile) #f "md1b"))
+  (let* ((xml (glade-xml-new (get %gnome-store 'mdgladefile) #f "md1b"))
 	 (md1b-dialog (get-widget xml "md1b"))
 	 (img (get-widget xml "md1b/image"))
 	 (lb (get-widget xml "md1b/label"))

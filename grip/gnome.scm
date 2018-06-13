@@ -29,6 +29,7 @@
 (define-module (grip gnome)
   #:use-module (oop goops)
   #:use-module (grip module)
+  #:use-module (grip gnome store)
   #:use-module (grip gnome color)
   #:use-module (grip gnome key-press)
   #:use-module (grip gnome gtk2)
@@ -44,6 +45,7 @@
 
 (eval-when (expand load eval)
   (re-export-public-interface (oop goops)
+                              (grip gnome store)
 			      (grip gnome color)
 			      (grip gnome key-press)
 			      (grip gnome gtk2)

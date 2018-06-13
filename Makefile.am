@@ -68,6 +68,7 @@ NOCOMP_SOURCES = \
 
 if INSTALL_GRIP_GNOME
 SOURCES += \
+	grip/gnome/store.scm		\
 	grip/gnome/color.scm		\
 	grip/gnome/filechooser.scm	\
 	grip/gnome/key-press.scm	\
