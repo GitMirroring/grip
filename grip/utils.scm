@@ -33,29 +33,11 @@
 
 
 (define-module (grip utils)
-  #:export (storage-get
-	    storage-set
-	    displayln
+  #:export (displayln
 	    dimfi
 	    abort
 	    and-l
 	    identities))
-
-
-(define storage-get #f)
-(define storage-set #f)
-
-(let ((storage (list)))
-  (set! storage-get
-	(lambda (key)
-	  (case key
-	    ((all) storage)
-	    (else
-	     (assq-ref storage key)))))
-  (set! storage-set
-	(lambda (key value)
-	  (set! storage
-		(assq-set! storage key value)))))
 
 
 (define* (displayln msg #:optional (port #f))
