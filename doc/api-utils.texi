@@ -20,6 +20,8 @@ Grip utilities. The module is loaded by entering the following:
 @indentedblock
 @table @code
 @item @ref{displayln}
+@item @ref{dimfi}
+@item @ref{and-l}
 @end table
 @end indentedblock
 @end ifhtml
@@ -37,4 +39,26 @@ Calls @code{display} and @code{newline} upon @var{obj} and @var{port}
 if given (see @uref{@value{UGUILE-SCHEME-WRITE}, Writing Scheme Values}
 in Guile's manual for a complete description of @code{display} and the
 set of options that affect its behavior).
+@end deffn
+
+
+@anchor{dimfi}
+@deffn Procedure dimfi obj1 obj2 obj3 @dots{}
+
+Returns its last argument.
+
+@code{dimfi} works like Guile's @code{pk} procedure, except that (a) it
+does not use @samp{extra} newlines between objects and (b) it only
+displays two semi-columns at the beginning of each line.
+
+If the first argument is a port, then it is used as the output port,
+otherwise the output is sent to the current output port.
+@end deffn
+
+@anchor{and-l}
+@deffn Procedure and-l lst
+
+Returns #t if every @var{lst} element is #t, otherwise it returns #f.
+
+It is an error to call @code{and-l} upon an empty list.
 @end deffn

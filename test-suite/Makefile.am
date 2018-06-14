@@ -29,7 +29,8 @@ TESTS = \
 	tests/store.scm		\
 	tests/angle.scm		\
 	tests/float.scm		\
-	tests/xft.scm
+	tests/xft.scm		\
+	tests/utils.scm
 
 TEST_EXTENSIONS = .scm
 

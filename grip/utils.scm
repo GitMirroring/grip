@@ -23,22 +23,22 @@
 
 ;;; Commentary:
 
-;; This code needs review and/or be rewritten: it is imported almost 'as
-;; is' from 'common', grip's ancestor, started while using guile-1.6, a
-;; past where I could not trust the module system, goops, and myself [:)
-;; as a schemer].  But I want grip-0.1.0 and kise-0.9.5 ready asap to
-;; talk to svannah, gitorious has been murdered.
-
 ;;; Code:
 
 
 (define-module (grip utils)
+  #:use-module (ice-9 match)
+
   #:export (displayln
 	    dimfi
-	    abort
 	    and-l
+            abort
 	    identities))
 
+
+;;;
+;;; Documented (part of the API)
+;;;
 
 (define* (displayln obj #:optional (port #f))
   (if port
@@ -49,22 +49,38 @@
 	(display obj)
 	(newline))))
 
-(define (dimfi . items)
-  ;; if the first item is a port, we use it.
-  (if (port? (car items))
-      (let ((p (car items)))
+(define (dimfi . args)
+  ;; if the first obj is a port, we use it.
+  (if (port? (car args))
+      (let ((p (car args)))
 	(display ";; " p)
-	(for-each (lambda (item)
-		    (display item p) (display " " p))
-	    (cdr items))
+	(for-each (lambda (obj)
+		    (display obj p) (display " " p))
+	    (cdr args))
 	(display "\n" p))
       (begin
 	(display ";; ")
-	(for-each (lambda (item)
-		    (display item) (display " " ))
-	    items)
+	(for-each (lambda (obj)
+		    (display obj) (display " " ))
+	    args)
 	(display "\n")))
-  (car (last-pair items)))
+  (car (last-pair args)))
+
+(define (and-l lst)
+  (if (null? lst)
+      (error "and-l: lst can't be empty" lst)
+      (let loop ((lst lst))
+        (match lst
+          (() #t)
+          ((a . rest)
+           (if a
+               (loop rest)
+               #f))))))
+
+
+;;;
+;;; Undocumented (not (yet) part of the API)
+;;;
 
 (define* (abort what msg port #:key (msg-2 #f) (code -1))
   (display (string-append "ERROR: " what ": " msg) port)
@@ -74,19 +90,5 @@
     (newline port))
   (exit code))
 
-(define (and-l ll)
-  (if (null? ll)
-      #t
-      (if (car ll)
-	  (and-l (cdr ll))
-	  #f)))
-
 (define (identities . args)
   args)
-
-
-#!
-
-;; missing good example/mini tests
-
-!#
