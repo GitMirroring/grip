@@ -84,7 +84,7 @@
   (ok-callback #:accessor ok-callback #:init-keyword #:ok-callback #:init-value #'identity))
 
 (define (md1b/make-dialog)
-  (let* ((xml (glade-xml-new (get %gnome-store 'mdgladefile) #f "md1b"))
+  (let* ((xml (glade-xml-new (ref %gnome-store 'mdgladefile) #f "md1b"))
 	 (md1b-dialog (get-widget xml "md1b"))
 	 (img (get-widget xml "md1b/image"))
 	 (lb (get-widget xml "md1b/label"))

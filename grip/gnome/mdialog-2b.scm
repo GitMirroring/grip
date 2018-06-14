@@ -86,7 +86,7 @@
   (cancel-callback #:accessor cancel-callback #:init-keyword #:cancel-callback #:init-value #'identity))
 
 (define (md2b/make-dialog)
-  (let* ((xml (glade-xml-new (get %gnome-store 'mdgladefile) #f "md2b"))
+  (let* ((xml (glade-xml-new (ref %gnome-store 'mdgladefile) #f "md2b"))
 	 (md2b-dialog (get-widget xml "md2b"))
 	 (img (get-widget xml "md2b/image"))
 	 (lb (get-widget xml "md2b/label"))
