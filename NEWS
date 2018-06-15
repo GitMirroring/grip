@@ -220,6 +220,7 @@ The following modules are now fully documented:
   (grip angle)
   (grip float)
   (grip xft)
+  (grip utils)
 
 The reference manual is now available online.
 
