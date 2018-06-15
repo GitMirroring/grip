@@ -14,7 +14,7 @@ Grip utilities. The module is loaded by entering the following:
 (use-modules (grip utils))
 @end lisp
 
-@subheading Procedures
+@subheading Procedures and Syntax
 
 @ifhtml
 @indentedblock
@@ -22,12 +22,13 @@ Grip utilities. The module is loaded by entering the following:
 @item @ref{displayln}
 @item @ref{dimfi}
 @item @ref{and-l}
+@item @ref{swap!}
 @end table
 @end indentedblock
 @end ifhtml
 
 
-@subheading Procedures
+@subheading Procedures and Syntax
 
 
 @anchor{displayln}
@@ -55,10 +56,20 @@ If the first argument is a port, then it is used as the output port,
 otherwise the output is sent to the current output port.
 @end deffn
 
+
 @anchor{and-l}
 @deffn Procedure and-l lst
 
 Returns #t if every @var{lst} element is #t, otherwise it returns #f.
 
 It is an error to call @code{and-l} upon an empty list.
+@end deffn
+
+
+@anchor{swap!}
+@deffn Syntax swap! var1 var2
+
+Returns nothing.
+
+Swaps the content of @var{var1} and @var{var2}.
 @end deffn

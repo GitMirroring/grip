@@ -44,5 +44,11 @@
   (assert-false (and-l '(a #f c d)))
   (assert-false (and-l '(a #f c #f))))
 
+(define-method (test-swap! (self <grip-tests-utils>))
+  (let ((a 1)
+        (b 2))
+    (swap! a b)
+    (assert-true (and (= a 2) (= b 1)))))
+
 
 (exit-with-summary (run-all-defined-test-cases))

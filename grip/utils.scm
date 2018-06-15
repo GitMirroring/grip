@@ -32,6 +32,8 @@
   #:export (displayln
 	    dimfi
 	    and-l
+            swap!
+            ;; undocumented
             abort
 	    identities))
 
@@ -76,6 +78,13 @@
            (if a
                (loop rest)
                #f))))))
+
+(define-syntax swap!
+  (syntax-rules ()
+    ((swap! ?var1 ?var2)
+     (let ((tmp ?var1))
+       (set! ?var1 ?var2)
+       (set! ?var2 tmp)))))
 
 
 ;;;

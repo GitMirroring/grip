@@ -42,7 +42,6 @@ SOURCES = \
 	grip/passwd.scm			\
 	grip/config.scm			\
 	grip/path.scm			\
-	grip/swap.scm			\
 	grip/regex.scm			\
 	grip/i18n.scm			\
 	grip/locale.scm			\
