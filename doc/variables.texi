@@ -14,6 +14,8 @@
 @set UGUILE-RNRS-FLONUMS https://www.gnu.org/software/guile/manual/guile.html#rnrs-arithmetic-flonums
 @set UGUILE-ASSOC-LIST https://www.gnu.org/software/guile/manual/guile.html#Association-Lists
 @set UGUILE-SCHEME-WRITE https://www.gnu.org/software/guile/manual/html_node/Scheme-Write.html#Scheme-Write
+@set UGUILE-REPL-SERVERS https://www.gnu.org/software/guile/manual/html_node/Scheme-Write.html#REPL-Servers
+
 
 @set UGUILE-LIB http://www.nongnu.org/guile-lib
 

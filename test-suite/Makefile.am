@@ -29,6 +29,7 @@ TESTS = \
 	tests/store.scm		\
 	tests/angle.scm		\
 	tests/float.scm		\
+	tests/server.scm	\
 	tests/xft.scm		\
 	tests/utils.scm
 

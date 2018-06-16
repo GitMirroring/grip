@@ -44,6 +44,7 @@ grip_TEXINFOS =		\
   api-store.texi	\
   api-angle.texi	\
   api-float.texi	\
+  api-server.texi	\
   api-xft.texi		\
   api-utils.texi	\
   api.texi		\

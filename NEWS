@@ -219,6 +219,7 @@ The following modules are now fully documented:
   (grip iter)
   (grip angle)
   (grip float)
+  (grip server)
   (grip xft)
   (grip utils)
 

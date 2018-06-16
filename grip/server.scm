@@ -27,35 +27,57 @@
 
 
 (define-module (grip server)
+  #:use-module (ice-9 receive)
   #:use-module (system repl server)
-  ;; #:use-module (grip utils)
 
   #:export (run-server-any-port
-	    spawn-server-any-port))
+            spawn-server-any-port))
 
 
-(define (start-server-any-port port server proc)
-  #;(dimfi port server proc)
-  (if server
-      (values port server)
-      (let ((new-port (+ port 1)))
-	(start-server-any-port new-port
-			       (catch #t
-				 (lambda ()
-				   (proc (make-tcp-server-socket #:port new-port)))
-				 (lambda (key . parameters)
-				   #f))
-			       proc))))
+(define (try-server-on-port proc port)
+  (catch #t
+    (lambda ()
+      (proc (make-tcp-server-socket #:port port)))
+    (lambda (key . parameters)
+      #f)))
 
-(define* (run-server-any-port #:key (start 1968))
-  (start-server-any-port (1- start) #f run-server))
+(define* (start-server-any-port proc #:key (port 1968))
+  (let loop ((port port)
+             (server (try-server-on-port proc port)))
+    (if server
+        (values port server)
+        (let ((next (+ port 1)))
+          (loop next
+                (try-server-on-port proc next))))))
 
-(define* (spawn-server-any-port #:key (start 1968))
-  (start-server-any-port (1- start) #f spawn-server))
+(define* (run-server-any-port #:key (port 1968))
+  (receive (port thread)
+      (start-server-any-port run-server #:port port)
+    (values port thread)))
+
+(define* (spawn-server-any-port #:key (port 1968))
+  (receive (port thread)
+      (start-server-any-port spawn-server #:port port)
+    (values port thread)))
 
 
 #!
 
-;; missing good example/mini tests
+;; couldn't make this work
+(define (try-server-on-port proc host addr port)
+  (catch #t
+    (lambda ()
+      (proc (make-tcp-server-socket #:host host #:addr addr #:port port)))
+    (lambda (key . parameters)
+      #f)))
 
+(define* (start-server-any-port proc #:key
+                                (host #f) (addr #f) (port 1968))
+  (let loop ((port port)
+             (server (try-server-on-port proc host addr port)))
+    (if server
+        (values port server)
+        (let ((next (+ port 1)))
+          (loop next
+                (try-server-on-port proc host addr next))))))
 !#

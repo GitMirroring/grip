@@ -1,0 +1,46 @@
+@c -*- mode: texinfo; coding: utf-8 -*-
+@c This is part of the Grip User Manual.
+@c Copyright (C)  2011 - 2016
+@c David Pirotte <david at altosw dot be>
+@c See the file grip.texi for copying conditions.
+
+
+@node REPL Servers
+@section REPL Servers
+
+Grip procedures that extend Guile's REPL Servers. The module is loaded
+by entering the following:
+
+@lisp
+(use-modules (grip server))
+@end lisp
+
+@subheading Procedures
+
+@ifhtml
+@indentedblock
+@table @code
+@item @ref{run-server-any-port}
+@item @ref{spawn-server-any-port}
+@end table
+@end indentedblock
+@end ifhtml
+
+
+@subheading Procedures
+
+
+@anchor{run-server-any-port}
+@anchor{spawn-server-any-port}
+@deffn Procedure run-server-any-port [#:port 1968]
+@deffnx Procedure spawn-server-any-port [#:port 1968]
+
+Returns two values, a @code{port} and a @code{thread}.
+
+Starting with @var{#:port}, incremented by one at each attempt, these
+procedures search for the first available port value that can be used to
+create a @code{server-socket}, upon which they call @code{run-server} or
+@code{spawn-server} respectively (see @uref{@value{UGUILE-REPL-SERVERS},
+REPL Servers}), which create and run a REPL, making it available over
+the given @code{server-socket}.
+@end deffn
