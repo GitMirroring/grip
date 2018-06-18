@@ -43,6 +43,7 @@ grip/clutter/examples/drop
 *.toc
 *.tp
 *.tp2
+*.tps
 *.vr
 *.vrs
 *.html

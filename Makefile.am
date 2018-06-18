@@ -218,7 +218,8 @@ distclean-local:
 	rm -f doc/*.pdf
 	rm -f doc/*~
 	rm -f doc/*.aux doc/*.cp doc/*.cps doc/*.fn doc/*.fns doc/*.ky
-	rm -f doc/*.log doc/*.pg doc/*.toc doc/*.tp doc/*.vr doc/*.vrs
+	rm -f doc/*.log doc/*.pg doc/*.toc doc/*.tp doc/*.tp2 doc/*.tps
+	rm -f doc/*.vr doc/*.vrs
 	rm -f doc/Makefile.in
 	rm -f doc/version.texi
 	rm -f doc/stamp-vti
