@@ -34,15 +34,13 @@ Grip core and statisfy the component specific requirement(s).
 
 ** Quickstart
 
-The latest release is grip-0.1.2.tar.gz [other releases are available
-here: http://download.savannah.gnu.org/releases/grip/
-
-Assuming you have satisfied the dependencies, open a terminal and
+The latest release is grip-0.2.0.tar.gz [other releases are available
+[[http://download.savannah.gnu.org/releases/grip/][here]]. Assuming you have satisfied the dependencies, open a terminal and
 proceed with the following steps:
 
 	cd <download-path>
-	tar zxf grip-0.1.2.tar.gz
-	cd grip-0.1.2
+	tar zxf grip-0.2.0.tar.gz
+	cd grip-0.2.0
 	./configure [--prefix=/your/prefix] [--with-guile-site=yes]
 	make
 	make install
