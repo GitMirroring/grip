@@ -33,6 +33,12 @@
 @quotation
 @strong{Notes:}
 
+@uref{@value{UGRIP}, Grip} will try to install all its components, but
+will only do so if it can effectively install Grip (core) and can
+statisfy the component specific requirement(s): if you are only
+interested by Grip (core), then you only need @uref{@value{UGUILE},
+Guile}, and you may safely ignore all other dependencies.
+
 @emph{Grip (core)}, @emph{Grip-SQLite} and @emph{Grip-Gnome} are being
 rewritten and documented, you will spot that by yourself in the code if
 you visit it, and read the documentation.
