@@ -30,7 +30,7 @@ AC_PREREQ(2.69)
 
 AC_INIT(
   [grip],
-  [0.1.2],
+  [0.2.0],
   [david at altosw dot be])
 
 AC_CONFIG_AUX_DIR([build-aux])
