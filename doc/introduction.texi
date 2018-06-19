@@ -139,6 +139,10 @@ Grip will look for the following dependencies and will try to install
 all its components, but will only do so if it can effectively install
 Grip core and statisfy the component specific requirement(s).
 
+If you are only interested by Grip (core), then you only need
+@uref{@value{UGUILE}, Guile}, and you may safely ignore all
+other dependencies.
+
 @strong{Grip}
 
 @itemize @bullet
