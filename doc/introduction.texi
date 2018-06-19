@@ -148,6 +148,11 @@ Autoconf >= 2.69
 Automake >= 1.14
 @item
 @uref{@value{UGUILE}, Guile-2.0} >= 2.0.14 or Guile-2.2
+@item
+@uref{@value{UGUILE-LIB}, Guile-Lib} >= 0.2.5@*
+
+This is a @samp{soft} dependency: Guile-Lib is required to run the
+test-suite, which is recommended but not mandatory.
 @end itemize
 
 @strong{Grip-SQLite}

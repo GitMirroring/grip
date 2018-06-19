@@ -105,6 +105,17 @@ AM_CONDITIONAL(
 
 
 ###
+### Guile-Lib
+###
+
+PKG_CHECK_MODULES(
+  [GUILE_LIB],
+  [guile-lib-1.0 >= 0.2.5],
+  [HAVE_GUILE_LIB=yes],
+  [HAVE_GUILE_LIB=no])
+
+
+###
 ### Guile-Gnome
 ###
 
@@ -151,6 +162,10 @@ AM_CONDITIONAL([INSTALL_GRIP_GNOME],
 record_check guile-gnome $install_grip_gnome
 
 
+###
+### Guile-Clutter
+###
+
 PKG_CHECK_MODULES(
   [GUILE_CLUTTER],
   [guile-clutter-1.0 >= 1.12.2.1],
@@ -165,6 +180,10 @@ AM_CONDITIONAL([INSTALL_GRIP_CLUTTER],
                [test $install_grip_clutter = yes])
 record_check guile-clutter $install_grip_clutter
 
+
+###
+### SQLite3
+###
 
 PKG_CHECK_MODULES(
   [SQLite3],
