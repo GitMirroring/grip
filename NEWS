@@ -32,6 +32,31 @@ warranty.
 
 * Latest News
 
+** XXXX 2018
+
+Grip version 0.2.1 is released
+
+*** Changes since 0.2.0
+
+Here is a summary of the changes since version 0.2.0. See Grip's
+[[http://git.savannah.gnu.org/cgit/grip.git/][git summary]] and [[http://git.savannah.gnu.org/cgit/grip.git/log][git log]] for a complete description.
+
+**** Depenencies
+
+Guile-Lib >= 0.2.5
+
+  This is a ‘soft’ dependency: Guile-Lib is required to run the
+  test-suite, which is recommended but not mandatory.
+
+**** New interfaces
+
+**** Documentation
+
+**** Bugs fixed
+
+
+* Older News
+
 ** June 2018
 
 Grip version 0.2.0 is released
@@ -230,9 +255,6 @@ The reference manual is now available online.
 There was a bug in str/replace-all, that would produce wrong results if
 the str argument would contain valid regexp characters.  This has been
 fixed in string-replace-all.
-
-
-* Older News
 
 ** March 2018
 
