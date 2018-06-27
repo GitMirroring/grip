@@ -214,54 +214,32 @@ Happy Grip!
 
 @enumerate
 @item
-The default and @code{--prefix} installation locations for source
+The @code{default} and @code{--prefix} installation locations for source
 modules and compiled files (in the absence of
-@code{--with-guile-site=yes}, otherwise see below) are:
-
-@indentedblock
-      $(datadir)/grip @*
-      $(libdir)/grip/guile/$(GUILE_EFFECTIVE_VERSION)/site-ccache
-@end indentedblock
-
-In the above, $(datadir) is substituted to the default
-@file{/usr/local/share} or @file{/your/prefix/share} and $(libdir) is
-substituted to @file{/usr/local/lib} or @file{/your/prefix/lib},
-when/if @code{--prefix} was passed.
-
-$(GUILE_EFFECTIVE_VERSION) is substituted to the stable version number
-with which Grip is being compile, for example, 2.2
-
-Unless you passed @code{--with-guile-site=yes}, you must augment Guile's
-%load-path and %load-compiled-path, respectively, with the two
-(substituted) paths described above, so that Guile finds Grip's
-installed source modules and compiled files.
-
-To do this, you either (a) create/update your personnal ~/.guile file,
-(b) update Guile's global site init.scm file or (c) define/update both
-GUILE_LOAD_PATH and GUILE_LOAD_COMPILED_PATH (Make sure you read Guile's
-manual @samp{Environment Variables} and @samp{Load Paths} subsections if
-you are not familiar).
-
-Here is an example for (c), assuming these variables were not already
-defined and no @code{--prefix} has been given, using the Bash shell:
+@code{--with-guile-site=yes}) are:
 
 @example
-export GUILE_LOAD_PATH="/usr/local/share/grip"
-export GUILE_LOAD_COMPILED_PATH="/usr/local/lib/grip/guile/2.2/site-ccache"
+$(datadir)/grip
+$(libdir)/grip/guile/$(GUILE_EFFECTIVE_VERSION)/site-ccache
 @end example
-@c @ifhtml
-@c @*@*
-@c @end ifhtml
+
+If you pass @code{--with-guile-site=yes}, these becomes:
+
+@example
+the Guile site directory
+the Guile site-ccache directory
+@end example
 
 @item
-If you pass @code{--with-guile-site=yes}, Grip's source modules and
-compiled files will be installed using Guile's global site and
-site-ccache directories, respectively. You may check these two locations
-using:
+The configure step reports these locations as the content of the
+@code{sitedir} and @code{siteccachedir} variables, respectivelly the
+source modules and compiled files install locations.
+
+After installation, you may consult these variables using pkg-config:
 
 @example
-guile -c "(display (%global-site-dir)) (newline)"
-guile -c "(display (%site-ccache-dir)) (newline)"
+pkg-config grip-1.0 --variable=sitedir
+pkg-config grip-1.0 --variable=siteccachedir
 @end example
 
 @item

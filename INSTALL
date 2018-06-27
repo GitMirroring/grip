@@ -61,45 +61,28 @@ Happy Grip!
 
 *** Notes
 
-[1] The default and --prefix installation locations for source modules
-    and compiled files (in the absence of --with-guile-site=yes,
-    otherwise see below) are:
+[1] The default and --prefix install locations for source modules and
+    compiled files (in the absence of --with-guile-site=yes) are:
 
-      $(datadir)/grip
-      $(libdir)/grip/guile/$(GUILE_EFFECTIVE_VERSION)/site-ccache
+	    $(datadir)/grip
+	    $(libdir)/grip/guile/$(GUILE_EFFECTIVE_VERSION)/site-ccache
 
-    In the above, $(datadir) is substituted to the default
-    /usr/local/share or /your/prefix/share and $(libdir) is substituted
-    to /usr/local/lib or /your/prefix/lib, when/if --prefix was passed.
 
-    $(GUILE_EFFECTIVE_VERSION) is substituted to the stable version
-    number with which Grip is being compile, for example, 2.2
+    If you pass --with-guile-site=yes, these becomes:
 
-    Unless you passed --with-guile-site=yes, you must augment Guile's
-    %load-path and %load-compiled-path, respectively, with the two
-    (substituted) paths described above, so that Guile finds Grip's
-    installed source modules and compiled files.
+	    the Guile site directory
+	    the Guile site-ccache directory
 
-    To do this, you either (a) create/update your personnal ~/.guile
-    file, (b) update Guile's global site init.scm file or (c)
-    define/update both GUILE_LOAD_PATH and GUILE_LOAD_COMPILED_PATH
-    (Make sure you read Guile's manual 'Environment Variables' and 'Load
-    Paths' subsections if you are not familiar).
 
-    Here is an example for (c), assuming these variables were not
-    already defined and no --prefix has been given, using the Bash
-    shell:
+[2] The configure step reports these locations as the content of the
+    sitedir and siteccachedir variables, respectivelly the source
+    modules and compiled files install locations.
 
-      export GUILE_LOAD_PATH="/usr/local/share/grip"
-      export GUILE_LOAD_COMPILED_PATH="/usr/local/lib/grip/guile/2.2/site-ccache"
+    After installation, you may consult these variables using
+    pkg-config:
 
-[2] If you pass --with-guile-site=yes, Grip's source modules and
-    compiled files will be installed using Guile's global site and
-    site-ccache directories, respectively. You may check these two
-    locations using:
-
-	    guile -c "(display (%global-site-dir)) (newline)"
-	    guile -c "(display (%site-ccache-dir)) (newline)"
+	    pkg-config grip-1.0 --variable=sitedir
+	    pkg-config grip-1.0 --variable=siteccachedir
 
 [3] To install Grip, you must have write permissions to the default or
     $prefix dir and its subdirs, as well as to both Guile's global site
