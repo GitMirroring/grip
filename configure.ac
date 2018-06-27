@@ -99,9 +99,15 @@ AC_ARG_WITH(
    esac],
   [guile_site=""])
 
-AM_CONDITIONAL(
-  [USE_GUILE_SITE],
-  [test $guile_site = yes])
+if test "x$guile_site" = "xyes"; then
+   SITEDIR="$GUILE_GLOBAL_SITE";
+   SITECCACHEDIR="$GUILE_SITE_CCACHE";
+else
+   SITEDIR="$datadir/guile-lib";
+   SITECCACHEDIR="$libdir/guile-lib/guile/$GUILE_EFFECTIVE_VERSION/site-ccache";
+fi
+AC_SUBST([SITEDIR])
+AC_SUBST([SITECCACHEDIR])
 
 
 ###
@@ -242,3 +248,24 @@ AC_CONFIG_FILES([
         test-suite/Makefile
         doc/Makefile])
 AC_OUTPUT
+
+AC_MSG_NOTICE(
+  []
+  []
+  [prefix=${prefix}]
+  [exec_prefix=${exec_prefix}]
+  [datarootdir=${datarootdir}]
+  [sitedir (source code): ${SITEDIR}]
+  [siteccachedir (compiled modules): ${SITECCACHEDIR}]
+  [])
+
+if test "x$guile_site" = "x"; then
+  AC_MSG_WARN(
+    []
+    [The above last two variables differs from the one used by Guile itself:]
+    [you have to augment Guile's %load-path and %load-compiled-path variables]
+    [before to use Grip's modules (see 'Environment Variables' and 'Load Paths']
+    [in Guile Reference Manual).]
+    []
+    [Otherwise, consider using --with-guile-site=yes])
+fi
