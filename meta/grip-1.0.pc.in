@@ -1,9 +1,13 @@
 # Package Information for pkg-config
 
 prefix=@prefix@
+exec_prefix=@exec_prefix@
+datarootdir=@datarootdir@
 
-module_directory=@GUILE_GLOBAL_SITE@/grip
+sitedir=@SITEDIR@
+siteccachedir=@SITECCACHEDIR@
 
 Name: Grip
 Description: A Grip of Really Important Procedures
+
 Version: @VERSION@

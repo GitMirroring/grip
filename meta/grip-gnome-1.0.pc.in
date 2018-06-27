@@ -1,8 +1,13 @@
 # Package Information for pkg-config
 
-prefix=@GUILE_PREFIX@
-module_directory=@GUILE_GLOBAL_SITE@/grip/gnome
+prefix=@prefix@
+exec_prefix=@exec_prefix@
+datarootdir=@datarootdir@
 
-Name: Grip-Gnome
-Description: A Gnome Grip of Really Important Procedures
+sitedir=@SITEDIR@
+siteccachedir=@SITECCACHEDIR@
+
+Name: Grip
+Description: A Grip of Really Important Procedures
+
 Version: @VERSION@
