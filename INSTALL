@@ -84,8 +84,8 @@ Happy Grip!
 	    pkg-config grip-1.0 --variable=siteccachedir
 
 [3] To install Grip, you must have write permissions to the default or
-    $prefix dir and its subdirs, as well as to both Guile's global site
-    and site-ccache directories if --with-guile-site=yes was passed.
+    $prefix dir and its subdirs, as well as to both Guile's site and
+    site-ccache directories if --with-guile-site=yes was passed.
 
 [4] Like for any other GNU Tool Chain compatible software, you may
     install the documentation locally using make install-info, make

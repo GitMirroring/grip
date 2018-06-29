@@ -244,7 +244,7 @@ pkg-config grip-1.0 --variable=siteccachedir
 
 @item
 To install Grip, you must have write permissions to the default or
-$prefix dir and its subdirs, as well as to both Guile's global site and
+$prefix dir and its subdirs, as well as to both Guile's site and
 site-ccache directories if @code{--with-guile-site=yes} was passed.
 @ifhtml
 @*@*
