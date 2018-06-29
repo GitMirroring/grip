@@ -219,8 +219,8 @@ modules and compiled files (in the absence of
 @code{--with-guile-site=yes}) are:
 
 @example
-$(datadir)/grip
-$(libdir)/grip/guile/$(GUILE_EFFECTIVE_VERSION)/site-ccache
+$(prefix)/share/grip
+$(prefix)/lib/grip/guile/$(GUILE_EFFECTIVE_VERSION)/site-ccache
 @end example
 
 If you pass @code{--with-guile-site=yes}, these becomes:
