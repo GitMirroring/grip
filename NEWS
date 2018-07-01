@@ -48,11 +48,14 @@ Guile-Lib >= 0.2.5
   This is a ‘soft’ dependency: Guile-Lib is required to run the
   test-suite, which is recommended but not mandatory.
 
-**** New interfaces
+**** Configure msgs improved
 
-**** Documentation
+The configure step NOTICE and WARN msgs (the latter being displayed when
+--with-guile-site="no") have been slightly improved.
 
-**** Bugs fixed
+**** Grip's pkg-config files
+
+Grip's pkg-config files receive a new variable: guile_site.
 
 
 * Older News

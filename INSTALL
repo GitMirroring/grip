@@ -64,8 +64,8 @@ Happy Grip!
 [1] The default and --prefix install locations for source modules and
     compiled files (in the absence of --with-guile-site=yes) are:
 
-	    $(prefix/share/grip
-	    $(prefix)/lib/grip/guile/$(GUILE_EFFECTIVE_VERSION)/site-ccache
+	    $(datadir)/grip
+	    $(libdir)/grip/guile/$(GUILE_EFFECTIVE_VERSION)/site-ccache
 
     If you pass --with-guile-site=yes, these becomes:
 
