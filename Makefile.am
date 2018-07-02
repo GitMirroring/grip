@@ -23,8 +23,6 @@
 
 include $(top_srcdir)/am/guile.mk
 
-moddir=$(sitedir)
-godir=$(siteccachedir)
 
 pkgconfigdir=$(libdir)/pkgconfig
 pkgconfig_DATA=meta/grip-1.0.pc
