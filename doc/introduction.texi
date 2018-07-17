@@ -254,6 +254,17 @@ site-ccache directories if @code{--with-guile-site=yes} was passed.
 Like for any other GNU Tool Chain compatible software, you may install
 the documentation locally using @code{make install-html} [or @code{make
 install-pdf} ...].
+@ifhtml
+@*@*
+@end ifhtml
+
+@item
+Last but not least, Grip comes with a test-suite, which we recommend you
+to run (especially before @ref{Reporting Bugs})):
+
+@example
+make check
+@end example
 
 @end enumerate
 
