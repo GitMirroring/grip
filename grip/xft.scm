@@ -74,7 +74,9 @@
     (init! store vals #:no-checks #t)
     (set-! store 'scale-factor
            (if (ref store 'Xft.dpi)
-               (float-round (/ (ref store 'Xft.dpi) default-dpi) 2)
+               (float-round (exact->inexact (/ (ref store 'Xft.dpi)
+                                               default-dpi))
+                            2)
                1.0))
     (set-! store 'apply-scale-factor?
            (not (float=? (ref store 'scale-factor) 1.0)))
