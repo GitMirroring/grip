@@ -1,6 +1,6 @@
 ## Autoconf macros for working with Guile-Gnome.
 ##
-##   Copyright (C) 2015 - 2018 Free Software Foundation, Inc.
+##   Copyright (C) 2015 - 2019 Free Software Foundation, Inc.
 ##
 ## This library is free software; you can redistribute it and/or
 ## modify it under the terms of the GNU Lesser General Public License
@@ -26,6 +26,7 @@
 
 ## GUILE_GNOME_PROGS
 ## GUILE_GNOME_SITE_DIR
+## GUILE_GNOME_LIBS_PATH
 ## GUILE_GNOME_CHECK
 ## GUILE_GNOME_MODULE_CHECK
 ## GUILE_GNOME_MODULE_AVAILABLE
