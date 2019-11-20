@@ -28,8 +28,8 @@
 
 (define-module (grip angle)
   #:export (%pi
-	    %2pi
-	    %pi/2
+            %2pi
+            %pi/2
             radian->degree
             degree->radian))
 
