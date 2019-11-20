@@ -71,14 +71,18 @@
   (concatenate (apply map list lls)))
 
 (define (flatten lst)
-  (reverse! (let loop ((lst lst)
-                       (result '()))
-              (match lst
-                (() result)
-                ((x . rests)
-                 (if (pair? x)
-                     (loop rests (append (loop x '()) result))
-                     (loop rests (cons x result))))))))
+ (let loop ((item lst)
+            (result '()))
+   (match item
+     (()
+      result)
+     ((elt . rests)
+      (loop elt
+            (loop rests
+                  result)))
+     (else
+      (cons item
+            result)))))
 
 
 ;;;
