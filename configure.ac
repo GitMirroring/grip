@@ -6,7 +6,7 @@ dnl
 
 define(GRIP_CONFIGURE_COPYRIGHT,[[
 
-Copyright (C) 2015 - 2018
+Copyright (C) 2015 - 2021
 David Pirotte <david at altosw dot be>
 
 This file is part of Grip.
@@ -76,12 +76,11 @@ record_check()
     esac
 }
 
+MAKEINFO_PROG([6.6])
 
-AC_CHECK_PROG(have_makeinfo, makeinfo, yes, no)
-AM_CONDITIONAL(HAVE_MAKEINFO, test "$have_makeinfo" = yes)
-
-GUILE_PKG([2.2 2.0])
+GUILE_PKG([3.0 2.2 2.0])
 GUILE_PROGS([2.0.14])
+GUILE3_PROGS([3.0.7])
 GUILE_SITE_DIR
 GUILE_GLOBAL_SITE_DIR
 GUILE_SITE_CCACHE_DIR
@@ -247,11 +246,11 @@ AC_CONFIG_FILES([
 	meta/grip-gnome-1.0.pc
 	meta/grip-sqlite-1.0.pc
 	Makefile
+        doc/Makefile
         test-suite/Makefile
-        doc/Makefile])
+])
+
 AC_OUTPUT
-
-
 
 AC_MSG_NOTICE(
   []
