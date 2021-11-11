@@ -78,7 +78,8 @@
     (nftw in
 	  (lambda (filename statinfo flag base level)
 	    (case flag
-	      ((directory)
+	      ((directory
+                symlink)
 	       (when (or recursively (= level 1))
 		 (push! filename dirs))))
 	    #t) ;; do not stop
