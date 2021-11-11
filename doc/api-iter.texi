@@ -1,6 +1,6 @@
 @c -*- mode: texinfo; coding: utf-8 -*-
 @c This is part of the Grip User Manual.
-@c Copyright (C)  2011 - 2016
+@c Copyright (C)  2011 - 2021
 @c David Pirotte <david at altosw dot be>
 @c See the file grip.texi for copying conditions.
 
@@ -40,7 +40,7 @@ Successfully binds @var{variable} to each element of @var{list} and
 executes @var{body} @dots{}
 
 @lisp
-(dolist (item '(a b d c) 4) (display item))
+(dolist (item '(a b c d) 4) (display item))
 @print{} abcd
 4
 @end lisp
