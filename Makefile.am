@@ -1,6 +1,6 @@
 
 ####
-#### Copyright (C) 2015 - 2018
+#### Copyright (C) 2015 - 2021
 #### David Pirotte <david at altosw dot be>
 
 #### This file is part of Grip.
@@ -52,16 +52,12 @@ SOURCES = \
 	grip/number/str2nb.scm		\
 	grip/number.scm			\
 	grip/xft.scm			\
-	grip/m4/support.scm		\
 	grip/latex.scm			\
 	grip/support/slib.scm		\
 	grip/file.scm
 
 NOCOMP_SOURCES = \
-	grip/support/glob.scm		\
-	grip/m4/guile-gnome-2.m4	\
-	grip/m4/guile-ext.m4		\
-	grip/m4/latex.m4
+	grip/support/glob.scm
 
 if INSTALL_GRIP_GNOME
 SOURCES += \
@@ -146,6 +142,7 @@ EXTRA_DIST = \
 	LICENSE				\
 	NEWS				\
 	README				\
+	build-aux/latex.scm		\
 	pre-inst-env.in 		\
 	meta/grip-1.0.pc.in		\
 	$(wildcard am/*)		\
@@ -203,12 +200,20 @@ SUBDIRS = \
 # dist-hook: gen-ChangeLog
 
 distclean-local:
+	rm -f Makefile
 	rm -f Makefile.in
 	rm -f aclocal.m4
 	rm -rf autom4te.cache
-	rm -rf build-aux
-	rm -f configure
-	rm -f pre-inst-env
+	rm -f build-aux/compile
+	rm -f build-aux/config.guess
+	rm -f build-aux/config.sub
+	rm -f build-aux/depcomp
+	rm -f build-aux/install-sh
+	rm -f build-aux/ltmain.sh
+	rm -f build-aux/mdate-sh
+	rm -f build-aux/missing
+	rm -f build-aux/texinfo.tex
+	rm -f build-aux/*~
 	rm -f *~
 	rm -f grip-*.tar.gz
 	rm -rf doc/grip
@@ -223,8 +228,17 @@ distclean-local:
 	rm -f doc/stamp-vti
 	rm -f grip/*~
 	rm -f grip/TAGS
+	rm -f test-suite/Makefile
+	rm -f test-suite/Makefile.in
+	rm -f m4/libtool.m4
+	rm -f m4/ltoptions.m4
+	rm -f m4/ltsugar.m4
+	rm -f m4/ltversion.m4
+	rm -f m4/lt~obsolete.m4
+	rm -f m4/*~
 
 
+ACLOCAL_AMFLAGS = -I m4
 
 # * .PHONY: gen-ChangeLog gen-pof:
 
