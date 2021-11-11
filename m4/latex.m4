@@ -1,19 +1,20 @@
+##
 ## Autoconf macros for working with latex.
 ##
-##   Copyright (C) 2015 - 2016 Free Software Foundation, Inc.
+## Copyright (C) 2015 - 2021 Free Software Foundation, Inc.
 ##
 ## This library is free software; you can redistribute it and/or
-## modify it under the terms of the GNU Lesser General Public License
-## as published by the Free Software Foundation; either version 3 of
-## the License, or (at your option) any later version.
+## modify it under the terms of the GNU General Public License as
+## published by the Free Software Foundation; either version 3 of the
+## License, or (at your option) any later version.
 ##
-## This library is distributed in the hope that it will be useful,
-## but WITHOUT ANY WARRANTY; without even the implied warranty of
+## This library is distributed in the hope that it will be useful, but
+## WITHOUT ANY WARRANTY; without even the implied warranty of
 ## MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
-## Lesser General Public License for more details.
+## General Public License for more details.
 ##
-## You should have received a copy of the GNU Lesser General Public
-## License along with this library; if not, write to the Free Software
+## You should have received a copy of the GNU General Public License
+## along with this library; if not, write to the Free Software
 ## Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA
 ## 02110-1301 USA
 
@@ -24,14 +25,13 @@
 ### Index
 ###
 
-## LATEX_GUILE_M4_SUPPORT_CHECK
 ## LATEX_CHECK
-## LATEX_PACKAGE_CHECK
-## LATEX_PACKAGE_AVAILABLE
-## LATEX_PACKAGE_REQUIRED
 ## LATEX_DOCUMENT_CLASS_CHECK
 ## LATEX_DOCUMENT_CLASS_AVAILABLE
 ## LATEX_DOCUMENT_CLASS_REQUIRED
+## LATEX_PACKAGE_CHECK
+## LATEX_PACKAGE_AVAILABLE
+## LATEX_PACKAGE_REQUIRED
 
 
 ###
@@ -48,43 +48,25 @@
 ## forget to call AC_CONFIG_MACRO_DIRS([m4]) in your configure.ac
 ## project file.
 
-## NOTE: Comments preceding an AC_DEFUN (starting from "Usage:") are
-## massaged into doc/ref/autoconf-macros.texi (see Makefile.am in that
-## directory).
-
-
-###
-### LATEX_GUILE_M4_SUPPORT_CHECK
-###   -- check that Guile and the (grip m4 support) module are
-###   -- available.
-###
-
-# Usage: LATEX_GUILE_M4_SUPPORT_CHECK
-#
-AC_DEFUN([LATEX_GUILE_M4_SUPPORT_CHECK],
- [AC_REQUIRE([GUILE_PROGS])
-  GUILE_GNOME_MODULE_REQUIRED([grip m4 support])
- ])
-
 
 ###
 ### LATEX_CHECK
-###   -- using Guile, imports (grip m4 support), evaluate the
+###   -- using Guile, imports (build-aux latex), evaluate the
 ###      guile scheme code and capture the return value
 ###
 
 # Usage: LATEX_CHECK(var, check)
 #
 # @var{var} is a shell variable name to be set to the return value.
-# @var{check} is a Guile Scheme expression, evaluated with "$GUILE -c",
-#    importing the (grip m4 support) module, and returning either 0 or
-#    non-#f to indicate the check passed.  Non-0 number or #f
-#    indicates failure.  Avoid using the character "#" since that
-#    confuses autoconf.
+# @var{check} is a Guile Scheme expression, evaluated with "$GUILE -L
+# "$srcdir" -c", importing the (build-aux latex) module, and returning
+# either 0 or non-#f to indicate the check passed.  Non-0 number or #f
+# indicates failure.  Avoid using the character "#" since that
+# confuses autoconf.
 #
 AC_DEFUN([LATEX_CHECK],
- [AC_REQUIRE([LATEX_GUILE_M4_SUPPORT_CHECK])
-  $GUILE -c "(use-modules (grip m4 support)) $2" > /dev/null 2>&1
+ [AC_REQUIRE([GUILE_PROGS])
+  $GUILE -L "$srcdir" -c "(use-modules (build-aux latex)) $2" > /dev/null 2>&1
   $1=$?
  ])
 
